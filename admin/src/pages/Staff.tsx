@@ -80,7 +80,7 @@ export default function Staff() {
   const onCreate = async (values: any) => {
     try {
       await api("/admin/v1/staff", { method: "POST", body: JSON.stringify(values) });
-      message.success(`已创建账号 ${values.username}`);
+      message.success(`已Créer账号 ${values.username}`);
       setCreateOpen(false);
       await reload();
     } catch (e) {
@@ -104,7 +104,7 @@ export default function Staff() {
         method: "PATCH",
         body: JSON.stringify(values),
       });
-      message.success("已保存");
+      message.success("Enregistré");
       setEditing(null);
       await reload();
     } catch (e) {
@@ -181,16 +181,16 @@ export default function Staff() {
 
   const onEnable = (row: StaffRow) => {
     confirm({
-      title: `启用账号 ${row.username}`,
-      content: "启用后该账号可以立即用原密码登录（若密码已被重置，请使用新密码）。",
-      okText: "启用",
+      title: `Activer账号 ${row.username}`,
+      content: "Activer后该账号可以立即用原密码登录（若密码已被重置，请使用新密码）。",
+      okText: "Activer",
       onOk: async () => {
         try {
           await api(`/admin/v1/staff/${row.id}/status`, {
             method: "POST",
             body: JSON.stringify({ status: "active" }),
           });
-          message.success("已启用");
+          message.success("已Activer");
           await reload();
         } catch (e) {
           message.error(errorText(e));
@@ -206,7 +206,7 @@ export default function Staff() {
         type="warning"
         showIcon
         message="仅管理员可访问账号管理"
-        description="当前账号没有管理员工账号的权限。如需开通或停用账号，请联系管理员。"
+        description="当前账号没有管理员工账号的权限。如需开通或Désactiver账号，请联系管理员。"
       />
     );
   }
@@ -227,20 +227,20 @@ export default function Staff() {
           value={roleFilter}
           style={{ width: 130 }}
           onChange={setRoleFilter}
-          options={[{ value: "", label: "全部角色" }, ...ROLE_OPTIONS]}
+          options={[{ value: "", label: "Tout角色" }, ...ROLE_OPTIONS]}
         />
         <Select
           value={statusFilter}
           style={{ width: 130 }}
           onChange={setStatusFilter}
           options={[
-            { value: "", label: "全部状态" },
-            { value: "active", label: "启用" },
+            { value: "", label: "Tous les statuts" },
+            { value: "active", label: "Activer" },
             { value: "disabled", label: "已禁用" },
           ]}
         />
         <Typography.Text type="secondary">
-          共 {rows.length} 个账号 · 账号不可删除，只能禁用
+          共 {rows.length} 个账号 · 账号不可Supprimer，只能禁用
         </Typography.Text>
       </Space>
 
@@ -273,12 +273,12 @@ export default function Staff() {
             render: (value: string) => roleTag(value),
           },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 100,
             render: (value: string) => (
               <Tag color={value === "active" ? "green" : "default"}>
-                {value === "active" ? "启用" : "已禁用"}
+                {value === "active" ? "Activer" : "已禁用"}
               </Tag>
             ),
           },
@@ -304,13 +304,13 @@ export default function Staff() {
             render: (value: string | null) => formatTime(value),
           },
           {
-            title: "创建时间",
+            title: "Créer时间",
             dataIndex: "created_at",
             width: 150,
             render: (value: string) => formatTime(value),
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 200,
             render: (_, row) => {
@@ -337,7 +337,7 @@ export default function Staff() {
                     </Tooltip>
                   ) : (
                     <Button type="link" size="small" onClick={() => onEnable(row)}>
-                      启用
+                      Activer
                     </Button>
                   )}
                 </Space>
@@ -352,14 +352,14 @@ export default function Staff() {
         open={createOpen}
         onCancel={() => setCreateOpen(false)}
         onOk={() => createForm.submit()}
-        okText="创建"
+        okText="Créer"
         forceRender
       >
         <Form form={createForm} layout="vertical" onFinish={onCreate} preserve={false}>
           <Form.Item
             label="账号"
             name="username"
-            extra="3–32 位小写字母、数字或 . _ -；创建后不可修改"
+            extra="3–32 位小写字母、数字或 . _ -；Créer后不可修改"
             rules={[
               { required: true, message: "请输入账号" },
               {
@@ -381,7 +381,7 @@ export default function Staff() {
             name="password"
             extra={
               <span>
-                建议使用随机口令，并通过安全渠道告知本人 ·{" "}
+                建议使用随机口令，并Approuver安全渠道告知本人 ·{" "}
                 <Typography.Link
                   onClick={() => createForm.setFieldValue("password", randomPassword())}
                 >
@@ -404,7 +404,7 @@ export default function Staff() {
         open={editing !== null}
         onCancel={() => setEditing(null)}
         onOk={() => editForm.submit()}
-        okText="保存"
+        okText="Enregistrer"
         forceRender
       >
         <Form form={editForm} layout="vertical" onFinish={onEdit} preserve={false}>
@@ -420,7 +420,7 @@ export default function Staff() {
             <Select options={ROLE_OPTIONS} disabled={editing?.id === me?.id} />
           </Form.Item>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-            账号（用户名）创建后不可修改；改角色只影响写权限，不影响已登录会话。
+            账号（用户名）Créer后不可修改；改角色只影响写权限，不影响已登录会话。
           </Typography.Text>
         </Form>
       </Modal>
@@ -455,7 +455,7 @@ export default function Staff() {
             checked={acknowledged}
             onChange={(e) => setAcknowledged(e.target.checked)}
           >
-            我已通过安全渠道把新口令告知本人
+            Mon compte已Approuver安全渠道把新口令告知本人
           </Checkbox>
         </Space>
       </Modal>
@@ -474,7 +474,7 @@ export default function Staff() {
             type="warning"
             showIcon
             message="该账号已登录的会话会立即失效"
-            description="历史操作记录保留，账号不会被删除，随时可以重新启用。"
+            description="历史Actions记录保留，账号不会被Supprimer，随时可以重新Activer。"
           />
           <div style={{ marginBottom: 12 }}>
             <div style={{ marginBottom: 6, fontSize: 13 }}>禁用原因（可选）</div>
@@ -484,7 +484,7 @@ export default function Staff() {
               showCount
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="如：离职 2026-10-21；或临时停用待核查"
+              placeholder="如：离职 2026-10-21；或临时Désactiver待核查"
             />
           </div>
         </Space>
