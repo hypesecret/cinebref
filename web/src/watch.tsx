@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   API_BASE,
-  authorizePlayback,
+  authorizeLireback,
   fetchPreviewDrama,
-  PlaybackAuth,
+  LirebackAuth,
   PreviewDramaDetail,
   PreviewEpisode,
 } from "./api";
-import { LockGlyph, PlayGlyph, PosterImage, formatDuration, formatPlays } from "./ui";
+import { LockGlyph, LireGlyph, PosterImage, formatDuration, formatLires } from "./ui";
 
 type Notice = "" | "locked" | "failed";
 
@@ -77,8 +77,8 @@ function QualityGlyph() {
 /**
  * Web trial player. Free episodes get a short-lived signed URL from
  * /v1/playback and stream through hls.js; locked episodes never request one -
- * clicking them (or reaching one after the last free episode) opens the
- * download-the-app overlay. Players running on hls.js (anywhere MSE exists)
+ * clicking them (or reaching one after the last gratuit episode) opens the
+ * download-the-app overlay. Lireers running on hls.js (anywhere MSE exists)
  * also get a manual quality menu built from the manifest's levels; the
  * no-MSE native-HLS fallback (older iOS Safari) relies on the platform
  * controls instead.
@@ -87,14 +87,14 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
   const [detail, setDetail] = useState<PreviewDramaDetail | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<PreviewEpisode | null>(null);
-  const [auth, setAuth] = useState<PlaybackAuth | null>(null);
+  const [auth, setAuth] = useState<LirebackAuth | null>(null);
   const [notice, setNotice] = useState<Notice>("");
   const [busy, setBusy] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
   const [qualities, setQualities] = useState<QualityOption[]>([]);
-  /** User pick: -1 = Auto (adaptive), otherwise an hls.js level index. */
+  /** User pick: -1 = Automatique (adaptive), otherwise an hls.js level index. */
   const [selectedQuality, setSelectedQuality] = useState(-1);
-  /** Level currently being played, for the "Auto · 360p" readout. */
+  /** Level currently being played, for the "Automatique · 360p" readout. */
   const [activeQuality, setActiveQuality] = useState(-1);
   const [qualityOpen, setQualityOpen] = useState(false);
 
@@ -122,13 +122,13 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     if (!hls) return;
     if (index === -1) {
       // Back to adaptive: restore the size cap so ABR stays bandwidth-friendly.
-      hls.capLevelToPlayerSize = true;
+      hls.capLevelToLireerSize = true;
       hls.currentLevel = -1;
     } else {
       // Switch immediately, then lift the size cap while a manual level is
-      // active (capping only has meaning for adaptive Auto).
+      // active (capping only has meaning for adaptive Automatique).
       hls.currentLevel = index;
-      hls.capLevelToPlayerSize = false;
+      hls.capLevelToLireerSize = false;
     }
   };
 
@@ -143,10 +143,10 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
       .then((data) => {
         if (!alive) return;
         setDetail(data);
-        setSelected(data.items.find((episode) => episode.free) ?? data.items[0] ?? null);
+        setSelected(data.items.find((episode) => episode.gratuit) ?? data.items[0] ?? null);
       })
       .catch(() => {
-        if (alive) setError("This show is not available for free preview right now.");
+        if (alive) setError("Cette série n’est pas disponible en aperçu gratuit pour le moment.");
       });
     return () => {
       alive = false;
@@ -155,18 +155,18 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
 
   const play = (episode: PreviewEpisode) => {
     // Re-clicking the episode that is already streaming should not restart it.
-    if (episode.free && episode.id === selected?.id && auth?.url) return;
+    if (episode.gratuit && episode.id === selected?.id && auth?.url) return;
     if (episode.id !== selected?.id) retryRef.current = 0;
     setNotice("");
     setNeedsTap(false);
     setSelected(episode);
-    if (!episode.free) {
+    if (!episode.gratuit) {
       setAuth(null);
       setNotice("locked");
       return;
     }
     setBusy(true);
-    authorizePlayback(dramaId, episode.id)
+    authorizeLireback(dramaId, episode.id)
       .then((result) => {
         if (!result.allowed || !result.url) {
           setAuth(null);
@@ -197,7 +197,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     const index = items.findIndex((episode) => episode.id === current?.id);
     const next = index >= 0 ? items[index + 1] : undefined;
     if (!next) return;
-    if (next.free) {
+    if (next.gratuit) {
       playRef.current(next);
     } else {
       // The next episode is locked: stop and route the viewer to the app.
@@ -217,13 +217,13 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     let hls: import("hls.js").default | null = null;
     const episodeId = auth?.episode_id;
 
-    // Every episode starts on Auto with a fresh level list.
+    // Every episode starts on Automatique with a fresh level list.
     setQualities([]);
     setSelectedQuality(-1);
     setActiveQuality(-1);
     setQualityOpen(false);
 
-    const startPlayback = () => {
+    const startLireback = () => {
       setNeedsTap(false);
       video.play().catch(() => setNeedsTap(true));
     };
@@ -231,7 +231,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
       if (episodeId) reportEvent("complete", episodeId);
       advanceRef.current();
     };
-    const handlePlaying = () => {
+    const handleLireing = () => {
       setNeedsTap(false);
       // One "start" per episode per page visit (pause/resume re-fires "playing").
       if (episodeId && !startedRef.current.has(episodeId)) {
@@ -239,15 +239,15 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
         reportEvent("start", episodeId);
       }
     };
-    const handleLoadedMetadata = () => startPlayback();
+    const handleLoadedMetadata = () => startLireback();
     video.addEventListener("ended", handleEnded);
-    video.addEventListener("playing", handlePlaying);
+    video.addEventListener("playing", handleLireing);
 
     // hls.js whenever MSE is available (Chrome, Firefox, desktop Safari, iOS
     // 17.1+ via ManagedMediaSource): the manifest's levels power the quality
     // menu. Only browsers without MSE (older iOS Safari) fall back to native
     // HLS, whose platform controls carry their own variant menu.
-    const nativeHls = video.canPlayType("application/vnd.apple.mpegurl") !== "";
+    const nativeHls = video.canLireType("application/vnd.apple.mpegurl") !== "";
     const mseAvailable = "MediaSource" in window || "ManagedMediaSource" in window;
     const playNatively = () => {
       video.src = src;
@@ -266,14 +266,14 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
           }
           return;
         }
-        const instance = new Hls({ enableWorker: true, capLevelToPlayerSize: true });
+        const instance = new Hls({ enableWorker: true, capLevelToLireerSize: true });
         hls = instance;
         hlsRef.current = instance;
         instance.loadSource(src);
         instance.attachMedia(video);
         instance.on(Hls.Events.MANIFEST_PARSED, () => {
           setQualities(qualityOptions(instance));
-          startPlayback();
+          startLireback();
         });
         instance.on(Hls.Events.LEVEL_SWITCHED, (_event, data) => setActiveQuality(data.level));
         instance.on(Hls.Events.ERROR, (_event, data) => {
@@ -283,7 +283,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
             return;
           }
           // Signed URLs expire after 5 minutes; re-authorize once and reload.
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && retryRef.current < 1 && selectedRef.current?.free) {
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && retryRef.current < 1 && selectedRef.current?.gratuit) {
             retryRef.current += 1;
             playRef.current(selectedRef.current);
             return;
@@ -297,7 +297,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     return () => {
       cancelled = true;
       video.removeEventListener("ended", handleEnded);
-      video.removeEventListener("playing", handlePlaying);
+      video.removeEventListener("playing", handleLireing);
       video.removeEventListener("loadedmetadata", handleLoadedMetadata);
       if (hlsRef.current === hls) hlsRef.current = null;
       hls?.destroy();
@@ -309,14 +309,14 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
       <main className="watch-page">
         <div className="shell">
           <a className="back-link" href="#preview">
-            ← Back to free preview
+            ← Retour à l’aperçu gratuit
           </a>
           <div className="empty-state watch-empty">
             <p>{error}</p>
             <p>
-              Paid shows and locked episodes live in the MiniTV app.{" "}
+              Retrouvez les séries complètes et les épisodes verrouillés sur CineBref.{" "}
               <a className="text-link" href="#download">
-                Download the app →
+                Découvrir CineBref →
               </a>
             </p>
           </div>
@@ -330,7 +330,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
       <main className="watch-page">
         <div className="shell">
           <a className="back-link" href="#preview">
-            ← Back to free preview
+            ← Retour à l’aperçu gratuit
           </a>
           <div className="watch-layout">
             <div className="watch-stage">
@@ -350,11 +350,11 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
 
   const drama = detail.drama;
   const items = detail.items;
-  const firstFree = items.find((episode) => episode.free) ?? null;
-  const lockedCount = items.filter((episode) => !episode.free).length;
-  const freeItems = items.filter((episode) => episode.free);
-  const lastFree = freeItems.length > 0 ? freeItems[freeItems.length - 1].episode_number : 0;
-  const appOnlyEpisodes = Math.max(0, detail.total_episode_count - items.length);
+  const firstFree = items.find((episode) => episode.gratuit) ?? null;
+  const lockedCount = items.filter((episode) => !episode.gratuit).length;
+  const gratuitItems = items.filter((episode) => episode.gratuit);
+  const lastFree = gratuitItems.length > 0 ? gratuitItems[gratuitItems.length - 1].episode_number : 0;
+  const appOnlyÉpisodes = Math.max(0, detail.total_episode_count - items.length);
   const activeOption = qualities.find((option) => option.index === activeQuality) ?? null;
   const selectedOption = qualities.find((option) => option.index === selectedQuality) ?? null;
 
@@ -363,7 +363,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
       <div className="shell">
         <div className="watch-topbar">
           <a className="back-link" href="#preview">
-            ← Back to free preview
+            ← Retour à l’aperçu gratuit
           </a>
           <span className="watch-topbar-note">Free episodes stream on the web · paid episodes unlock in the app</span>
         </div>
@@ -383,7 +383,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                         videoRef.current?.play().catch(() => setNeedsTap(true));
                       }}
                     >
-                      <PlayGlyph />
+                      <LireGlyph />
                       <span>Tap to play</span>
                     </button>
                   )}
@@ -394,14 +394,14 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                         className="watch-quality-btn"
                         aria-haspopup="true"
                         aria-expanded={qualityOpen}
-                        title="Playback quality"
+                        title="Qualité de lecture"
                         onClick={() => setQualityOpen((open) => !open)}
                       >
                         <QualityGlyph />
-                        <span>{selectedOption ? selectedOption.label : activeOption ? `Auto · ${activeOption.label}` : "Auto"}</span>
+                        <span>{selectedOption ? selectedOption.label : activeOption ? `Automatique · ${activeOption.label}` : "Automatique"}</span>
                       </button>
                       {qualityOpen && (
-                        <div className="watch-quality-menu" role="menu" aria-label="Playback quality">
+                        <div className="watch-quality-menu" role="menu" aria-label="Qualité de lecture">
                           <button
                             type="button"
                             role="menuitemradio"
@@ -410,7 +410,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                             data-level="-1"
                             onClick={() => chooseQuality(-1)}
                           >
-                            Auto{selectedQuality === -1 && activeOption ? ` · ${activeOption.label}` : ""}
+                            Automatique{selectedQuality === -1 && activeOption ? ` · ${activeOption.label}` : ""}
                           </button>
                           {qualities.map((option) => (
                             <button
@@ -434,10 +434,10 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               ) : (
                 <div className="watch-cover">
                   <PosterImage src={drama.cover_url} alt={`${drama.title} cover`} />
-                  {selected.free ? (
+                  {selected.gratuit ? (
                     <button type="button" className="watch-play" onClick={() => play(selected)} disabled={busy}>
-                      <PlayGlyph />
-                      <span>{busy ? "Loading…" : `Play EP ${selected.episode_number} free`}</span>
+                      <LireGlyph />
+                      <span>{busy ? "Chargement…" : `Lire EP ${selected.episode_number} gratuit`}</span>
                     </button>
                   ) : (
                     <span className="watch-cover-lock">
@@ -448,19 +448,19 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               )}
 
               {notice === "locked" && (
-                <div className="watch-overlay" role="dialog" aria-label="Episode locked">
+                <div className="watch-overlay" role="dialog" aria-label="Épisode verrouillé">
                   <span className="watch-overlay-icon">
                     <LockGlyph />
                   </span>
                   <h3>Episode {selected.episode_number} is locked</h3>
-                  <p>Unlock every episode and watch the full series in the MiniTV app.</p>
+                  <p>Unlock every episode and watch the full series in the CineBref app.</p>
                   <div className="watch-overlay-actions">
                     <a className="btn btn-primary" href="#download">
                       Download the app
                     </a>
                     {firstFree && firstFree.id !== selected.id && (
                       <button type="button" className="btn btn-ghost" onClick={() => play(firstFree)}>
-                        Watch free episodes
+                        Watch gratuit episodes
                       </button>
                     )}
                   </div>
@@ -468,8 +468,8 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               )}
 
               {notice === "failed" && (
-                <div className="watch-overlay" role="dialog" aria-label="Playback failed">
-                  <h3>Playback hit a snag</h3>
+                <div className="watch-overlay" role="dialog" aria-label="Échec de la lecture">
+                  <h3>Lireback hit a snag</h3>
                   <p>The signed preview link may have expired. Try again, or continue in the app.</p>
                   <div className="watch-overlay-actions">
                     <button type="button" className="btn btn-primary" onClick={() => play(selected)}>
@@ -485,7 +485,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
           </section>
 
           <aside className="watch-side">
-            <nav className="watch-breadcrumb" aria-label="Breadcrumb">
+            <nav className="watch-breadcrumb" aria-label="Fil d’Ariane">
               <a href="#home">Home</a>
               <span aria-hidden="true">/</span>
               <a href="#preview">Free Preview</a>
@@ -500,11 +500,11 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   <span className="watch-stat-star" aria-hidden="true">
                     ★
                   </span>
-                  {formatPlays(drama.play_count)} plays
+                  {formatLires(drama.play_count)} plays
                 </span>
               )}
               <span className="watch-stat">
-                {drama.free_playable_count} free {drama.free_playable_count === 1 ? "episode" : "episodes"}
+                {drama.gratuit_playable_count} gratuit {drama.gratuit_playable_count === 1 ? "episode" : "episodes"}
               </span>
             </div>
 
@@ -526,40 +526,40 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               </div>
             )}
 
-            <h3 className="watch-plot-title">Episodes</h3>
+            <h3 className="watch-plot-title">Épisodes</h3>
             <div className="ep-grid">
               {items.map((episode) => (
                 <button
                   key={episode.id}
                   type="button"
-                  className={`ep-btn${episode.free ? " is-free" : " is-locked"}${
+                  className={`ep-btn${episode.gratuit ? " is-gratuit" : " is-locked"}${
                     episode.id === selected.id ? " is-current" : ""
                   }`}
                   onClick={() => play(episode)}
                   title={
-                    episode.free
-                      ? `Play episode ${episode.episode_number} free`
-                      : "Locked — unlock in the MiniTV app"
+                    episode.gratuit
+                      ? `Lire episode ${episode.episode_number} gratuit`
+                      : "Épisode verrouillé — débloquez-le sur CineBref"
                   }
                 >
                   {episode.episode_number}
-                  {!episode.free && <LockGlyph className="ep-lock" />}
+                  {!episode.gratuit && <LockGlyph className="ep-lock" />}
                 </button>
               ))}
             </div>
 
             <div className="watch-cta">
-              {lockedCount > 0 || appOnlyEpisodes > 0 ? (
+              {lockedCount > 0 || appOnlyÉpisodes > 0 ? (
                 <>
                   <a className="btn btn-primary btn-block" href="#download">
-                    {lockedCount > 0 ? "Unlock all episodes in the app" : "Watch the full series in the app"}
+                    {lockedCount > 0 ? "Débloquez tous les épisodes sur CineBref" : "Regardez toute la série sur CineBref"}
                   </a>
                   <p className="watch-cta-note">
                     {lastFree > 0
-                      ? `Episodes 1–${lastFree} are free here. `
+                      ? `Épisodes 1–${lastFree} are gratuit here. `
                       : ""}
-                    Paid episodes unlock with coins or a membership in the MiniTV app
-                    {appOnlyEpisodes > 0 ? ` — ${appOnlyEpisodes} more ${appOnlyEpisodes === 1 ? "episode is" : "episodes are"} app-only` : ""}.
+                    Paid episodes unlock with coins or a membership in the CineBref app
+                    {appOnlyÉpisodes > 0 ? ` — ${appOnlyÉpisodes} more ${appOnlyÉpisodes === 1 ? "episode is" : "episodes are"} app-only` : ""}.
                   </p>
                 </>
               ) : (
@@ -567,7 +567,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   <a className="btn btn-primary btn-block" href="#download">
                     Get the app for more shows
                   </a>
-                  <p className="watch-cta-note">Every episode of this show is free here. The full library lives in the app.</p>
+                  <p className="watch-cta-note">Every episode of this show is gratuit here. The full library lives in the app.</p>
                 </>
               )}
               <a className="text-link" href="#download">
