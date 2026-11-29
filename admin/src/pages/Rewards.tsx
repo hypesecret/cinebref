@@ -49,8 +49,8 @@ import {
 import { api, errorText } from "../api";
 
 /**
- * 金币与任务配置：维护 7 天签到梯度、注册奖励、绑定邮箱、绑定 Facebook、每日广告奖励。
- * 保存后的生效时间按「次日生效」执行（America/Los_Angeles）。
+ * 金币与任务配置：维护 7 天签到梯度、注册Récompenses、绑定邮箱、绑定 Facebook、每日广告Récompenses。
+ * Enregistrer后的生效时间按「次日生效」执行（America/Los_Angeles）。
  */
 
 type ConfigVersion = {
@@ -125,7 +125,7 @@ const TASK_META: Record<
     icon: <UserAddOutlined />,
     color: "#1677ff",
     bg: "#e6f4ff",
-    hint: "新用户创建账号成功后自动发放，终身仅触发一次",
+    hint: "新用户Créer账号成功后自动发放，终身仅触发一次",
   },
   bind_email: {
     category: "onetime",
@@ -173,7 +173,7 @@ const TASK_META: Record<
     icon: <PlayCircleOutlined />,
     color: "#13c2c2",
     bg: "#e6fffb",
-    hint: "当天完整观看 8 集短剧即可领取，每天限领 1 次",
+    hint: "当天完整观看 8 épisodes短剧即可领取，每天限领 1 次",
   },
 };
 
@@ -242,12 +242,12 @@ export default function Rewards() {
   const checkin = items.find((item) => item.code === "checkin");
   const singles = items.filter((item) => item.kind === "single");
 
-  // 当前草稿的基准参考值（有 pending 用 pending，否则用 current）
+  // 当前Brouillon的基准参考值（有 pending 用 pending，否则用 current）
   const baseline = useCallback((item: RewardItem) => {
     return item.pending?.amounts ?? item.current.amounts;
   }, []);
 
-  // 某项是否有未保存的改动
+  // 某项是否有未Enregistrer的改动
   const isDirty = useCallback(
     (item: RewardItem) => {
       const draft = drafts[item.code];
@@ -257,12 +257,12 @@ export default function Rewards() {
     [drafts, baseline]
   );
 
-  // 所有处于脏状态的项
+  // 所有处于脏Statut的项
   const dirtyItems = useMemo(() => {
     return items.filter((item) => isDirty(item));
   }, [items, isDirty]);
 
-  // 未保存拦截防呆
+  // 未Enregistrer拦截防呆
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       if (dirtyItems.length > 0) {
@@ -284,7 +284,7 @@ export default function Rewards() {
 
   const resetDraft = (item: RewardItem) => {
     setDrafts((prev) => ({ ...prev, [item.code]: [...baseline(item)] }));
-    message.info(`已撤回【${item.name}】的未保存修改`);
+    message.info(`已撤回【${item.name}】的未Enregistrer修改`);
   };
 
   const resetAllDrafts = () => {
@@ -293,10 +293,10 @@ export default function Rewards() {
         items.map((item) => [item.code, [...baseline(item)]])
       )
     );
-    message.info("已放弃所有未保存修改");
+    message.info("已放弃所有未Enregistrer修改");
   };
 
-  // 保存单项
+  // Enregistrer单项
   const saveOne = async (item: RewardItem) => {
     const draft = drafts[item.code] ?? [];
     if (
@@ -319,12 +319,12 @@ export default function Rewards() {
         }
       );
       message.success(
-        `【${item.name}】保存成功，将于 ${row.effective_on}（洛杉矶时间）正式生效`
+        `【${item.name}】Enregistrer成功，将于 ${row.effective_on}（洛杉矶时间）正式生效`
       );
-      // 局部刷新，保留其他草稿不被覆盖
+      // 局部Actualiser，保留其他Brouillon不被覆盖
       await load(true);
     } catch (e) {
-      message.error(`保存失败：${errorText(e)}`);
+      message.error(`Échec de l’enregistrement : ${errorText(e)}`);
     } finally {
       setSavingCodes((prev) => {
         const next = new Set(prev);
@@ -334,7 +334,7 @@ export default function Rewards() {
     }
   };
 
-  // 一键批量保存全部已修改项
+  // 一键批量EnregistrerTout已修改项
   const saveAllDirty = async () => {
     if (dirtyItems.length === 0) return;
     for (const item of dirtyItems) {
@@ -344,7 +344,7 @@ export default function Rewards() {
         draft.some((v) => !Number.isInteger(v) || v < 1 || v > MAX_AMOUNT)
       ) {
         message.error(
-          `【${item.name}】数值不合法，请检查并修正后再批量保存`
+          `【${item.name}】数值不合法，请检查并修正后再批量Enregistrer`
         );
         return;
       }
@@ -364,13 +364,13 @@ export default function Rewards() {
         successCount++;
       }
       message.success(
-        `批量保存成功！共更新 ${successCount} 项配置，将于 ${
+        `批量Enregistrer成功！共更新 ${successCount} 项配置，将于 ${
           overview?.next_effective_on ?? "次日"
         }（洛杉矶时间）生效`
       );
       await load(false);
     } catch (e) {
-      message.error(`部分保存失败：${errorText(e)}`);
+      message.error(`部分Échec de l’enregistrement : ${errorText(e)}`);
       await load(true);
     } finally {
       setBatchSaving(false);
@@ -465,7 +465,7 @@ export default function Rewards() {
   // 任务表格列定义
   const singleColumns = [
     {
-      title: "任务类型与名称",
+      title: "任务Type与Nom",
       dataIndex: "name",
       key: "name",
       width: 320,
@@ -514,7 +514,7 @@ export default function Rewards() {
                   {meta.categoryLabel}
                 </Tag>
                 <Tag style={{ fontSize: 11, margin: 0 }}>{item.code}</Tag>
-                {changed ? <Tag color="gold">已修改未保存</Tag> : null}
+                {changed ? <Tag color="gold">已修改未Enregistrer</Tag> : null}
               </Space>
               <Typography.Text type="secondary" style={{ fontSize: 12, lineHeight: 1.4 }}>
                 {meta.hint || item.description}
@@ -613,7 +613,7 @@ export default function Rewards() {
       },
     },
     {
-      title: "调整奖励数值",
+      title: "调整Récompenses数值",
       key: "action",
       width: 320,
       render: (_: unknown, item: RewardItem) => {
@@ -670,13 +670,13 @@ export default function Rewards() {
             </div>
 
             <Popconfirm
-              title={`确认保存【${item.name}】调整？`}
+              title={`确认Enregistrer【${item.name}】调整？`}
               description={`调整为 +${draftVal} 金币，将于次日（${
                 overview?.next_effective_on ?? "明天"
               } 洛杉矶时间）生效。`}
               onConfirm={() => saveOne(item)}
               okText="确认提交"
-              cancelText="取消"
+              cancelText="Annuler"
               disabled={!changed}
             >
               <Button
@@ -694,12 +694,12 @@ export default function Rewards() {
                     : undefined
                 }
               >
-                保存
+                Enregistrer
               </Button>
             </Popconfirm>
 
             {changed ? (
-              <Tooltip title="撤回当前未保存输入">
+              <Tooltip title="撤回当前未Enregistrer输入">
                 <Button
                   size="middle"
                   icon={<RollbackOutlined />}
@@ -728,7 +728,7 @@ export default function Rewards() {
 
   return (
     <Space direction="vertical" style={{ width: "100%" }} size={20}>
-      {/* 顶部现代化业务导航与全局状态栏 */}
+      {/* 顶部现代化业务导航与全局Statut栏 */}
       <Card
         variant="borderless"
         style={{
@@ -760,10 +760,10 @@ export default function Rewards() {
               <Space direction="vertical" size={4}>
                 <Space align="center" size={10} wrap>
                   <Typography.Title level={4} style={{ margin: 0, fontWeight: 700 }}>
-                    金币与任务奖励配置
+                    金币与任务Récompenses配置
                   </Typography.Title>
                   <Tag color="red" bordered={false} style={{ fontWeight: 600 }}>
-                    MiniTV 激励体系
+                    CineBref 激励体系
                   </Tag>
                 </Space>
                 <Typography.Text type="secondary" style={{ fontSize: 13 }}>
@@ -781,25 +781,25 @@ export default function Rewards() {
                   onClick={() => load(true)}
                   disabled={loading}
                 >
-                  刷新配置
+                  Actualiser配置
                 </Button>
               </Col>
               {dirtyItems.length > 0 ? (
                 <>
                   <Col>
                     <Button onClick={resetAllDrafts} disabled={batchSaving}>
-                      放弃全部改动
+                      放弃Tout改动
                     </Button>
                   </Col>
                   <Col>
                     <Popconfirm
-                      title={`确认批量保存 ${dirtyItems.length} 项修改？`}
+                      title={`确认批量Enregistrer ${dirtyItems.length} 项修改？`}
                       description={`包含：${dirtyItems.map((d) => d.name).join("、")}。均将于 ${
                         overview?.next_effective_on ?? "次日"
                       }（洛杉矶时间）生效。`}
                       onConfirm={saveAllDirty}
-                      okText="确认全部保存"
-                      cancelText="取消"
+                      okText="确认ToutEnregistrer"
+                      cancelText="Annuler"
                     >
                       <Button
                         type="primary"
@@ -811,7 +811,7 @@ export default function Rewards() {
                           boxShadow: "0 2px 8px rgba(226,75,74,0.3)",
                         }}
                       >
-                        批量保存全部 ({dirtyItems.length})
+                        批量EnregistrerTout ({dirtyItems.length})
                       </Button>
                     </Popconfirm>
                   </Col>
@@ -823,7 +823,7 @@ export default function Rewards() {
                     icon={<CheckCircleOutlined />}
                     style={{ padding: "5px 12px", fontSize: 13, borderRadius: 20 }}
                   >
-                    全部配置与线上一致
+                    Tout配置与线上一致
                   </Tag>
                 </Col>
               )}
@@ -877,7 +877,7 @@ export default function Rewards() {
                   下次生效时间：{overview?.next_effective_on ?? "-"}
                 </Typography.Text>
                 <div style={{ fontSize: 11, color: "#faad14" }}>
-                  今日已领奖励保留，新数值从该日期起自动执行
+                  今日已领Récompenses保留，新数值从该日期起自动执行
                 </div>
               </div>
             </div>
@@ -1138,7 +1138,7 @@ export default function Rewards() {
 
             <Divider style={{ margin: "6px 0" }} />
 
-            {/* 底部操作与工具栏 */}
+            {/* 底部Actions与工具栏 */}
             <Row justify="space-between" align="middle" gutter={[12, 12]}>
               <Col>
                 <Space wrap size={10}>
@@ -1170,16 +1170,16 @@ export default function Rewards() {
                     disabled={!isDirty(checkin) || savingCodes.has(checkin.code) || batchSaving}
                     onClick={() => resetDraft(checkin)}
                   >
-                    撤回未保存修改
+                    撤回未Enregistrer修改
                   </Button>
                   <Popconfirm
-                    title="确认保存 7 天签到梯度修改？"
+                    title="确认Enregistrer 7 天签到梯度修改？"
                     description={`新签到阶梯将于次日（${
                       overview?.next_effective_on ?? "明天"
                     } 洛杉矶时间）正式生效。`}
                     onConfirm={() => saveOne(checkin)}
-                    okText="确认保存"
-                    cancelText="取消"
+                    okText="确认Enregistrer"
+                    cancelText="Annuler"
                     disabled={!isDirty(checkin)}
                   >
                     <Button
@@ -1197,7 +1197,7 @@ export default function Rewards() {
                           : undefined
                       }
                     >
-                      保存签到梯度
+                      Enregistrer签到梯度
                     </Button>
                   </Popconfirm>
                 </Space>
@@ -1209,7 +1209,7 @@ export default function Rewards() {
         )}
       </Card>
 
-      {/* 模块 2：任务奖励列表 */}
+      {/* 模块 2：任务Récompenses列表 */}
       <Card
         variant="borderless"
         style={{
@@ -1220,13 +1220,13 @@ export default function Rewards() {
         title={
           <Space align="center" size={8}>
             <TrophyOutlined style={{ color: BRAND_RED, fontSize: 18 }} />
-            <span style={{ fontSize: 16, fontWeight: 700 }}>任务与行为奖励配置</span>
+            <span style={{ fontSize: 16, fontWeight: 700 }}>任务与行为Récompenses配置</span>
           </Space>
         }
         extra={
           <Segmented
             options={[
-              { label: "全部任务", value: "all" },
+              { label: "Tout任务", value: "all" },
               { label: "新手与绑定", value: "onetime" },
               { label: "日常活跃", value: "daily" },
             ]}
@@ -1274,7 +1274,7 @@ export default function Rewards() {
                 setHistoryPage(1);
               }}
               options={[
-                { label: "全部任务", value: "all" },
+                { label: "Tout任务", value: "all" },
                 ...items.map((it) => ({ label: it.name, value: it.code })),
               ]}
             />
@@ -1372,7 +1372,7 @@ export default function Rewards() {
               },
             },
             {
-              title: "生效日期与状态",
+              title: "生效日期与Statut",
               dataIndex: "effective_on",
               key: "effective_on",
               width: 170,
@@ -1397,7 +1397,7 @@ export default function Rewards() {
               },
             },
             {
-              title: "操作人",
+              title: "Actions人",
               dataIndex: "actor",
               key: "actor",
               width: 140,
