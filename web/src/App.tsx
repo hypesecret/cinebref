@@ -82,9 +82,9 @@ const faqs = [
 ];
 
 const planUnit: Record<string, string> = {
-  semainely: "semaine",
-  moisly: "mois",
-  anly: "an",
+  weekly: "semaine",
+  monthly: "mois",
+  yearly: "an",
 };
 
 function HomePage() {
@@ -130,10 +130,11 @@ function HomePage() {
   }, [data, teaser]);
 
   const stats = data?.stats ?? [];
-  const note = stats.find((stat) => stat.label.toLowerCase().includes("rating"));
-  const téléchargements = stats.find((stat) => stat.label.toLowerCase().includes("download"));
+  const rating = stats.find((stat) => stat.label.toLowerCase().includes("rating"));
+  const downloads = stats.find((stat) => stat.label.toLowerCase().includes("download"));
   const trending = data?.trending ?? [];
   const plans: Plan[] = data?.plans ?? [];
+  const planNames: Record<string, string> = { weekly: "Hebdomadaire", monthly: "Mensuel", yearly: "Annuel" };
   const testimonials = data?.testimonials ?? [];
   const loading = !data && !error;
 
@@ -147,8 +148,7 @@ function HomePage() {
               Des séries courtes, <em>à portée de doigt.</em>
             </h1>
             <p className="lede">
-              Free episodes play right here on the web. Unlock the rest — and the whole
-              library — in the CineBref app.
+              Regardez gratuitement les premiers épisodes sur le site. Débloquez la suite et tout le catalogue sur CineBref.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#preview">
@@ -367,7 +367,7 @@ function HomePage() {
                     key={plan.code}
                   >
                     {plan.benefits?.best && <span className="plan-badge">Le plus populaire</span>}
-                    <h3 className="plan-name">{plan.name_en}</h3>
+                    <h3 className="plan-name">{`Offre ${planNames[plan.code] ?? plan.name_en}`}</h3>
                     <p className="plan-price">
                       <strong>${(plan.price_cents / 100).toFixed(2)}</strong>
                       <span>/ {planUnit[plan.code] ?? "période"}</span>
