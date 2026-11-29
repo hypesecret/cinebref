@@ -289,7 +289,7 @@ export default function App() {
     <>
       {!(isDesktop && siderCollapsed) && (
         <div
-          style={{ color: "#E53B3E", fontSize: 18, fontWeight: 700, padding: "20px 16px 8px" }}
+          style={{ color: "#C18B2E", fontSize: 18, fontWeight: 700, padding: "20px 16px 8px" }}
         >
           {me?.role === "partner" ? "CineBref · Partenaire" : "CineBref · Administration"}
         </div>
@@ -376,7 +376,7 @@ export default function App() {
                     style={{ paddingInline: 8, height: 40 }}
                   >
                     <Space size={8}>
-                      <Avatar size={26} style={{ background: "#E53B3E", fontSize: 13 }}>
+                      <Avatar size={26} style={{ background: "#C18B2E", fontSize: 13 }}>
                         {(me.display_name || me.username).slice(0, 1)}
                       </Avatar>
                       <Typography.Text ellipsis style={{ maxWidth: isNarrow ? 88 : 160 }}>
