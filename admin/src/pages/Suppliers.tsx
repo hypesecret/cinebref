@@ -67,7 +67,7 @@ export default function Suppliers() {
           note: values.note ?? "",
         }),
       });
-      message.success("已创建供应商，下一步为它创建登录账号");
+      message.success("已Créer供应商，下一步为它Créer登录账号");
       setCreateOpen(false);
       await reload();
     } catch (e) {
@@ -104,19 +104,19 @@ export default function Suppliers() {
   const onToggle = (row: SupplierRow) => {
     const disabling = row.status === "active";
     confirm({
-      title: `${disabling ? "禁用" : "启用"}供应商：${row.name}`,
+      title: `${disabling ? "禁用" : "Activer"}供应商：${row.name}`,
       content: disabling
-        ? "禁用后该供应商的账号会立即退出登录且无法再登录，已上架的剧不受影响。"
-        : "启用后该账号可以重新登录。",
+        ? "禁用后该供应商的账号会立即退出登录且无法再登录，En ligne的剧不受影响。"
+        : "Activer后该账号可以重新登录。",
       danger: disabling,
-      okText: disabling ? "禁用" : "启用",
+      okText: disabling ? "禁用" : "Activer",
       onOk: async () => {
         try {
           await api(`/admin/v1/suppliers/${row.id}/status`, {
             method: "POST",
             body: JSON.stringify({ status: disabling ? "disabled" : "active" }),
           });
-          message.success("已保存");
+          message.success("Enregistré");
           await reload();
         } catch (e) {
           message.error(errorText(e));
@@ -145,7 +145,7 @@ export default function Suppliers() {
           supplier_id: accountTarget.id,
         }),
       });
-      message.success("账号已创建，请把用户名和新密码交给对方");
+      message.success("账号已Créer，请把用户名和新密码交给对方");
       setAccountTarget(null);
       await reload();
     } catch (e) {
@@ -194,13 +194,13 @@ export default function Suppliers() {
                 <div>
                   <Typography.Text code>{row.account.username}</Typography.Text>
                   <div style={{ fontSize: 12, color: "rgba(0,0,0,0.45)" }}>
-                    {row.account.status === "active" ? "启用" : "已禁用"} · 最近登录{" "}
+                    {row.account.status === "active" ? "Activer" : "已禁用"} · 最近登录{" "}
                     {formatTime(row.account.last_login_at)}
                   </div>
                 </div>
               ) : (
                 <Button size="small" onClick={() => openAccount(row)}>
-                  创建账号
+                  Créer账号
                 </Button>
               ),
           },
@@ -212,14 +212,14 @@ export default function Suppliers() {
             render: (value: number) => `${(value / 100).toFixed(0)}%`,
           },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 90,
             render: (value: string) =>
-              value === "active" ? <Tag color="green">启用</Tag> : <Tag>已禁用</Tag>,
+              value === "active" ? <Tag color="green">Activer</Tag> : <Tag>已禁用</Tag>,
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 180,
             render: (_, row) => (
@@ -233,7 +233,7 @@ export default function Suppliers() {
                   danger={row.status === "active"}
                   onClick={() => onToggle(row)}
                 >
-                  {row.status === "active" ? "禁用" : "启用"}
+                  {row.status === "active" ? "禁用" : "Activer"}
                 </Button>
               </Space>
             ),
@@ -246,14 +246,14 @@ export default function Suppliers() {
         open={createOpen}
         onCancel={() => setCreateOpen(false)}
         onOk={() => createForm.submit()}
-        okText="创建"
+        okText="Créer"
         forceRender
       >
         <Form form={createForm} layout="vertical" onFinish={onCreate} preserve={false}>
           <Form.Item
-            label="供应商名称"
+            label="供应商Nom"
             name="name"
-            rules={[{ required: true, message: "请输入名称" }]}
+            rules={[{ required: true, message: "请输入Nom" }]}
           >
             <Input maxLength={100} placeholder="如 星野传媒" />
           </Form.Item>
@@ -265,7 +265,7 @@ export default function Suppliers() {
             name="contact_email"
             rules={[{ type: "email", message: "邮箱格式不正确" }]}
           >
-            <Input maxLength={320} placeholder="用于接收审核结果" />
+            <Input maxLength={320} placeholder="用于接收Vérification结果" />
           </Form.Item>
           <Form.Item
             label="分成比例（%）"
@@ -283,7 +283,7 @@ export default function Suppliers() {
         open={shareTarget !== null}
         onCancel={() => setShareTarget(null)}
         onOk={() => shareForm.submit()}
-        okText="保存"
+        okText="Enregistrer"
         forceRender
       >
         <Form form={shareForm} layout="vertical" onFinish={onShare} preserve={false}>
@@ -304,11 +304,11 @@ export default function Suppliers() {
       </Modal>
 
       <Modal
-        title={accountTarget ? `创建账号：${accountTarget.name}` : "创建账号"}
+        title={accountTarget ? `Créer账号：${accountTarget.name}` : "Créer账号"}
         open={accountTarget !== null}
         onCancel={() => setAccountTarget(null)}
         onOk={() => accountForm.submit()}
-        okText="创建账号"
+        okText="Créer账号"
         forceRender
       >
         <Form form={accountForm} layout="vertical" onFinish={onAccount} preserve={false}>
@@ -333,7 +333,7 @@ export default function Suppliers() {
             <Input autoComplete="new-password" />
           </Form.Item>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-            一个供应商只能有一个账号；创建后请通过安全渠道把账号密码交给对方。
+            一个供应商只能有一个账号；Créer后请Approuver安全渠道把账号密码交给对方。
           </Typography.Text>
         </Form>
       </Modal>
