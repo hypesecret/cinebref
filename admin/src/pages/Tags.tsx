@@ -56,18 +56,18 @@ export default function Tags() {
       } else {
         await api("/admin/v1/tags", { method: "POST", body: JSON.stringify(values) });
       }
-      message.success("Enregistré");
+      message.success("已保存");
       setModalOpen(false);
       await load();
     } catch (e: any) {
       const detail = e?.detail;
       if (typeof detail === "string") {
-        message.error(`Échec de l’enregistrement : ${detail}`);
+        message.error(`保存失败：${detail}`);
       } else if (detail?.msg) {
         const field = detail?.loc?.slice(-1)[0];
-        message.error(`Échec de l’enregistrement : ${field ? field + " " : ""}${detail.msg}`);
+        message.error(`保存失败：${field ? field + " " : ""}${detail.msg}`);
       } else {
-        message.error(`Échec de l’enregistrement : ${e?.message ?? e}`);
+        message.error(`保存失败：${e?.message ?? e}`);
       }
     }
   };
@@ -75,15 +75,15 @@ export default function Tags() {
   const onDelete = async (row: TagRow) => {
     try {
       await api(`/admin/v1/tags/${row.id}`, { method: "DELETE" });
-      message.success("已Supprimer");
+      message.success("已删除");
       await load();
     } catch (e: any) {
       const detail = e?.detail;
       if (detail?.affected_dramas) {
         const names = detail.affected_dramas.map((d: any) => `#${d.id} ${d.title}`).join("、");
-        Modal.warning({ title: "Tags已被使用，无法Supprimer", content: `影响范围：${names}` });
+        Modal.warning({ title: "标签已被使用，无法删除", content: `影响范围：${names}` });
       } else {
-        message.error(`Supprimer失败：${e?.message ?? e}`);
+        message.error(`删除失败：${e?.message ?? e}`);
       }
     }
   };
@@ -92,9 +92,9 @@ export default function Tags() {
     <Space direction="vertical" style={{ width: "100%" }} size="middle">
       <Space>
         <Button type="primary" onClick={openCreate}>
-          + 新建Tags
+          + 新建标签
         </Button>
-        <Typography.Text type="secondary">共 {rows.length} 个Tags</Typography.Text>
+        <Typography.Text type="secondary">共 {rows.length} 个标签</Typography.Text>
       </Space>
       <Table<TagRow>
         rowKey="id"
@@ -103,19 +103,19 @@ export default function Tags() {
         scroll={{ x: 760 }}
         pagination={{ pageSize: 20, showSizeChanger: true }}
         columns={[
-          { title: "Nom en anglais（必填）", dataIndex: "name_en", render: (v: string) => <Typography.Text code>{v}</Typography.Text> },
-          { title: "Nom en chinois", dataIndex: "name_zh" },
+          { title: "英文名（必填）", dataIndex: "name_en", render: (v: string) => <Typography.Text code>{v}</Typography.Text> },
+          { title: "中文名", dataIndex: "name_zh" },
           { title: "分类", dataIndex: "category", render: (v: string) => v || "-" },
           { title: "关联剧数", dataIndex: "drama_count", width: 90 },
           {
-            title: "Statut",
+            title: "状态",
             dataIndex: "status",
             width: 90,
             render: (v: string) =>
-              v === "enabled" ? <Tag color="green">Activer</Tag> : <Tag>Désactiver</Tag>,
+              v === "enabled" ? <Tag color="green">启用</Tag> : <Tag>停用</Tag>,
           },
           {
-            title: "Actions",
+            title: "操作",
             key: "actions",
             width: 140,
             render: (_, r) => (
@@ -123,9 +123,9 @@ export default function Tags() {
                 <Button type="link" size="small" onClick={() => openEdit(r)}>
                   编辑
                 </Button>
-                <Popconfirm title="确认Supprimer该Tags？" onConfirm={() => onDelete(r)}>
+                <Popconfirm title="确认删除该标签？" onConfirm={() => onDelete(r)}>
                   <Button type="link" size="small" danger>
-                    Supprimer
+                    删除
                   </Button>
                 </Popconfirm>
               </Space>
@@ -134,7 +134,7 @@ export default function Tags() {
         ]}
       />
       <Modal
-        title={editing ? `编辑Tags：${editing.name_en}` : "新建Tags"}
+        title={editing ? `编辑标签：${editing.name_en}` : "新建标签"}
         open={modalOpen}
         onCancel={() => setModalOpen(false)}
         onOk={() => form.submit()}
@@ -142,23 +142,23 @@ export default function Tags() {
       >
         <Form form={form} layout="vertical" onFinish={onSave}>
           <Form.Item
-            label="Nom en anglais"
+            label="英文名"
             name="name_en"
-            rules={[{ required: true, message: "Nom en anglais必填" }]}
+            rules={[{ required: true, message: "英文名必填" }]}
           >
             <Input maxLength={64} placeholder="Urban Fantasy" />
           </Form.Item>
-          <Form.Item label="Nom en chinois" name="name_zh">
+          <Form.Item label="中文名" name="name_zh">
             <Input maxLength={64} placeholder="都市奇幻" />
           </Form.Item>
           <Form.Item label="分类" name="category">
             <Input maxLength={32} placeholder="genre / mood / region" />
           </Form.Item>
-          <Form.Item label="Statut" name="status" initialValue="enabled">
+          <Form.Item label="状态" name="status" initialValue="enabled">
             <Select
               options={[
-                { value: "enabled", label: "Activer" },
-                { value: "disabled", label: "Désactiver" },
+                { value: "enabled", label: "启用" },
+                { value: "disabled", label: "停用" },
               ]}
             />
           </Form.Item>
