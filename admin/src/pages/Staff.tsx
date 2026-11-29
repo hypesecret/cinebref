@@ -104,7 +104,7 @@ export default function Staff() {
         method: "PATCH",
         body: JSON.stringify(values),
       });
-      message.success("已保存");
+      message.success("Enregistré");
       setEditing(null);
       await reload();
     } catch (e) {
@@ -252,7 +252,7 @@ export default function Staff() {
         pagination={{ pageSize: 20, hideOnSinglePage: true }}
         columns={[
           {
-            title: "账号",
+            title: "Identifiant",
             dataIndex: "username",
             width: 190,
             render: (value: string, row) => (
@@ -267,13 +267,13 @@ export default function Staff() {
             ),
           },
           {
-            title: "角色",
+            title: "Rôle",
             dataIndex: "role",
             width: 90,
             render: (value: string) => roleTag(value),
           },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 100,
             render: (value: string) => (
@@ -283,7 +283,7 @@ export default function Staff() {
             ),
           },
           {
-            title: "禁用原因",
+            title: "Motif de désactivation",
             dataIndex: "disable_reason",
             width: 170,
             render: (value: string | null) =>
@@ -298,7 +298,7 @@ export default function Staff() {
               ),
           },
           {
-            title: "最近登录",
+            title: "Dernière connexion",
             dataIndex: "last_login_at",
             width: 150,
             render: (value: string | null) => formatTime(value),
@@ -310,7 +310,7 @@ export default function Staff() {
             render: (value: string) => formatTime(value),
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 200,
             render: (_, row) => {
@@ -348,16 +348,16 @@ export default function Staff() {
       />
 
       <Modal
-        title="新增账号"
+        title="Ajouter un compte"
         open={createOpen}
         onCancel={() => setCreateOpen(false)}
         onOk={() => createForm.submit()}
-        okText="创建"
+        okText="Créer"
         forceRender
       >
         <Form form={createForm} layout="vertical" onFinish={onCreate} preserve={false}>
           <Form.Item
-            label="账号"
+            label="Identifiant"
             name="username"
             extra="3–32 位小写字母、数字或 . _ -；创建后不可修改"
             rules={[
@@ -370,14 +370,14 @@ export default function Staff() {
           >
             <Input placeholder="如 ops-lily" autoComplete="off" />
           </Form.Item>
-          <Form.Item label="显示名" name="display_name">
+          <Form.Item label="Nom affiché" name="display_name">
             <Input maxLength={64} placeholder="如 李莉" />
           </Form.Item>
-          <Form.Item label="角色" name="role" rules={[{ required: true }]}>
+          <Form.Item label="Rôle" name="role" rules={[{ required: true }]}>
             <Select options={ROLE_OPTIONS} />
           </Form.Item>
           <Form.Item
-            label="初始密码"
+            label="Mot de passe initial"
             name="password"
             extra={
               <span>
@@ -400,19 +400,19 @@ export default function Staff() {
       </Modal>
 
       <Modal
-        title={editing ? `编辑账号：${editing.username}` : "编辑账号"}
+        title={editing ? `编辑账号：${editing.username}` : "Modifier le compte"}
         open={editing !== null}
         onCancel={() => setEditing(null)}
         onOk={() => editForm.submit()}
-        okText="保存"
+        okText="Enregistrer"
         forceRender
       >
         <Form form={editForm} layout="vertical" onFinish={onEdit} preserve={false}>
-          <Form.Item label="显示名" name="display_name">
+          <Form.Item label="Nom affiché" name="display_name">
             <Input maxLength={64} />
           </Form.Item>
           <Form.Item
-            label="角色"
+            label="Rôle"
             name="role"
             extra={editing?.id === me?.id ? "不能修改自己的角色" : undefined}
             rules={[{ required: true }]}
@@ -426,7 +426,7 @@ export default function Staff() {
       </Modal>
 
       <Modal
-        title={resetTarget ? `重置密码：${resetTarget.display_name || resetTarget.username}` : "重置密码"}
+        title={resetTarget ? `重置密码：${resetTarget.display_name || resetTarget.username}` : "Réinitialiser le mot de passe"}
         open={resetTarget !== null}
         onCancel={() => setResetTarget(null)}
         okText="确认重置"
@@ -461,7 +461,7 @@ export default function Staff() {
       </Modal>
 
       <Modal
-        title={disableTarget ? `禁用账号：${disableTarget.username}` : "禁用账号"}
+        title={disableTarget ? `禁用账号：${disableTarget.username}` : "Désactiver le compte"}
         open={disableTarget !== null}
         onCancel={() => setDisableTarget(null)}
         okText="确认禁用"
