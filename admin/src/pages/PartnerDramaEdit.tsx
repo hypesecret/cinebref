@@ -168,7 +168,7 @@ export default function PartnerDramaEdit() {
         }),
       });
       setDirty(false);
-      if (!silent) message.success("已保存");
+      if (!silent) message.success("Enregistré");
       await reload();
       return true;
     } catch (e) {
@@ -192,7 +192,7 @@ export default function PartnerDramaEdit() {
     }
     Modal.confirm({
       title: "提交审核",
-      content: "提交后不可修改，需等 MiniTV 运营审核。确认提交？",
+      content: "提交后不可修改，需等 CineBref 运营审核。确认提交？",
       okText: "提交",
       onOk: async () => {
         setSubmitting(true);
@@ -215,12 +215,12 @@ export default function PartnerDramaEdit() {
     Modal.confirm({
       title: `删除《${drama.title}》？`,
       content: "只有草稿且未上传视频的剧集可以删除，删除后不可恢复。",
-      okText: "删除",
+      okText: "Supprimer",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
           await api(`/partner/v1/dramas/${drama.id}`, { method: "DELETE" });
-          message.success("已删除");
+          message.success("Supprimé");
           navigate("/partner/dramas");
         } catch (e) {
           message.error(errorText(e));
@@ -241,7 +241,7 @@ export default function PartnerDramaEdit() {
     setCoverBusy(true);
     try {
       await api(`/partner/v1/dramas/${drama.id}/cover`, { method: "POST", body });
-      message.success("封面已更新");
+      message.success("Affiche mise à jour");
       await reload();
     } catch (e) {
       message.error(errorText(e));
@@ -310,7 +310,7 @@ export default function PartnerDramaEdit() {
     Modal.confirm({
       title: `删除第 ${episode.episode_number} 集？`,
       content: "只有未上传视频的分集可以删除，删除后不可恢复。",
-      okText: "删除",
+      okText: "Supprimer",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
@@ -415,7 +415,7 @@ export default function PartnerDramaEdit() {
   const readyEpisodes = drama.episodes.filter((item) => item.status === "in_review").length;
   const steps = [
     {
-      title: "基本信息",
+      title: "Informations générales",
       desc: "封面 + 简介 ≥30 字",
       done: Boolean(coverUrl) && (drama.synopsis || "").trim().length >= 30,
     },
@@ -430,7 +430,7 @@ export default function PartnerDramaEdit() {
       done: ["pending", "approved", "rejected"].includes(drama.review_state),
     },
     {
-      title: "上架",
+      title: "Publier",
       desc: drama.status === "published" ? "已上架" : "运营安排",
       done: drama.status === "published",
     },
@@ -597,10 +597,10 @@ export default function PartnerDramaEdit() {
         dataSource={drama.episodes}
         locale={{ emptyText: "还没有分集，先添加一集再上传视频" }}
         columns={[
-          { title: "集", dataIndex: "episode_number", width: 70 },
-          { title: "标题", dataIndex: "title" },
+          { title: "Épisode", dataIndex: "episode_number", width: 70 },
+          { title: "Titre", dataIndex: "title" },
           {
-            title: "状态",
+            title: "Statut",
             key: "status",
             width: 120,
             render: (_, row) => {
@@ -613,7 +613,7 @@ export default function PartnerDramaEdit() {
             },
           },
           {
-            title: "时长",
+            title: "Durée",
             dataIndex: "duration_seconds",
             width: 80,
             render: (value: number) => formatDuration(value),
@@ -625,7 +625,7 @@ export default function PartnerDramaEdit() {
             render: (value: number) => (value ? formatFileSize(value) : "-"),
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 230,
             render: (_, row) => (
@@ -644,7 +644,7 @@ export default function PartnerDramaEdit() {
                   disabled={!drama.editable || uploadingId !== null}
                   onClick={() => pickFile(row)}
                 >
-                  {row.status === "not_uploaded" ? "上传" : "替换"}
+                  {row.status === "not_uploaded" ? "Téléverser" : "Remplacer"}
                 </Button>
                 {row.status === "transcoding" && row.upload_status === "created" && (
                   <Button
@@ -765,7 +765,7 @@ export default function PartnerDramaEdit() {
         activeKey={activeTab}
         onChange={setActiveTab}
         items={[
-          { key: "info", label: "基本信息", children: infoTab },
+          { key: "info", label: "Informations générales", children: infoTab },
           { key: "episodes", label: "分集", children: episodesTab },
         ]}
       />
@@ -786,7 +786,7 @@ export default function PartnerDramaEdit() {
           <Form.Item label="集号" name="episode_number" extra="留空自动 +1">
             <InputNumber min={1} max={300} style={{ width: "100%" }} />
           </Form.Item>
-          <Form.Item label="标题" name="title" extra="留空自动生成「第 N 集」">
+          <Form.Item label="Titre" name="title" extra="留空自动生成「第 N 集」">
             <Input maxLength={200} />
           </Form.Item>
         </Form>
@@ -797,14 +797,14 @@ export default function PartnerDramaEdit() {
         open={editOpen}
         onCancel={() => setEditOpen(false)}
         onOk={() => editForm.submit()}
-        okText="保存"
+        okText="Enregistrer"
         forceRender
       >
         <Form form={editForm} layout="vertical" onFinish={saveEpisode} preserve={false}>
           <Form.Item label="集号" name="episode_number" rules={[{ required: true }]}>
             <InputNumber min={1} max={300} style={{ width: "100%" }} />
           </Form.Item>
-          <Form.Item label="标题" name="title" rules={[{ required: true, message: "请输入标题" }]}>
+          <Form.Item label="Titre" name="title" rules={[{ required: true, message: "Saisissez un titre" }]}>
             <Input maxLength={200} />
           </Form.Item>
         </Form>
