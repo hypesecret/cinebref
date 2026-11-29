@@ -153,7 +153,7 @@ export default function PartnerDramas() {
         </Button>
         <Select
           allowClear
-          placeholder="全部状态"
+          placeholder="Tous les statuts"
           style={{ width: 160 }}
           value={status}
           onChange={(value) => {
@@ -177,7 +177,7 @@ export default function PartnerDramas() {
           }}
         />
         <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          只显示你名下的剧集；提交审核后由 MiniTV 运营安排上架。
+          只显示你名下的剧集；提交审核后由 CineBref 运营安排上架。
         </Typography.Text>
       </Space>
 
@@ -241,7 +241,7 @@ export default function PartnerDramas() {
             ),
           },
           {
-            title: "状态",
+            title: "Statut",
             key: "stage",
             width: 100,
             render: (_, row) => (
@@ -253,7 +253,7 @@ export default function PartnerDramas() {
           { title: "免费集数", dataIndex: "free_episode_count", width: 90 },
           { title: "单集金币", dataIndex: "coin_price_per_episode", width: 90 },
           { title: "总集数", dataIndex: "episode_count", width: 80 },
-          { title: "播放量", dataIndex: "play_count", width: 90 },
+          { title: "Vues", dataIndex: "play_count", width: 90 },
           {
             title: "最近更新",
             dataIndex: "updated_at",
@@ -261,7 +261,7 @@ export default function PartnerDramas() {
             render: (value: string) => formatTime(value),
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 80,
             render: (_, row) => <Link to={`/partner/dramas/${row.id}`}>进入</Link>,
