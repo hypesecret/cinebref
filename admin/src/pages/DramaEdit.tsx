@@ -50,10 +50,10 @@ type Drama = {
 type TagOption = { id: number; name_en: string; name_zh: string; status: string; drama_count: number };
 
 const STATUS_LABELS: Record<string, { text: string; color: string }> = {
-  draft: { text: "Brouillon", color: "default" },
-  in_review: { text: "En cours de vérification", color: "orange" },
-  published: { text: "En ligne", color: "green" },
-  unpublished: { text: "Hors ligne", color: "red" },
+  draft: { text: "草稿", color: "default" },
+  in_review: { text: "审核中", color: "orange" },
+  published: { text: "已上架", color: "green" },
+  unpublished: { text: "已下架", color: "red" },
 };
 
 const COVER_MAX_BYTES = 5 * 1024 * 1024;
@@ -74,7 +74,7 @@ export default function DramaEdit() {
   const [urlDraft, setUrlDraft] = useState("");
   const [activeTab, setActiveTab] = useState("info");
   const [coverUrl, setCoverUrl] = useState("");
-  // Processus de publication清单需要知道有多少épisodes已经真正Téléverser了视频
+  // 上架流程清单需要知道有多少集已经真正上传了视频
   const [episodeStats, setEpisodeStats] = useState<{ total: number; uploaded: number } | null>(null);
 
   const load = useCallback(async () => {
@@ -97,7 +97,7 @@ export default function DramaEdit() {
   }, [id, form]);
 
   useEffect(() => {
-    load().catch((e) => message.error(`Échec du chargement：${errorText(e)}`));
+    load().catch((e) => message.error(`加载失败：${errorText(e)}`));
   }, [load]);
 
   const loadEpisodeStats = useCallback(async () => {
@@ -114,7 +114,7 @@ export default function DramaEdit() {
     }
   }, [id]);
 
-  // 切换 Tab 时重新盘点（分épisodes页可能刚登记/Téléverser过）
+  // 切换 Tab 时重新盘点（分集页可能刚登记/上传过）
   useEffect(() => {
     loadEpisodeStats();
   }, [loadEpisodeStats, activeTab]);
@@ -133,11 +133,11 @@ export default function DramaEdit() {
     setSaving(true);
     try {
       await api(`/admin/v1/dramas/${id}`, { method: "PATCH", body: JSON.stringify(values) });
-      message.success("Enregistré");
+      message.success("已保存");
       setDirty(false);
       await load();
     } catch (e: any) {
-      message.error(`Échec de l’enregistrement : ${errorText(e)}`);
+      message.error(`保存失败：${errorText(e)}`);
     } finally {
       setSaving(false);
     }
@@ -158,7 +158,7 @@ export default function DramaEdit() {
       setUrlEditing(false);
       message.success("封面已更新");
     } catch (e: any) {
-      message.error(`封面Téléverser失败：${errorText(e)}`);
+      message.error(`封面上传失败：${errorText(e)}`);
     } finally {
       setCoverBusy(null);
     }
@@ -186,9 +186,9 @@ export default function DramaEdit() {
       form.setFieldValue("cover_url", "");
       setCoverUrl("");
       setDrama((d) => (d ? { ...d, cover_url: "" } : d));
-      message.success("封面已Supprimer");
+      message.success("封面已删除");
     } catch (e: any) {
-      message.error(`Supprimer l’affiche失败：${errorText(e)}`);
+      message.error(`删除封面失败：${errorText(e)}`);
     } finally {
       setCoverBusy(null);
     }
@@ -204,46 +204,46 @@ export default function DramaEdit() {
 
   const statusMeta = STATUS_LABELS[drama.status] ?? { text: drama.status, color: "default" };
 
-  // ---- Processus de publication：Informations générales → 登记分épisodes → Téléverser视频 → Soumettre pour publication ----
+  // ---- 上架流程：基本信息 → 登记分集 → 上传视频 → 提交上架 ----
   const uploadedCount = episodeStats?.uploaded ?? 0;
   const basicsReady = Boolean(drama.cover_url && drama.synopsis?.trim());
   const videosReady = drama.episode_count > 0 && uploadedCount >= drama.episode_count;
   const issues = [
-    !drama.cover_url ? "还没有Téléverser封面" : null,
-    !drama.synopsis?.trim() ? "还没有填写Synopsis" : null,
+    !drama.cover_url ? "还没有上传封面" : null,
+    !drama.synopsis?.trim() ? "还没有填写简介" : null,
     drama.episode_count === 0
-      ? "还没有登记分épisodes"
+      ? "还没有登记分集"
       : !videosReady
-        ? `还有 ${drama.episode_count - uploadedCount} épisodes没有Téléverser视频`
+        ? `还有 ${drama.episode_count - uploadedCount} 集没有上传视频`
         : null,
   ].filter((value): value is string => value !== null);
 
   const flowSteps = [
     {
       key: "info",
-      title: "Informations générales",
-      desc: basicsReady ? "封面 / Synopsis已填" : "补封面、Synopsis、Tags",
+      title: "基本信息",
+      desc: basicsReady ? "封面 / 简介已填" : "补封面、简介、标签",
       done: basicsReady,
     },
     {
       key: "episodes",
-      title: "登记分épisodes",
-      desc: drama.episode_count > 0 ? `${drama.episode_count} épisodes` : "Aucun épisode",
+      title: "登记分集",
+      desc: drama.episode_count > 0 ? `${drama.episode_count} 集` : "还没有分集",
       done: drama.episode_count > 0,
     },
     {
       key: "episodes",
-      title: "Téléverser视频",
+      title: "上传视频",
       desc:
         drama.episode_count > 0
-          ? `${uploadedCount}/${drama.episode_count} épisodes已Téléverser`
-          : "先登记分épisodes",
+          ? `${uploadedCount}/${drama.episode_count} 集已上传`
+          : "先登记分集",
       done: videosReady,
     },
     {
       key: "publish",
-      title: "Soumettre pour publication",
-      desc: "Soumettre à la vérification → publier",
+      title: "提交上架",
+      desc: "提交审核 → 上架",
       done: drama.status === "published",
     },
   ];
@@ -295,13 +295,13 @@ export default function DramaEdit() {
                     {coverUrl ? (
                       <img
                         src={coverUrl}
-                        alt="Aperçu de l’affiche"
+                        alt="封面预览"
                         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                       />
                     ) : (
                       <Space direction="vertical" align="center" size={6} style={{ opacity: 0.55 }}>
                         <PictureOutlined style={{ fontSize: 30 }} />
-                        <Typography.Text type="secondary">点击Téléverser封面</Typography.Text>
+                        <Typography.Text type="secondary">点击上传封面</Typography.Text>
                       </Space>
                     )}
                     {coverBusy === "upload" && (
@@ -329,14 +329,14 @@ export default function DramaEdit() {
                       loading={coverBusy === "upload"}
                       disabled={coverBusy !== null}
                     >
-                      {coverUrl ? "Remplacer" : "Téléverser"}
+                      {coverUrl ? "替换" : "上传"}
                     </Button>
                   </Upload>
                   <Popconfirm
-                    title="Supprimer l’affiche"
-                    description="将从 CDN Retirer该封面，确定Supprimer？"
-                    okText="Supprimer"
-                    cancelText="Annuler"
+                    title="删除封面"
+                    description="将从 CDN 移除该封面，确定删除？"
+                    okText="删除"
+                    cancelText="取消"
                     okButtonProps={{ danger: true }}
                     onConfirm={removeCover}
                     disabled={!coverUrl}
@@ -348,7 +348,7 @@ export default function DramaEdit() {
                       loading={coverBusy === "delete"}
                       disabled={!coverUrl || coverBusy !== null}
                     >
-                      Supprimer
+                      删除
                     </Button>
                   </Popconfirm>
                 </Space>
@@ -393,22 +393,22 @@ export default function DramaEdit() {
 
           <Col xs={24} md={16} lg={17}>
             <Form.Item
-              label="Titre de la série"
+              label="剧名"
               name="title"
-              rules={[{ required: true, message: "Titre de la série必填" }]}
+              rules={[{ required: true, message: "剧名必填" }]}
               style={{ maxWidth: 480 }}
             >
-              <Input maxLength={200} showCount placeholder="请输入Titre de la série" />
+              <Input maxLength={200} showCount placeholder="请输入剧名" />
             </Form.Item>
 
-            <Form.Item label="Synopsis" name="synopsis">
-              <Input.TextArea rows={6} maxLength={20000} showCount placeholder="请输入剧情Synopsis" />
+            <Form.Item label="简介" name="synopsis">
+              <Input.TextArea rows={6} maxLength={20000} showCount placeholder="请输入剧情简介" />
             </Form.Item>
 
-            <Form.Item label="Tags" name="tag_ids" style={{ maxWidth: 640 }}>
+            <Form.Item label="标签" name="tag_ids" style={{ maxWidth: 640 }}>
               <Select
                 mode="multiple"
-                placeholder="选择Tags"
+                placeholder="选择标签"
                 allowClear
                 optionFilterProp="label"
                 options={tagOptions.map((t) => ({
@@ -421,18 +421,18 @@ export default function DramaEdit() {
             <Row gutter={24} style={{ maxWidth: 640 }}>
               <Col span={12}>
                 <Form.Item
-                  label="Épisodes gratuits"
+                  label="免费集数"
                   name="free_episode_count"
-                  tooltip="用户可直接观看的épisodes数，超出的épisodes数需要金币解锁"
+                  tooltip="用户可直接观看的集数，超出的集数需要金币解锁"
                 >
                   <InputNumber min={0} style={{ width: "100%" }} />
                 </Form.Item>
               </Col>
               <Col span={12}>
                 <Form.Item
-                  label="Pièces par épisode"
+                  label="单集金币"
                   name="coin_price_per_episode"
-                  tooltip="解锁单épisodes所需金币"
+                  tooltip="解锁单集所需金币"
                 >
                   <InputNumber min={0} style={{ width: "100%" }} />
                 </Form.Item>
@@ -443,7 +443,7 @@ export default function DramaEdit() {
 
             <Space>
               <Button type="primary" htmlType="submit" icon={<SaveOutlined />} loading={saving}>
-                Enregistrer
+                保存
               </Button>
               <Button
                 icon={<ReloadOutlined />}
@@ -452,7 +452,7 @@ export default function DramaEdit() {
               >
                 重置
               </Button>
-              {dirty && <Typography.Text type="warning">有未Enregistrer的修改</Typography.Text>}
+              {dirty && <Typography.Text type="warning">有未保存的修改</Typography.Text>}
             </Space>
           </Col>
         </Row>
@@ -473,7 +473,7 @@ export default function DramaEdit() {
           </Typography.Title>
           <Tag color={statusMeta.color}>{statusMeta.text}</Tag>
           <Typography.Text type="secondary">
-            ID #{drama.id} · {drama.episode_count} épisodes
+            ID #{drama.id} · {drama.episode_count} 集
           </Typography.Text>
         </Space>
       </Card>
@@ -481,7 +481,7 @@ export default function DramaEdit() {
       {drama.status !== "published" && (
         <Card
           size="small"
-          title="Processus de publication"
+          title="上架流程"
           extra={
             nextStepIndex >= 0 ? (
               <Button
@@ -510,12 +510,12 @@ export default function DramaEdit() {
         activeKey={activeTab}
         onChange={setActiveTab}
         items={[
-          { key: "info", label: "Informations générales", children: infoTab },
-          { key: "episodes", label: "分épisodes", children: <EpisodesPanel dramaId={id!} /> },
-          { key: "groups", label: "Groupes de l’accueil", children: <DramaGroupsPanel dramaId={id!} /> },
+          { key: "info", label: "基本信息", children: infoTab },
+          { key: "episodes", label: "分集", children: <EpisodesPanel dramaId={id!} /> },
+          { key: "groups", label: "首页分组", children: <DramaGroupsPanel dramaId={id!} /> },
           {
             key: "publish",
-            label: "Publication et retrait",
+            label: "发布与下架",
             children: (
               <PublishPanel
                 dramaId={id!}
