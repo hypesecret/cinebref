@@ -350,11 +350,11 @@ function EpisodeEditorModal({
     const values = await form.validateFields().catch(() => null);
     if (!values) return;
     if (isCreate && !(pick.file && pick.meta)) {
-      setError("请先选择要上传的视频文件");
+      setError("Veuillez d’abord choisir une vidéo.");
       return;
     }
     if (pick.file && !pick.meta) {
-      setError(pick.probing ? "正在读取视频信息，请稍候" : "视频信息无效，请重新选择文件");
+      setError(pick.probing ? "Lecture des informations de la vidéo…" : "Informations vidéo invalides. Choisissez un autre fichier.");
       return;
     }
     setPhase("saving");
@@ -450,12 +450,12 @@ function EpisodeEditorModal({
   };
 
   const primaryLabel = isCreate
-    ? "开始上传"
+    ? "Commencer le téléversement"
     : pick.file
       ? editing?.bunny_video_id
-        ? "保存并替换视频"
-        : "保存并上传视频"
-      : "保存";
+        ? "Enregistrer et remplacer la vidéo"
+        : "Enregistrer et téléverser la vidéo"
+      : "Enregistrer";
 
   // ``editing`` is the row from when the dialog opened. Once a replace starts,
   // that badge is stale — a previous 转码失败 must not stay on the title while
@@ -475,17 +475,17 @@ function EpisodeEditorModal({
       <Form form={form} layout="vertical" disabled={busy}>
         <div className="ep-fields">
           <Form.Item
-            label="集数"
+            label="Nombre d’épisodes"
             name="episode_number"
-            rules={[{ required: true, message: "请输入集数" }]}
+            rules={[{ required: true, message: "Saisissez le numéro de l’épisode" }]}
             style={{ marginBottom: 0 }}
           >
             <InputNumber min={1} max={2000} style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item
-            label="标题"
+            label="Titre"
             name="title"
-            rules={[{ required: true, message: "请输入标题" }]}
+            rules={[{ required: true, message: "Saisissez un titre" }]}
             style={{ marginBottom: 0 }}
           >
             <Input placeholder="这一集的标题" maxLength={200} />
@@ -525,7 +525,7 @@ function EpisodeEditorModal({
           <div className="ep-video-copy">
             <div className="ep-video-title">当前视频</div>
             <div className="ep-video-sub">
-              {editing?.duration_seconds ? `时长 ${formatDuration(editing.duration_seconds)}` : "时长未知"}
+              {editing?.duration_seconds ? `时长 ${formatDuration(editing.duration_seconds)}` : "Durée inconnue"}
             </div>
           </div>
           <div className="ep-video-actions">
@@ -649,7 +649,7 @@ function EpisodeEditorModal({
       </Modal>
       <Modal
         open={preview.open}
-        title={preview.open ? preview.title : "预览"}
+        title={preview.open ? preview.title : "Aperçu"}
         width={720}
         footer={null}
         centered
@@ -786,7 +786,7 @@ export default function EpisodesPanel({ dramaId }: { dramaId: string }) {
   const bulkStatus = async (action: "publish" | "unpublish") => {
     if (selectedKeys.length === 0) return;
     setBulkBusy(true);
-    const label = action === "publish" ? "上架" : "下架";
+    const label = action === "publish" ? "Publier" : "Retirer";
     try {
       const res = await api<{ updated: unknown[]; skipped: unknown[] }>(
         "/admin/v1/episodes/bulk-status",
@@ -823,7 +823,7 @@ export default function EpisodesPanel({ dramaId }: { dramaId: string }) {
         {canWrite && <BatchUploadButton onClick={() => setBatchOpen(true)} />}
         <Select
           allowClear
-          placeholder="状态筛选"
+          placeholder="Filtrer par statut"
           style={{ width: 160 }}
           value={status}
           onChange={(value) => setStatus(value)}
@@ -874,17 +874,17 @@ export default function EpisodesPanel({ dramaId }: { dramaId: string }) {
           }),
         }}
         columns={[
-          { title: "集", dataIndex: "episode_number", width: 70 },
+          { title: "Épisode", dataIndex: "episode_number", width: 70 },
           {
-            title: "标题",
+            title: "Titre",
             dataIndex: "title",
             ellipsis: true,
             render: (value: string) =>
               value || <Typography.Text type="secondary">未命名</Typography.Text>,
           },
-          { title: "时长", dataIndex: "duration_seconds", width: 90, render: (value: number) => formatDuration(value) },
+          { title: "Durée", dataIndex: "duration_seconds", width: 90, render: (value: number) => formatDuration(value) },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 110,
             render: (value: string) => {
@@ -893,7 +893,7 @@ export default function EpisodesPanel({ dramaId }: { dramaId: string }) {
             },
           },
           {
-            title: "操作",
+            title: "Actions",
             width: 300,
             render: (_, row) => (
               <Space size={12} wrap>
@@ -915,7 +915,7 @@ export default function EpisodesPanel({ dramaId }: { dramaId: string }) {
                     style={row.status === "transcode_failed" ? { padding: 0 } : undefined}
                     onClick={() => openEditor(row)}
                   >
-                    {row.status === "transcode_failed" ? "重新上传" : "上传"}
+                    {row.status === "transcode_failed" ? "重新上传" : "Téléverser"}
                   </Button>
                 )}
                 {canWrite && (
