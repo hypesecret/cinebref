@@ -5,14 +5,14 @@ import { PosterImage, formatPlays } from "./ui";
 
 /**
  * Website trial surface: public data only - for every category the first few
- * shows that have free episodes. Free episodes play here; locked episodes and
+ * séries that have épisodes gratuits. Free episodes play here; épisodes verrouillés and
  * "view all" send users to the app.
  */
 function PreviewCard({ drama }: { drama: PreviewDrama }) {
   const locked = Math.max(0, drama.episode_count - drama.free_playable_count);
   const meta = [
     drama.tags.slice(0, 2).join(" · "),
-    drama.play_count > 0 ? `${formatPlays(drama.play_count)} plays` : "",
+    drama.play_count > 0 ? `${formatPlays(drama.play_count)} vues` : "",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -21,13 +21,13 @@ function PreviewCard({ drama }: { drama: PreviewDrama }) {
       <span className="poster-frame">
         <PosterImage src={drama.cover_url} alt={`${drama.title} cover`} />
         <span className="preview-badge">
-          {drama.free_playable_count === 1 ? "1 free episode" : `${drama.free_playable_count} free episodes`}
+          {drama.free_playable_count === 1 ? "1 épisode gratuit" : `${drama.free_playable_count} épisodes gratuits`}
         </span>
         <span className="poster-overlay">
-          <span className="poster-overlay-play">▶ Watch free</span>
+          <span className="poster-overlay-play">▶ Regarder gratuitement</span>
           {locked > 0 && (
             <span className="poster-overlay-note">
-              {locked === 1 ? "1 locked episode" : `${locked} locked episodes`} in the app
+              {locked === 1 ? "1 épisode verrouillé" : `${locked} épisodes verrouillés`} dans l’application
             </span>
           )}
         </span>
@@ -46,7 +46,7 @@ export default function PreviewPage() {
     setError("");
     fetchPreviewCatalog()
       .then(setData)
-      .catch(() => setError("Could not load the free preview. Check the local API and retry."));
+      .catch(() => setError("Impossible de charger l’aperçu gratuit. Vérifiez la connexion et réessayez."));
   };
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function PreviewPage() {
 
   const loading = !data && !error;
   // Categories only surface as their own row when they can fill it; single-show
-  // genres still reach viewers through the "All shows" row.
+  // genres still reach viewers through the "Toutes les séries" row.
   const rows = (data?.categories ?? []).filter((category) => category.id === 0 || category.total >= 2);
 
   return (
@@ -63,32 +63,32 @@ export default function PreviewPage() {
       <section className="section preview-hero">
         <div className="shell">
           <a className="back-link" href="#home">
-            ← Back to home
+            ← Retour à l’accueil
           </a>
-          <span className="eyebrow">Free Preview</span>
-          <h1>Watch free episodes online</h1>
+          <span className="eyebrow">Aperçu gratuit</span>
+          <h1>Watch épisodes gratuits online</h1>
           <p className="section-sub preview-lede">
-            The first {data?.limit ?? 7} shows in every category stream free right here in your browser.
-            Paid episodes and the full library unlock in the MiniTV app.
+            Les {data?.limit ?? 7} premières séries de chaque catégorie sont accessibles gratuitement dans votre navigateur.
+            Les épisodes payants et le catalogue complet sont accessibles sur CineBref.
           </p>
           <ul className="preview-notes">
             <li>
               <span className="preview-note-icon" aria-hidden="true">
                 ▶
               </span>
-              Free episodes play instantly — no account needed
+              Les épisodes gratuits sont accessibles immédiatement, sans compte.
             </li>
             <li>
               <span className="preview-note-icon" aria-hidden="true">
                 🔒
               </span>
-              Paid episodes stay in the app
+              Paid episodes stay dans l’application
             </li>
             <li>
               <span className="preview-note-icon" aria-hidden="true">
                 ↓
               </span>
-              Download the app to watch every episode
+              Téléchargez l’application pour regarder tous les épisodes
             </li>
           </ul>
         </div>
@@ -99,7 +99,7 @@ export default function PreviewPage() {
           <div className="error-banner">
             <span>{error}</span>
             <button type="button" className="btn btn-ghost btn-sm" onClick={load}>
-              Retry
+              Réessayer
             </button>
           </div>
         </div>
@@ -136,12 +136,12 @@ export default function PreviewPage() {
                   <h2>{category.name}</h2>
                   <p className="section-sub">
                     {category.total > category.dramas.length
-                      ? `Showing the first ${category.dramas.length} of ${category.total} shows — the rest are in the app`
-                      : `${category.total} ${category.total === 1 ? "show" : "shows"} with free episodes`}
+                      ? `Affichage des ${category.dramas.length} sur ${category.total} séries — the rest are dans l’application`
+                      : `${category.total} ${category.total === 1 ? "show" : "shows"} with épisodes gratuits`}
                   </p>
                 </div>
                 <a className="text-link" href="#download">
-                  View all in the app →
+                  View all dans l’application →
                 </a>
               </div>
               <div className="poster-grid preview-grid">
@@ -155,7 +155,7 @@ export default function PreviewPage() {
 
       {!loading && !error && rows.length === 0 && (
         <div className="shell">
-          <p className="empty-state">No free episodes are live yet. Check back after the next release.</p>
+          <p className="empty-state">No épisodes gratuits are live yet. Check back after the next release.</p>
         </div>
       )}
 
@@ -164,18 +164,17 @@ export default function PreviewPage() {
           <div className="shell">
             <div className="download-card">
               <div className="download-copy">
-                <span className="eyebrow">Want more?</span>
-                <h2>Unlock every episode in the app</h2>
+                <span className="eyebrow">Envie d’aller plus loin ?</span>
+                <h2>Unlock every episode dans l’application</h2>
                 <p>
-                  Coins or a membership unlock paid episodes, downloads and the full library — while free
-                  previews stay available here on the web.
+                  Les pièces ou l’abonnement donnent accès aux épisodes payants et au catalogue complet. Les aperçus gratuits restent accessibles ici.
                 </p>
                 <div className="store-buttons">
                   <a className="btn btn-primary" href="#download">
-                    Get the MiniTV app
+                    Découvrir CineBref
                   </a>
                   <a className="btn btn-ghost" href="#premium">
-                    See plans
+                    Voir les offres
                   </a>
                 </div>
               </div>
