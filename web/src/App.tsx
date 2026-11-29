@@ -383,7 +383,7 @@ function HomePage() {
                           ? "btn btn-primary btn-block plan-cta"
                           : "btn btn-ghost btn-block plan-cta"
                       }
-                      href="https://h5.minitv.us"
+                      href={WEB_APP_URL}
                     >
                       S’abonner sur le site
                     </a>
@@ -507,7 +507,7 @@ function HomePage() {
             </div>
             <div className="qr-block">
               <div className="qr-tile">
-                <img src="/qr-web.png" alt="QR code to watch CineBref in your browser" />
+                <img src="/qr-web.png" alt="Code QR pour regarder CineBref dans votre navigateur" />
               </div>
               <p className="qr-caption">Scannez pour regarder en ligne</p>
             </div>
