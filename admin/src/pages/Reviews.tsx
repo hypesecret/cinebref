@@ -36,8 +36,8 @@ type Payload = {
 };
 
 const TABS = [
-  { key: "pending", label: "待审核" },
-  { key: "approved", label: "待上架" },
+  { key: "pending", label: "À examiner" },
+  { key: "approved", label: "À publier" },
   { key: "rejected", label: "已驳回" },
 ];
 
@@ -108,7 +108,7 @@ export default function Reviews() {
       onOk: async () => {
         try {
           await api(`/admin/v1/reviews/${row.id}/publish`, { method: "POST" });
-          message.success("已上架");
+          message.success("En ligne");
           await refresh();
         } catch (e) {
           message.error(errorText(e));
@@ -187,7 +187,7 @@ export default function Reviews() {
             ),
           },
           {
-            title: "供应商",
+            title: "Partenaire de contenu",
             key: "supplier",
             width: 160,
             render: (_, row) => row.supplier?.name ?? "-",
@@ -201,7 +201,7 @@ export default function Reviews() {
             render: (value: string | null) => formatTime(value),
           },
           {
-            title: "状态",
+            title: "Statut",
             key: "state",
             width: 100,
             render: (_, row) =>
@@ -214,7 +214,7 @@ export default function Reviews() {
               ),
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 190,
             render: (_, row) =>
