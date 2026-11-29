@@ -22,10 +22,9 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-inner">
         <a className="brand" href="#home">
-          <img className="brand-mark" src="/brand/minitv-icon.png" alt="" aria-hidden="true" />
           CineBref
         </a>
-        <nav className="site-nav" aria-label="Main">
+        <nav className="site-nav" aria-label="Navigation principale">
           {nav.map((item) => (
             <a
               key={item.label}
@@ -57,7 +56,6 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <a className="brand" href="#home">
-              <img className="brand-mark" src="/brand/minitv-icon.png" alt="" aria-hidden="true" />
               CineBref
             </a>
             <p>Le cinéma africain, en format court.</p>
