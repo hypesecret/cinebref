@@ -136,7 +136,7 @@ export default function PreviewPage() {
                   <h2>{category.name}</h2>
                   <p className="section-sub">
                     {category.total > category.dramas.length
-                      ? `Affichage des ${category.dramas.length} sur ${category.total} séries — the rest are dans l’application`
+                      ? `Affichage des ${category.dramas.length} sur ${category.total} séries — le reste est disponible dans l’application`
                       : `${category.total} ${category.total === 1 ? "show" : "shows"} with épisodes gratuits`}
                   </p>
                 </div>
