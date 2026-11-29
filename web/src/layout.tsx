@@ -8,7 +8,7 @@ export const ADMIN_URL = "/admin";
 type NavItem = { label: string; href: string; external?: boolean };
 
 const nav: NavItem[] = [
-  { label: "Home", href: "#home" },
+  { label: "Accueil", href: "#home" },
   { label: "Séries", href: "#shows" },
   { label: "Aperçu gratuit", href: "#preview" },
   { label: "Regarder en ligne", href: WEB_APP_URL, external: true },
