@@ -289,7 +289,7 @@ export function MePage({
             <i>
               {t(locale, user.membership.canceling ? "premium_ends_on" : "premium_active_until", {
                 date: user.membership.until
-                  ? new Date(user.membership.until).toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
+                  ? new Date(user.membership.until).toLocaleDateString(locale === "zh" ? "zh-CN" : "fr-FR", {
                       month: "short",
                       day: "numeric",
                       year: "numeric",
@@ -964,10 +964,10 @@ function SettingsSheet({
             <div className="me-seg">
               <button
                 type="button"
-                className={locale === "en" ? "on" : ""}
-                onClick={() => onLocale("en")}
+                className={locale === "fr" ? "on" : ""}
+                onClick={() => onLocale("fr")}
               >
-                English
+                Français
               </button>
               <button
                 type="button"
