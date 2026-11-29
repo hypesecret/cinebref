@@ -65,14 +65,14 @@ type BannerRow = {
 type FloorDrama = { id: number; title: string; cover_url: string; position: number };
 
 const STYLES: { value: FloorStyle; label: string; hint: string }[] = [
-  { value: "poster3", label: "三列海报卡", hint: "竖版海报加角标，最强曝光位" },
-  { value: "rank", label: "横滑榜单卡", hint: "编号横排，适合榜单类分组" },
-  { value: "grid2", label: "双列网格卡", hint: "宽幅封面，适合专题合辑" },
+  { value: "poster3", label: "Affiche sur trois colonnes", hint: "Affiche verticale avec badge, emplacement vedette" },
+  { value: "rank", label: "Classement horizontal", hint: "Numérotation horizontale, idéale pour les classements" },
+  { value: "grid2", label: "Grille sur deux colonnes", hint: "Couverture panoramique, idéale pour les collections thématiques" },
 ];
 
 const BADGES: { value: FloorBadge; label: string }[] = [
-  { value: "rank", label: "自动排名" },
-  { value: "label", label: "营销标签" },
+  { value: "rank", label: "Classement automatique" },
+  { value: "label", label: "Badge promotionnel" },
 ];
 
 const BANNER_LIMIT = 3;
@@ -106,7 +106,7 @@ function MoveButtons({
 }) {
   return (
     <Space size={0}>
-      <Tooltip title="上移">
+      <Tooltip title="Monter">
         <Button
           size="small"
           type="text"
@@ -119,7 +119,7 @@ function MoveButtons({
           style={{ ...ICON_BTN, color: canUp ? "#595550" : "#d9d9d9" }}
         />
       </Tooltip>
-      <Tooltip title="下移">
+      <Tooltip title="Descendre">
         <Button
           size="small"
           type="text"
@@ -333,7 +333,7 @@ export function HomeOpsPage() {
         </div>
 
         <Card
-          title="频道 Tab"
+          title="Onglet de navigation"
           size="small"
           styles={{ body: { paddingTop: 10 } }}
           extra={
@@ -386,7 +386,7 @@ export function HomeOpsPage() {
                           size="small"
                           style={{ width: "100%" }}
                           value={tab.group_id ?? undefined}
-                          placeholder="绑定分组"
+                          placeholder="Associer un groupe"
                           options={groups.map((group) => ({ value: group.id, label: group.name }))}
                           onChange={(groupId) => patchTab(tab, { group_id: groupId })}
                           onClick={(event) => event.stopPropagation()}
@@ -419,7 +419,7 @@ export function HomeOpsPage() {
                           }}
                           onCancel={(event) => event?.stopPropagation()}
                         >
-                          <Tooltip title="删除频道">
+                          <Tooltip title="Supprimer l’onglet">
                             <Button
                               size="small"
                               type="text"
@@ -436,12 +436,12 @@ export function HomeOpsPage() {
                 </DragRow>
               );
             })}
-            {tabs.length === 0 ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="还没有频道" /> : null}
+            {tabs.length === 0 ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Aucun onglet pour le moment" /> : null}
           </Space>
         </Card>
 
         <Card
-          title="Banner 轮播"
+          title="Carrousel de bannières"
           size="small"
           styles={{ body: { paddingTop: 10 } }}
           extra={
@@ -520,7 +520,7 @@ export function HomeOpsPage() {
         </Card>
 
         <Card
-          title="发现页楼层"
+          title="Sections de la page Découvrir"
           size="small"
           styles={{ body: { paddingTop: 10 } }}
           extra={
@@ -565,7 +565,7 @@ export function HomeOpsPage() {
               >
                 {(onArm) => (
                   <>
-                    <Handle onArm={onArm} title="按住拖动排序，也可用右侧箭头微调" />
+                    <Handle onArm={onArm} title="Maintenez et faites glisser pour trier, ou utilisez les flèches à droite." />
                     <div style={{ minWidth: 0 }}>
                       <Typography.Text style={{ fontSize: 13 }}>{group.name}</Typography.Text>
                       <Typography.Text type="secondary" style={{ marginLeft: 6, fontSize: 11 }}>
@@ -612,7 +612,7 @@ export function HomeOpsPage() {
             );
           })}
             {discoverFloors.length === 0 ? (
-              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="还没有启用的分组" />
+              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Aucun groupe actif" />
             ) : null}
           </Space>
         </Card>
@@ -655,7 +655,7 @@ export function HomeOpsPage() {
         <Input
           allowClear
           prefix={<SearchOutlined style={{ color: GRAY }} />}
-          placeholder="搜索剧名"
+          placeholder="Rechercher une série"
           value={bannerSearch}
           onChange={(event) => setBannerSearch(event.target.value)}
           style={{ marginBottom: 12 }}
@@ -667,7 +667,7 @@ export function HomeOpsPage() {
             .filter((drama) => !keyword || drama.title.toLowerCase().includes(keyword))
             .sort((a, b) => Number(a.inBanner) - Number(b.inBanner));
           if (dramas.length === 0) {
-            return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="还没有已上架的剧" />;
+            return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Aucune série publiée" />;
           }
           if (pool.length === 0) {
             return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={`没有匹配「${bannerSearch}」的剧`} />;
@@ -854,7 +854,7 @@ function BannerCard({
       <div style={{ position: "relative" }}>
         <BannerArt banner={banner} height={96} />
         <span style={{ position: "absolute", left: 6, top: 6 }}>
-          <Handle onArm={() => setArmed(true)} title="按住拖动调整轮播顺序" />
+          <Handle onArm={() => setArmed(true)} title="Maintenez et faites glisser pour réorganiser le carrousel" />
         </span>
         <span
           style={{
@@ -874,17 +874,17 @@ function BannerCard({
         </span>
       </div>
       <div style={{ padding: 8 }}>
-        <Field label="钩子文案">
+        <Field label="Texte d’accroche">
           <Input
             size="small"
             value={banner.kicker}
-            placeholder="如 独家首发"
+            placeholder="Ex. : En exclusivité"
             maxLength={80}
             onChange={(event) => onChange("kicker", event.target.value)}
             onBlur={() => onCommit("kicker", banner.kicker)}
           />
         </Field>
-        <Field label="大标题">
+        <Field label="Titre principal">
           <Input
             size="small"
             value={banner.headline}
@@ -900,10 +900,10 @@ function BannerCard({
             style={{ fontSize: 11, minWidth: 0, flex: 1 }}
             ellipsis={{ tooltip: banner.title }}
           >
-            {banner.title ?? "未选择剧"}
+            {banner.title ?? "Aucune série sélectionnée"}
           </Typography.Text>
           <Space size={0} style={{ flex: "0 0 auto" }}>
-            <Tooltip title="前移">
+            <Tooltip title="Déplacer vers la gauche">
               <Button
                 size="small"
                 type="text"
@@ -913,7 +913,7 @@ function BannerCard({
                 style={{ ...ICON_BTN, color: canUp ? "#595550" : "#d9d9d9" }}
               />
             </Tooltip>
-            <Tooltip title="后移">
+            <Tooltip title="Déplacer vers la droite">
               <Button
                 size="small"
                 type="text"
@@ -923,8 +923,8 @@ function BannerCard({
                 style={{ ...ICON_BTN, color: canDown ? "#595550" : "#d9d9d9" }}
               />
             </Tooltip>
-            <Popconfirm title="从轮播移除？" okText="移除" cancelText="Annuler" okButtonProps={{ danger: true }} onConfirm={onRemove}>
-              <Tooltip title="移除">
+            <Popconfirm title="Retirer du carrousel ?" okText="Retirer" cancelText="Annuler" okButtonProps={{ danger: true }} onConfirm={onRemove}>
+              <Tooltip title="Retirer">
                 <Button
                   size="small"
                   type="text"
@@ -1021,7 +1021,7 @@ function BannerArt({ banner, height }: { banner: BannerRow; height: number }) {
               overflow: "hidden",
             }}
           >
-            {banner.headline || banner.title || "大标题"}
+            {banner.headline || banner.title || "Titre principal"}
           </div>
         </div>
       </div>
@@ -1064,7 +1064,7 @@ function PhonePreview({
         type="secondary"
         style={{ display: "block", textAlign: "center", marginBottom: 8, fontSize: 12 }}
       >
-        实时预览 · {isDiscover ? "Découvrir" : (tab?.title_zh || tab?.title_en || "频道")}
+        实时预览 · {isDiscover ? "Découvrir" : (tab?.title_zh || tab?.title_en || "Onglet")}
       </Typography.Text>
       <div
         style={{
@@ -1462,7 +1462,7 @@ function FloorArt({
                 {drama.title}
               </div>
               <div style={{ fontSize: 9, color: GRAY, marginTop: 3 }}>
-                {badge === "rank" ? `NO.${index + 1}` : "独家热播"}
+                {badge === "rank" ? `NO.${index + 1}` : "Exclusivité tendance"}
               </div>
             </div>
           </div>
@@ -1495,7 +1495,7 @@ function FloorArt({
                   fontWeight: marketing ? 600 : 400,
                 }}
               >
-                {badge === "label" ? (marketing ? "首发" : "热播") : index + 1}
+                {badge === "label" ? (marketing ? "Première diffusion" : "Tendance") : index + 1}
               </span>
             </div>
             <div
@@ -1596,7 +1596,7 @@ function AddTabModal({
       destroyOnHidden
       onOk={async () => {
         if (!code.trim() || !titleEn.trim() || groupId == null) {
-          message.warning("编码、英文标题和分组都要填");
+          message.warning("Le code, le titre anglais et le groupe sont obligatoires.");
           return;
         }
         await onCreate({ code: code.trim(), title_en: titleEn.trim(), title_zh: titleZh.trim(), group_id: groupId });
@@ -1608,18 +1608,18 @@ function AddTabModal({
     >
       <Space direction="vertical" size={8} style={{ width: "100%" }}>
         <Field label="Nom en chinois">
-          <Input value={titleZh} placeholder="如 榜单" onChange={(event) => setTitleZh(event.target.value)} />
+          <Input value={titleZh} placeholder="Ex. : Classement" onChange={(event) => setTitleZh(event.target.value)} />
         </Field>
         <Field label="Nom en anglais">
-          <Input value={titleEn} placeholder="如 Ranking" onChange={(event) => setTitleEn(event.target.value)} />
+          <Input value={titleEn} placeholder="Ex. : Ranking" onChange={(event) => setTitleEn(event.target.value)} />
         </Field>
         <Field label="Code">
-          <Input value={code} placeholder="如 ranking" onChange={(event) => setCode(event.target.value)} />
+          <Input value={code} placeholder="Ex. : ranking" onChange={(event) => setCode(event.target.value)} />
         </Field>
-        <Field label="绑定分组">
+        <Field label="Associer un groupe">
           <Select
             style={{ width: "100%" }}
-            placeholder="这个频道打开哪个分组"
+            placeholder="Quel groupe cet onglet doit-il ouvrir ?"
             value={groupId ?? undefined}
             options={groups.map((group) => ({ value: group.id, label: group.name }))}
             onChange={setGroupId}
@@ -1650,7 +1650,7 @@ function AddFloorModal({
       destroyOnHidden
       onOk={async () => {
         if (groupId == null) {
-          message.warning("先选一个分组");
+          message.warning("Choisissez d’abord un groupe");
           return;
         }
         await onPick(groupId);
@@ -1660,7 +1660,7 @@ function AddFloorModal({
       <Field label="Choisir un groupe">
         <Select
           style={{ width: "100%" }}
-          placeholder="从已停用或未上首页的分组里挑"
+          placeholder="Choisissez parmi les groupes désactivés ou absents de l’accueil"
           value={groupId ?? undefined}
           options={groups.map((group) => ({ value: group.id, label: `${group.name}（${group.drama_count} 部）` }))}
           onChange={setGroupId}
