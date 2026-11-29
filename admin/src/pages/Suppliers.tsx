@@ -116,7 +116,7 @@ export default function Suppliers() {
             method: "POST",
             body: JSON.stringify({ status: disabling ? "disabled" : "active" }),
           });
-          message.success("已保存");
+          message.success("Enregistré");
           await reload();
         } catch (e) {
           message.error(errorText(e));
@@ -171,9 +171,9 @@ export default function Suppliers() {
         pagination={false}
         scroll={{ x: 1000 }}
         columns={[
-          { title: "供应商", dataIndex: "name", width: 180 },
+          { title: "Partenaire de contenu", dataIndex: "name", width: 180 },
           {
-            title: "联系人",
+            title: "Contact",
             key: "contact",
             width: 200,
             render: (_, row) => (
@@ -186,7 +186,7 @@ export default function Suppliers() {
             ),
           },
           {
-            title: "绑定账号",
+            title: "Compte associé",
             key: "account",
             width: 230,
             render: (_, row) =>
@@ -204,22 +204,22 @@ export default function Suppliers() {
                 </Button>
               ),
           },
-          { title: "剧数", dataIndex: "drama_count", width: 80 },
+          { title: "Nombre de séries", dataIndex: "drama_count", width: 80 },
           {
-            title: "分成",
+            title: "Partage des revenus",
             dataIndex: "revenue_share_bps",
             width: 100,
             render: (value: number) => `${(value / 100).toFixed(0)}%`,
           },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 90,
             render: (value: string) =>
               value === "active" ? <Tag color="green">启用</Tag> : <Tag>已禁用</Tag>,
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 180,
             render: (_, row) => (
@@ -242,11 +242,11 @@ export default function Suppliers() {
       />
 
       <Modal
-        title="新建供应商"
+        title="Ajouter un partenaire"
         open={createOpen}
         onCancel={() => setCreateOpen(false)}
         onOk={() => createForm.submit()}
-        okText="创建"
+        okText="Créer"
         forceRender
       >
         <Form form={createForm} layout="vertical" onFinish={onCreate} preserve={false}>
@@ -257,11 +257,11 @@ export default function Suppliers() {
           >
             <Input maxLength={100} placeholder="如 星野传媒" />
           </Form.Item>
-          <Form.Item label="联系人" name="contact_name">
+          <Form.Item label="Contact" name="contact_name">
             <Input maxLength={64} />
           </Form.Item>
           <Form.Item
-            label="联系邮箱"
+            label="E-mail de contact"
             name="contact_email"
             rules={[{ type: "email", message: "邮箱格式不正确" }]}
           >
@@ -283,7 +283,7 @@ export default function Suppliers() {
         open={shareTarget !== null}
         onCancel={() => setShareTarget(null)}
         onOk={() => shareForm.submit()}
-        okText="保存"
+        okText="Enregistrer"
         forceRender
       >
         <Form form={shareForm} layout="vertical" onFinish={onShare} preserve={false}>
@@ -323,7 +323,7 @@ export default function Suppliers() {
             <Input autoComplete="off" />
           </Form.Item>
           <Form.Item
-            label="初始密码"
+            label="Mot de passe initial"
             name="password"
             rules={[
               { required: true, message: "请输入初始密码" },
