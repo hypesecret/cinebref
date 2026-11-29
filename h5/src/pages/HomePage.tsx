@@ -24,7 +24,7 @@ interface Props {
  */
 const DEFAULT_TAB: ChannelTab = {
   code: "discover",
-  title_en: "Discover",
+  title_en: "Découvrir",
   title_zh: "发现",
   position: 0,
   locked: true,
@@ -94,6 +94,7 @@ export function HomePage({ locale, onOpen }: Props) {
   if (error) return <div className="center"><button className="retry" onClick={load}>{t(locale, "retry")}</button></div>;
 
   const shown = tabs.length > 0 ? tabs : [DEFAULT_TAB];
+  const channelNames: Record<string, string> = { discover: "Découvrir", ranking: "Classement", free: "Gratuit", latest: "Nouveautés", popular: "Tendances" };
   const tab = shown[tabIndex] ?? DEFAULT_TAB;
   const discover = tab.locked || tabIndex === 0;
   const bound = groups.find((item) => item.id === tab.group_id) ?? null;
@@ -114,7 +115,7 @@ export function HomePage({ locale, onOpen }: Props) {
                 className={active ? "channel-tab on" : "channel-tab"}
                 onClick={() => setTabIndex(index)}
               >
-                <span>{locale === "zh" && item.title_zh ? item.title_zh : item.title_en}</span>
+                <span>{locale === "zh" && item.title_zh ? item.title_zh : channelNames[item.code] ?? item.title_en}</span>
                 {active && <span className="channel-indicator" />}
               </button>
             );
