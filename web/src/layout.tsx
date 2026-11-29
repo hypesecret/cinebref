@@ -1,20 +1,20 @@
 /** Full web app (the H5 build on its own domain). Anything that leaves the
  * marketing site goes through this constant so the URL is never typed twice. */
-export const WEB_APP_URL = "https://h5.minitv.us";
+export const WEB_APP_URL = "/app";
 
 /** Operator console. Linked from the footer so the public nav stays clean. */
-export const ADMIN_URL = "https://admin.minitv.us";
+export const ADMIN_URL = "/admin";
 
 type NavItem = { label: string; href: string; external?: boolean };
 
 const nav: NavItem[] = [
   { label: "Home", href: "#home" },
-  { label: "Shows", href: "#shows" },
-  { label: "Free Preview", href: "#preview" },
-  { label: "Watch Online", href: WEB_APP_URL, external: true },
+  { label: "Séries", href: "#shows" },
+  { label: "Aperçu gratuit", href: "#preview" },
+  { label: "Regarder en ligne", href: WEB_APP_URL, external: true },
   { label: "Premium", href: "#premium" },
-  { label: "About", href: "#about" },
-  { label: "Download App", href: "#download" },
+  { label: "À propos", href: "#about" },
+  { label: "Télécharger l’application", href: "#download" },
 ];
 
 export function SiteHeader() {
@@ -43,7 +43,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <a className="btn btn-primary btn-sm" href="#download">
-          Get the app
+          Découvrir CineBref
         </a>
       </div>
     </header>
@@ -63,35 +63,35 @@ export function SiteFooter() {
             <p>Le cinéma africain, en format court.</p>
           </div>
           <div className="footer-col">
-            <h4>Product</h4>
-            <a href="#shows">Shows</a>
-            <a href="#preview">Free Preview</a>
+            <h4>Offre</h4>
+            <a href="#shows">Séries</a>
+            <a href="#preview">Aperçu gratuit</a>
             <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-              Watch Online ↗
+              Regarder en ligne ↗
             </a>
             <a href="#premium">Premium</a>
-            <a href="#download">Download App</a>
+            <a href="#download">Télécharger l’application</a>
           </div>
           <div className="footer-col">
-            <h4>Company</h4>
-            <a href="#about">About</a>
+            <h4>Entreprise</h4>
+            <a href="#about">À propos</a>
             <a href="#home">Contact</a>
           </div>
           <div className="footer-col">
-            <h4>Legal</h4>
+            <h4>Informations légales</h4>
             <a href="/terms" onClick={(event) => event.preventDefault()}>
-              Terms
+              Conditions d’utilisation
             </a>
-            <a href="/privacy.html">Privacy</a>
+            <a href="/privacy.html">Confidentialité</a>
             <a href="/cookies" onClick={(event) => event.preventDefault()}>
-              Cookie Settings
+              Paramètres des cookies
             </a>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} CineBref. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} CineBref. Tous droits réservés.</span>
           <div className="footer-bottom-meta">
-            <span>Prices shown in USD. Subscriptions are billed in the app.</span>
+            <span>Les conditions tarifaires seront précisées au lancement.</span>
             <a
               className="footer-admin"
               href={ADMIN_URL}
@@ -99,7 +99,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               title="CineBref admin console"
             >
-              Admin
+              Administration
               <span aria-hidden="true">↗</span>
             </a>
           </div>
