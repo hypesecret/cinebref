@@ -49,11 +49,11 @@ type Summary = {
 type StaffRow = { id: number; username: string; display_name: string; role: string; status: string };
 
 const SCOPE_LABELS: Record<string, string> = {
-  read: "读",
-  write: "写",
-  delete: "删除",
-  billing: "财务",
-  staff: "账号",
+  read: "Lecture",
+  write: "Écriture",
+  delete: "Supprimer",
+  billing: "Finance",
+  staff: "Compte",
 };
 
 /** Only the first three are offered here; billing/staff stay admin-session-only. */
@@ -64,11 +64,11 @@ const SCOPE_OPTIONS = [
 ];
 
 const TTL_OPTIONS = [
-  { value: 30, label: "30 天" },
-  { value: 90, label: "90 天" },
-  { value: 180, label: "180 天" },
-  { value: 365, label: "365 天" },
-  { value: 0, label: "长期（不推荐）" },
+  { value: 30, label: "30 jours" },
+  { value: 90, label: "90 jours" },
+  { value: 180, label: "180 jours" },
+  { value: 365, label: "365 jours" },
+  { value: 0, label: "Illimitée (déconseillé)" },
 ];
 
 /** One source of truth for the copy-paste commands (see docs/cli-execution-plan.md §3.7). */
@@ -79,14 +79,14 @@ const cliOneLiner = (key: string) =>
   `curl -fsSL https://minitv.us/cli/install.sh | MINITV_API_KEY='${key}' sh`;
 
 const STATE_TAG: Record<KeyState, { color: string; label: string }> = {
-  active: { color: "green", label: "有效" },
-  expiring: { color: "orange", label: "即将到期" },
-  expired: { color: "red", label: "已过期" },
-  revoked: { color: "default", label: "已撤销" },
+  active: { color: "green", label: "Actif" },
+  expiring: { color: "orange", label: "Expire bientôt" },
+  expired: { color: "red", label: "Expiré" },
+  revoked: { color: "default", label: "Révoqué" },
 };
 
 function scopeText(scopes: string[]): string {
-  if (!scopes.length) return "跟随角色";
+  if (!scopes.length) return "Selon le rôle";
   return scopes.map((scope) => SCOPE_LABELS[scope] ?? scope).join(" · ");
 }
 
@@ -171,7 +171,7 @@ export default function ApiKeys() {
       });
       setEditing(null);
       reload();
-      message.success("已保存");
+      message.success("Enregistré");
     } catch (e) {
       message.error(errorText(e));
     }
@@ -181,7 +181,7 @@ export default function ApiKeys() {
     confirm({
       title: `轮换密钥 ${row.name}`,
       content: "旧密钥会立即失效，正在使用它的自动化会中断。",
-      okText: "轮换",
+      okText: "Renouveler",
       onOk: async () => {
         try {
           const fresh = await api<KeyRow & { key: string }>(
@@ -202,7 +202,7 @@ export default function ApiKeys() {
     confirm({
       title: `撤销密钥 ${row.name}`,
       content: "撤销后立即失效且不可恢复；需要继续使用请新建或轮换。",
-      okText: "撤销",
+      okText: "Révoquer",
       danger: true,
       onOk: async () => {
         try {
@@ -211,7 +211,7 @@ export default function ApiKeys() {
             body: JSON.stringify({}),
           });
           reload();
-          message.success("已撤销");
+          message.success("Révoqué");
         } catch (e) {
           message.error(errorText(e));
           throw e;
@@ -224,13 +224,13 @@ export default function ApiKeys() {
     confirm({
       title: `删除密钥 ${row.name}`,
       content: "仅从未使用过的密钥可以删除。",
-      okText: "删除",
+      okText: "Supprimer",
       danger: true,
       onOk: async () => {
         try {
           await api(`/admin/v1/api-keys/${row.id}`, { method: "DELETE" });
           reload();
-          message.success("已删除");
+          message.success("Supprimé");
         } catch (e) {
           message.error(errorText(e));
           throw e;
@@ -242,9 +242,9 @@ export default function ApiKeys() {
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      message.success("已复制");
+      message.success("Copié");
     } catch {
-      message.warning("复制失败，请手动选中");
+      message.warning("Échec de la copie. Sélectionnez le texte manuellement.");
     }
   };
 
@@ -256,7 +256,7 @@ export default function ApiKeys() {
         <Space wrap size={8}>
           <Input.Search
             allowClear
-            placeholder="搜索名称 / 前缀 / 账号"
+            placeholder="Rechercher par nom, préfixe ou compte"
             style={{ width: 260 }}
             onSearch={setQuery}
           />
@@ -266,10 +266,10 @@ export default function ApiKeys() {
             onChange={setStateFilter}
             options={[
               { value: "", label: "全部状态" },
-              { value: "active", label: "有效" },
-              { value: "expiring", label: "即将到期" },
-              { value: "expired", label: "已过期" },
-              { value: "revoked", label: "已撤销" },
+              { value: "active", label: "Actif" },
+              { value: "expiring", label: "Expire bientôt" },
+              { value: "expired", label: "Expiré" },
+              { value: "revoked", label: "Révoqué" },
             ]}
           />
           <Tag color="green">有效 {data.summary.active}</Tag>
@@ -300,7 +300,7 @@ export default function ApiKeys() {
         pagination={{ pageSize: 20, hideOnSinglePage: true }}
         columns={[
           {
-            title: "名称",
+            title: "Nom",
             dataIndex: "name",
             width: 210,
             render: (value: string, row) => (
@@ -313,7 +313,7 @@ export default function ApiKeys() {
             ),
           },
           {
-            title: "绑定账号",
+            title: "Compte associé",
             dataIndex: "username",
             width: 190,
             render: (value: string | null, row) => (
@@ -328,13 +328,13 @@ export default function ApiKeys() {
             ),
           },
           {
-            title: "前缀",
+            title: "Préfixe",
             dataIndex: "key_prefix",
             width: 170,
             render: (value: string) => <Typography.Text code>{value}</Typography.Text>,
           },
           {
-            title: "权限",
+            title: "Autorisations",
             dataIndex: "scopes",
             width: 130,
             render: (value: string[]) => (
@@ -347,7 +347,7 @@ export default function ApiKeys() {
             ),
           },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "state",
             width: 100,
             render: (value: KeyState) => (
@@ -355,14 +355,14 @@ export default function ApiKeys() {
             ),
           },
           {
-            title: "到期",
+            title: "Expiration",
             dataIndex: "expires_at",
             width: 150,
             render: (value: string | null) =>
               value ? formatTime(value) : <Typography.Text type="secondary">长期</Typography.Text>,
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 210,
             render: (_, row) => {
@@ -422,11 +422,11 @@ export default function ApiKeys() {
       </Typography.Text>
 
       <Modal
-        title="新建密钥"
+        title="Créer une clé"
         open={createOpen}
         onCancel={() => setCreateOpen(false)}
         onOk={() => createForm.submit()}
-        okText="签发"
+        okText="Générer"
         forceRender
         afterClose={() => {
           if (pendingSecret) {
@@ -443,10 +443,10 @@ export default function ApiKeys() {
           initialValues={{ scopes: ["read", "write"], expires_in_days: 90 }}
         >
           <Form.Item
-            label="绑定账号"
+            label="Compte associé"
             name="user_id"
             extra="密钥的权限不会超过该账号的角色；账号被禁用时密钥立即失效"
-            rules={[{ required: true, message: "请选择账号" }]}
+            rules={[{ required: true, message: "Veuillez choisir un compte" }]}
           >
             <Select
               showSearch
@@ -456,14 +456,14 @@ export default function ApiKeys() {
             />
           </Form.Item>
           <Form.Item
-            label="名称"
+            label="Nom"
             name="name"
             extra="同一账号下不能重名，建议写成 用途/实例"
             rules={[{ required: true, message: "请输入名称" }]}
           >
             <Input maxLength={64} placeholder="如 agent-ops/upload-bot" />
           </Form.Item>
-          <Form.Item label="权限" name="scopes" rules={[{ required: true }]}>
+          <Form.Item label="Autorisations" name="scopes" rules={[{ required: true }]}>
             <Checkbox.Group options={SCOPE_OPTIONS} style={{ display: "grid", gap: 6 }} />
           </Form.Item>
           <Form.Item label="有效期" name="expires_in_days">
@@ -477,14 +477,14 @@ export default function ApiKeys() {
         open={editing !== null}
         onCancel={() => setEditing(null)}
         onOk={() => editForm.submit()}
-        okText="保存"
+        okText="Enregistrer"
         forceRender
       >
         <Form form={editForm} layout="vertical" onFinish={onEdit}>
-          <Form.Item label="名称" name="name" rules={[{ required: true }]}>
+          <Form.Item label="Nom" name="name" rules={[{ required: true }]}>
             <Input maxLength={64} />
           </Form.Item>
-          <Form.Item label="权限" name="scopes" rules={[{ required: true }]}>
+          <Form.Item label="Autorisations" name="scopes" rules={[{ required: true }]}>
             <Checkbox.Group options={SCOPE_OPTIONS} style={{ display: "grid", gap: 6 }} />
           </Form.Item>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
@@ -494,7 +494,7 @@ export default function ApiKeys() {
       </Modal>
 
       <Modal
-        title="密钥已生成"
+        title="Clé générée"
         open={secret !== null}
         onCancel={() => setSecret(null)}
         footer={
