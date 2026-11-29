@@ -354,7 +354,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
   const lockedCount = items.filter((episode) => !episode.gratuit).length;
   const gratuitItems = items.filter((episode) => episode.gratuit);
   const lastFree = gratuitItems.length > 0 ? gratuitItems[gratuitItems.length - 1].episode_number : 0;
-  const appOnlyÉpisodes = Math.max(0, detail.total_episode_count - items.length);
+  const appOnlyEpisodes = Math.max(0, detail.total_episode_count - items.length);
   const activeOption = qualities.find((option) => option.index === activeQuality) ?? null;
   const selectedOption = qualities.find((option) => option.index === selectedQuality) ?? null;
 
@@ -437,7 +437,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   {selected.gratuit ? (
                     <button type="button" className="watch-play" onClick={() => play(selected)} disabled={busy}>
                       <LireGlyph />
-                      <span>{busy ? "Chargement…" : `Lire EP ${selected.episode_number} gratuit`}</span>
+                      <span>{busy ? "Chargement…" : `Lire gratuitement l’épisode ${selected.episode_number}`}</span>
                     </button>
                   ) : (
                     <span className="watch-cover-lock">
@@ -538,7 +538,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   onClick={() => play(episode)}
                   title={
                     episode.gratuit
-                      ? `Lire episode ${episode.episode_number} gratuit`
+                      ? `Lire gratuitement l’épisode ${episode.episode_number}`
                       : "Épisode verrouillé — débloquez-le sur CineBref"
                   }
                 >
@@ -549,17 +549,17 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
             </div>
 
             <div className="watch-cta">
-              {lockedCount > 0 || appOnlyÉpisodes > 0 ? (
+              {lockedCount > 0 || appOnlyEpisodes > 0 ? (
                 <>
                   <a className="btn btn-primary btn-block" href="#download">
                     {lockedCount > 0 ? "Débloquez tous les épisodes sur CineBref" : "Regardez toute la série sur CineBref"}
                   </a>
                   <p className="watch-cta-note">
                     {lastFree > 0
-                      ? `Épisodes 1–${lastFree} are gratuit here. `
+                      ? `Les épisodes 1 à ${lastFree} sont gratuits ici. `
                       : ""}
                     Paid episodes unlock with coins or a membership in the CineBref app
-                    {appOnlyÉpisodes > 0 ? ` — ${appOnlyÉpisodes} more ${appOnlyÉpisodes === 1 ? "episode is" : "episodes are"} app-only` : ""}.
+                    {appOnlyEpisodes > 0 ? ` — ${appOnlyEpisodes} épisodes supplémentaires ${appOnlyEpisodes === 1 ? "episode is" : "episodes are"} app-only` : ""}.
                   </p>
                 </>
               ) : (
