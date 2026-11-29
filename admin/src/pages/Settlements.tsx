@@ -124,7 +124,7 @@ export default function Settlements() {
           },
           { title: "订单数", dataIndex: "order_count", width: 80 },
           {
-            title: "Statut",
+            title: "状态",
             dataIndex: "status",
             width: 100,
             render: (value: string) => {
@@ -143,7 +143,7 @@ export default function Settlements() {
             ),
           },
           {
-            title: "Actions",
+            title: "操作",
             key: "actions",
             width: 150,
             render: (_, row) => (
