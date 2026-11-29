@@ -839,7 +839,7 @@ function LedgerSheet({
 function formatWhen(value: string, locale: Locale): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString(locale === "zh" ? "zh-CN" : "en-US", {
+  return date.toLocaleString(locale === "zh" ? "zh-CN" : "fr-FR", {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
