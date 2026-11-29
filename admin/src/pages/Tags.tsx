@@ -56,7 +56,7 @@ export default function Tags() {
       } else {
         await api("/admin/v1/tags", { method: "POST", body: JSON.stringify(values) });
       }
-      message.success("已保存");
+      message.success("Enregistré");
       setModalOpen(false);
       await load();
     } catch (e: any) {
@@ -104,18 +104,18 @@ export default function Tags() {
         pagination={{ pageSize: 20, showSizeChanger: true }}
         columns={[
           { title: "英文名（必填）", dataIndex: "name_en", render: (v: string) => <Typography.Text code>{v}</Typography.Text> },
-          { title: "中文名", dataIndex: "name_zh" },
-          { title: "分类", dataIndex: "category", render: (v: string) => v || "-" },
-          { title: "关联剧数", dataIndex: "drama_count", width: 90 },
+          { title: "Nom en chinois", dataIndex: "name_zh" },
+          { title: "Catégorie", dataIndex: "category", render: (v: string) => v || "-" },
+          { title: "Séries associées", dataIndex: "drama_count", width: 90 },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 90,
             render: (v: string) =>
               v === "enabled" ? <Tag color="green">启用</Tag> : <Tag>停用</Tag>,
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 140,
             render: (_, r) => (
@@ -142,23 +142,23 @@ export default function Tags() {
       >
         <Form form={form} layout="vertical" onFinish={onSave}>
           <Form.Item
-            label="英文名"
+            label="Nom en anglais"
             name="name_en"
             rules={[{ required: true, message: "英文名必填" }]}
           >
             <Input maxLength={64} placeholder="Urban Fantasy" />
           </Form.Item>
-          <Form.Item label="中文名" name="name_zh">
-            <Input maxLength={64} placeholder="都市奇幻" />
+          <Form.Item label="Nom en chinois" name="name_zh">
+            <Input maxLength={64} placeholder="Fantastique urbain" />
           </Form.Item>
-          <Form.Item label="分类" name="category">
+          <Form.Item label="Catégorie" name="category">
             <Input maxLength={32} placeholder="genre / mood / region" />
           </Form.Item>
-          <Form.Item label="状态" name="status" initialValue="enabled">
+          <Form.Item label="Statut" name="status" initialValue="enabled">
             <Select
               options={[
                 { value: "enabled", label: "启用" },
-                { value: "disabled", label: "停用" },
+                { value: "disabled", label: "Désactiver" },
               ]}
             />
           </Form.Item>
