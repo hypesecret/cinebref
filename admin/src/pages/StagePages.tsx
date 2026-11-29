@@ -326,7 +326,7 @@ export function DashboardPage() {
     bg: string;
   }[] = [
     {
-      title: "活跃用户（登录去重）",
+      title: "Utilisateurs actifs (connexions uniques)",
       value: int(data.active_users),
       hint: delta(data.active_users, previous.active_users),
       icon: <UserOutlined />,
@@ -334,7 +334,7 @@ export function DashboardPage() {
       bg: "#eff8ff",
     },
     {
-      title: "新增用户",
+      title: "Nouveaux utilisateurs",
       value: int(data.new_users),
       hint: delta(data.new_users, previous.new_users),
       icon: <UserAddOutlined />,
@@ -342,7 +342,7 @@ export function DashboardPage() {
       bg: "#f0f9ff",
     },
     {
-      title: "播放次数",
+      title: "Nombre de lectures",
       value: int(data.plays),
       hint: delta(data.plays, previous.plays),
       icon: <PlayCircleOutlined />,
@@ -350,7 +350,7 @@ export function DashboardPage() {
       bg: "#fff1f0",
     },
     {
-      title: "完播次数",
+      title: "Visionnages terminés",
       value: int(data.completes),
       hint: delta(data.completes, previous.completes),
       icon: <CheckCircleOutlined />,
@@ -358,7 +358,7 @@ export function DashboardPage() {
       bg: "#f5f3ff",
     },
     {
-      title: "完播率",
+      title: "Taux de visionnage complet",
       value: rate(data.completion_rate),
       hint: delta(data.completion_rate, previous.completion_rate, (val) => `${(val / 100).toFixed(1)}pp`),
       icon: <RiseOutlined />,
@@ -366,7 +366,7 @@ export function DashboardPage() {
       bg: "#edfcf2",
     },
     {
-      title: "营收",
+      title: "Chiffre d’affaires",
       value: money(data.revenue_cents),
       hint: delta(data.revenue_cents, previous.revenue_cents, money),
       icon: <DollarOutlined />,
@@ -374,7 +374,7 @@ export function DashboardPage() {
       bg: "#fffbeb",
     },
     {
-      title: "付费订单",
+      title: "Commandes payées",
       value: int(data.paid_orders),
       hint: delta(data.paid_orders, previous.paid_orders),
       icon: <ShoppingCartOutlined />,
@@ -382,7 +382,7 @@ export function DashboardPage() {
       bg: "#fff7ed",
     },
     {
-      title: "金币消耗",
+      title: "Pièces dépensées",
       value: int(data.coin_spend),
       hint: delta(data.coin_spend, previous.coin_spend),
       icon: <ThunderboltOutlined />,
@@ -392,14 +392,14 @@ export function DashboardPage() {
   ];
 
   const overviewItems: { title: string; value: string; isPending?: boolean; isHighlight?: boolean }[] = [
-    { title: "总用户", value: int(overview.total_users) },
-    { title: "有效会员", value: int(overview.active_members), isHighlight: true },
-    { title: "已发布剧集", value: int(overview.published_dramas) },
-    { title: "已发布集数", value: int(overview.published_episodes) },
-    { title: "待发布集数", value: int(overview.episodes_awaiting_publish), isPending: true },
-    { title: "待审评论", value: int(overview.pending_comments), isPending: true },
-    { title: "累计播放", value: int(overview.lifetime_plays), isHighlight: true },
-    { title: "累计营收", value: money(overview.lifetime_revenue_cents), isHighlight: true },
+    { title: "Utilisateurs au total", value: int(overview.total_users) },
+    { title: "Abonnements actifs", value: int(overview.active_members), isHighlight: true },
+    { title: "Séries publiées", value: int(overview.published_dramas) },
+    { title: "Épisodes publiés", value: int(overview.published_episodes) },
+    { title: "Épisodes en attente de publication", value: int(overview.episodes_awaiting_publish), isPending: true },
+    { title: "Commentaires à modérer", value: int(overview.pending_comments), isPending: true },
+    { title: "Lectures cumulées", value: int(overview.lifetime_plays), isHighlight: true },
+    { title: "Revenus cumulés", value: money(overview.lifetime_revenue_cents), isHighlight: true },
   ];
 
   return (
@@ -432,9 +432,9 @@ export function DashboardPage() {
             onChange={setDays}
             style={{ width: 110 }}
             options={[
-              { value: 7, label: "近 7 天" },
-              { value: 14, label: "近 14 天" },
-              { value: 30, label: "近 30 天" },
+              { value: 7, label: "7 derniers jours" },
+              { value: 14, label: "14 derniers jours" },
+              { value: 30, label: "30 derniers jours" },
             ]}
           />
           <Button icon={<ReloadOutlined />} onClick={reload} loading={loading} style={{ borderRadius: 6 }}>
@@ -459,7 +459,7 @@ export function DashboardPage() {
         }}
       />
 
-      {error ? <Alert type="error" showIcon message="看板加载失败" description={error} /> : null}
+      {error ? <Alert type="error" showIcon message="Échec du chargement du tableau de bord" description={error} /> : null}
 
       {loading && trend.length === 0 ? (
         <Skeleton active paragraph={{ rows: 8 }} />
@@ -601,34 +601,34 @@ export function DashboardPage() {
               scroll={{ x: 920 }}
               columns={[
                 {
-                  title: "日期",
+                  title: "Date",
                   dataIndex: "day",
                   fixed: "left",
                   width: 120,
                   render: (v: string) => <span style={{ fontWeight: 600, color: "#101828" }}>{v}</span>,
                 },
                 {
-                  title: "新增用户",
+                  title: "Nouveaux utilisateurs",
                   dataIndex: "new_users",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                 },
                 {
-                  title: "活跃用户",
+                  title: "Utilisateurs actifs",
                   dataIndex: "active_users",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                 },
                 {
-                  title: "播放",
+                  title: "Lectures",
                   dataIndex: "plays",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 500 }}>{v}</span>,
                 },
                 {
-                  title: "完播",
+                  title: "Visionnages terminés",
                   dataIndex: "completes",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                 },
                 {
-                  title: "完播率",
+                  title: "Taux de visionnage complet",
                   dataIndex: "completion_rate",
                   render: (v: number) => (
                     <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600, color: v > 0 ? "#12b76a" : "#667085" }}>
@@ -637,12 +637,12 @@ export function DashboardPage() {
                   ),
                 },
                 {
-                  title: "付费订单",
+                  title: "Commandes payées",
                   dataIndex: "paid_orders",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                 },
                 {
-                  title: "营收",
+                  title: "Chiffre d’affaires",
                   dataIndex: "revenue_cents",
                   render: (v: number) => (
                     <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600, color: v > 0 ? "#027a48" : "#667085" }}>
@@ -651,12 +651,12 @@ export function DashboardPage() {
                   ),
                 },
                 {
-                  title: "金币消耗",
+                  title: "Pièces dépensées",
                   dataIndex: "coin_spend",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                 },
                 {
-                  title: "解锁次数",
+                  title: "Nombre de déblocages",
                   dataIndex: "unlock_count",
                   render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                 },
@@ -691,10 +691,10 @@ export function DashboardPage() {
                   loading={loading}
                   dataSource={data.top_dramas ?? []}
                   pagination={false}
-                  locale={{ emptyText: "窗口内暂无播放数据" }}
+                  locale={{ emptyText: "Aucune donnée de lecture sur cette période" }}
                   columns={[
                     {
-                      title: "排行",
+                      title: "Classement",
                       key: "rank",
                       width: 64,
                       render: (_, __, index) => {
@@ -725,7 +725,7 @@ export function DashboardPage() {
                       },
                     },
                     {
-                      title: "剧集",
+                      title: "Série",
                       dataIndex: "title",
                       render: (title: string, row) => (
                         <Link to={`/dramas/${row.id}`} style={{ fontWeight: 600, color: "#101828" }}>
@@ -734,19 +734,19 @@ export function DashboardPage() {
                       ),
                     },
                     {
-                      title: "播放",
+                      title: "Lectures",
                       dataIndex: "plays",
                       width: 80,
                       render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 500 }}>{v}</span>,
                     },
                     {
-                      title: "完播",
+                      title: "Visionnages terminés",
                       dataIndex: "completes",
                       width: 80,
                       render: (v: number) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{v}</span>,
                     },
                     {
-                      title: "完播率",
+                      title: "Taux de visionnage complet",
                       dataIndex: "completion_rate",
                       width: 100,
                       render: (v: number) => (
@@ -785,17 +785,17 @@ export function DashboardPage() {
                   dataSource={data.recent_orders ?? []}
                   pagination={false}
                   scroll={{ x: 560 }}
-                  locale={{ emptyText: "暂无订单数据" }}
+                  locale={{ emptyText: "Aucune donnée de commande" }}
                   columns={[
                     {
-                      title: "订单号",
+                      title: "N° de commande",
                       dataIndex: "order_no",
                       render: (v: string) => (
                         <span style={{ fontFamily: "monospace", fontSize: 12, color: "#475467" }}>{v}</span>
                       ),
                     },
                     {
-                      title: "用户",
+                      title: "Utilisateur",
                       dataIndex: "user_id",
                       width: 90,
                       render: (v: number) => (
@@ -803,7 +803,7 @@ export function DashboardPage() {
                       ),
                     },
                     {
-                      title: "金额",
+                      title: "Montant",
                       dataIndex: "amount_cents",
                       width: 100,
                       render: (v: number) => (
@@ -813,7 +813,7 @@ export function DashboardPage() {
                       ),
                     },
                     {
-                      title: "状态",
+                      title: "Statut",
                       dataIndex: "status",
                       width: 90,
                       render: (value: string) => (
@@ -827,12 +827,12 @@ export function DashboardPage() {
                             margin: 0,
                           }}
                         >
-                          {value === "paid" ? "已支付" : value}
+                          {value === "paid" ? "Payé" : value}
                         </Tag>
                       ),
                     },
                     {
-                      title: "时间",
+                      title: "Date et heure",
                       dataIndex: "created_at",
                       width: 150,
                       render: formatTime,
@@ -869,10 +869,10 @@ type AdminUserRow = {
 };
 
 const GENDER_OPTIONS = [
-  { value: "unspecified", label: "未设置" },
-  { value: "female", label: "女性" },
-  { value: "male", label: "男性" },
-  { value: "other", label: "其他" },
+  { value: "unspecified", label: "Non défini" },
+  { value: "female", label: "Femme" },
+  { value: "male", label: "Homme" },
+  { value: "other", label: "Autre" },
 ];
 
 const LOCALE_OPTIONS = ["en", "zh", "ja", "ko", "es", "pt"].map((value) => ({ value, label: value }));
@@ -924,9 +924,9 @@ function CoinAdjustModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
   return (
     <Modal
       open
-      title="调整金币"
-      okText="确认调账"
-      cancelText="取消"
+      title="Ajuster les pièces"
+      okText="Confirmer l’ajustement"
+      cancelText="Annuler"
       confirmLoading={saving}
       okButtonProps={{ disabled: negative }}
       onOk={submit}
@@ -955,7 +955,7 @@ function CoinAdjustModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
           initialValues={{ amount: 100, reason: "" }}
           onFinish={submit}
         >
-          <Form.Item label="调整方式">
+          <Form.Item label="Type d’ajustement">
             <Radio.Group value={direction} onChange={(e) => setDirection(e.target.value)} optionType="button" buttonStyle="solid">
               <Radio.Button value="add">增加金币</Radio.Button>
               <Radio.Button value="sub">扣减金币</Radio.Button>
@@ -963,13 +963,13 @@ function CoinAdjustModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
           </Form.Item>
           <Form.Item
             name="amount"
-            label="数量"
+            label="Quantité"
             rules={[
-              { required: true, message: "请输入数量" },
-              { type: "number", min: 1, message: "数量需大于 0" },
+              { required: true, message: "Saisissez une quantité" },
+              { type: "number", min: 1, message: "La quantité doit être supérieure à 0" },
             ]}
           >
-            <InputNumber min={1} precision={0} style={{ width: 160 }} placeholder="金币数量" />
+            <InputNumber min={1} precision={0} style={{ width: 160 }} placeholder="Nombre de pièces" />
           </Form.Item>
           <Space size={8} style={{ marginTop: -8, marginBottom: 14 }}>
             <Typography.Text type="secondary">快捷：</Typography.Text>
@@ -979,8 +979,8 @@ function CoinAdjustModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
               </Button>
             ))}
           </Space>
-          <Form.Item name="reason" label="原因" rules={[{ required: true, whitespace: true, message: "请填写调账原因" }]}>
-            <Input placeholder="如：活动补发 / 客诉补偿" maxLength={200} />
+          <Form.Item name="reason" label="Motif" rules={[{ required: true, whitespace: true, message: "Veuillez indiquer le motif de l’ajustement" }]}>
+            <Input placeholder="Ex. : bonus de campagne / compensation client" maxLength={200} />
           </Form.Item>
         </Form>
         {negative ? (
@@ -1015,8 +1015,8 @@ function UserEditModal({ user, onClose, onSaved }: { user: AdminUserRow; onClose
     <Modal
       open
       title={`编辑用户 · ${user.display_name}`}
-      okText="保存"
-      cancelText="取消"
+      okText="Enregistrer"
+      cancelText="Annuler"
       width={560}
       confirmLoading={saving}
       onOk={submit}
@@ -1037,43 +1037,43 @@ function UserEditModal({ user, onClose, onSaved }: { user: AdminUserRow; onClose
       >
         <Row gutter={16}>
           <Col xs={24} sm={12}>
-            <Form.Item name="display_name" label="昵称" rules={[{ required: true, whitespace: true, message: "昵称不能为空", max: 64 }]}>
-              <Input maxLength={64} placeholder="用户昵称" />
+            <Form.Item name="display_name" label="Nom affiché" rules={[{ required: true, whitespace: true, message: "Le nom affiché est obligatoire", max: 64 }]}>
+              <Input maxLength={64} placeholder="Nom de l’utilisateur" />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
             <Form.Item
               name="email"
-              label="邮箱"
+              label="E-mail"
               tooltip="留空表示解绑邮箱"
-              rules={[{ type: "email", message: "邮箱格式不正确" }]}
+              rules={[{ type: "email", message: "Format d’e-mail invalide" }]}
             >
               <Input maxLength={320} placeholder="user@example.com" allowClear />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
-            <Form.Item name="gender" label="性别">
+            <Form.Item name="gender" label="Genre">
               <Select options={GENDER_OPTIONS} />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
-            <Form.Item name="region" label="地区" tooltip="两位国家 / 地区码，如 US、HK">
+            <Form.Item name="region" label="Pays / région" tooltip="两位国家 / 地区码，如 US、HK">
               <Input maxLength={8} placeholder="US" />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
-            <Form.Item name="locale" label="语言">
+            <Form.Item name="locale" label="Langue">
               <Select options={LOCALE_OPTIONS} />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
-            <Form.Item name="avatar_url" label="头像地址">
+            <Form.Item name="avatar_url" label="URL de l’avatar">
               <Input maxLength={500} placeholder="https://…" allowClear />
             </Form.Item>
           </Col>
         </Row>
-        <Form.Item name="bio" label="简介">
-          <Input.TextArea rows={3} maxLength={500} showCount placeholder="用户自我介绍" />
+        <Form.Item name="bio" label="Présentation">
+          <Input.TextArea rows={3} maxLength={500} showCount placeholder="Présentation de l’utilisateur" />
         </Form.Item>
         <Typography.Text type="secondary">用户 ID / 金币 / 会员状态不能在此修改；金币请使用「调账」，会员请使用「会员」。</Typography.Text>
       </Form>
@@ -1237,14 +1237,14 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                   color={detail.active ? (detail.canceling ? "orange" : "green") : "default"}
                   style={{ marginInlineEnd: 0 }}
                 >
-                  {detail.active ? (detail.canceling ? "到期不续" : "有效") : "无"}
+                  {detail.active ? (detail.canceling ? "Ne pas renouveler" : "Actif") : "Aucun"}
                 </Tag>
                 <Typography.Text>
-                  {detail.until ? `至 ${formatTime(detail.until)}` : "未开通会员"}
+                  {detail.until ? `至 ${formatTime(detail.until)}` : "Aucun abonnement actif"}
                 </Typography.Text>
                 {detail.active && detail.source ? (
                   <Tag style={{ marginInlineEnd: 0 }}>
-                    {detail.source === "subscription" ? "订阅" : "时长包"}
+                    {detail.source === "subscription" ? "Abonnement" : "Pass à durée limitée"}
                   </Tag>
                 ) : null}
                 {detail.plan_name ? <Typography.Text type="secondary">{detail.plan_name}</Typography.Text> : null}
@@ -1269,7 +1269,7 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
           </Card>
 
           {!isAdmin ? (
-            <Alert type="info" showIcon message="仅管理员可调整会员，当前账号只读。" />
+            <Alert type="info" showIcon message="Seul un administrateur peut modifier les abonnements. Ce compte est en lecture seule." />
           ) : (
             <>
               <Form
@@ -1278,7 +1278,7 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                 initialValues={{ plan_code: "monthly", days: 30, mode: "extend", reason: "" }}
                 onFinish={submitGrant}
               >
-                <Form.Item name="plan_code" label="套餐">
+                <Form.Item name="plan_code" label="Offre">
                   <Radio.Group optionType="button" buttonStyle="solid">
                     {planOptions.map((item) => (
                       <Radio.Button key={item.code} value={item.code}>
@@ -1291,17 +1291,17 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                   <Col span={8}>
                     <Form.Item
                       name="days"
-                      label="时长（天）"
+                      label="Durée (jours)"
                       rules={[
-                        { required: true, message: "请输入天数" },
-                        { type: "number", min: 1, max: 3650, message: "1–3650 天" },
+                        { required: true, message: "Saisissez le nombre de jours" },
+                        { type: "number", min: 1, max: 3650, message: "De 1 à 3 650 jours" },
                       ]}
                     >
                       <InputNumber min={1} max={3650} precision={0} style={{ width: "100%" }} />
                     </Form.Item>
                   </Col>
                   <Col span={16}>
-                    <Form.Item name="mode" label="开通方式">
+                    <Form.Item name="mode" label="Mode d’activation">
                       <Radio.Group optionType="button" buttonStyle="solid">
                         <Radio.Button value="extend">顺延</Radio.Button>
                         <Radio.Button value="restart">从今天重算</Radio.Button>
@@ -1311,8 +1311,8 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                 </Row>
                 <Form.Item
                   name="reason"
-                  label="原因"
-                  rules={[{ required: true, whitespace: true, message: "请填写调整原因" }]}
+                  label="Motif"
+                  rules={[{ required: true, whitespace: true, message: "Veuillez indiquer le motif de l’ajustement" }]}
                 >
                   <Input maxLength={200} placeholder="如：客诉补偿 / 活动赠送" />
                 </Form.Item>
@@ -1339,7 +1339,7 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                       危险操作
                     </Typography.Text>
                     <Button type="link" size="small" danger onClick={() => setShowRevoke((value) => !value)}>
-                      {showRevoke ? "收起" : "取消会员"}
+                      {showRevoke ? "收起" : "Résilier l’abonnement"}
                     </Button>
                   </div>
                   {showRevoke ? (
@@ -1350,7 +1350,7 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                         style={{ marginTop: 8 }}
                         initialValues={{ mode: detail.has_stripe_subscription ? "period_end" : "now", reason: "" }}
                       >
-                        <Form.Item name="mode" label="方式">
+                        <Form.Item name="mode" label="Méthode">
                           <Radio.Group>
                             <Radio value="now">立即收回（当天失效）</Radio>
                             <Radio value="period_end" disabled={!detail.has_stripe_subscription}>
@@ -1360,7 +1360,7 @@ function MembershipModal({ user, onClose, onSaved }: { user: AdminUserRow; onClo
                         </Form.Item>
                         <Form.Item
                           name="reason"
-                          label="原因"
+                          label="Motif"
                           rules={[{ required: true, whitespace: true, message: "请填写取消原因" }]}
                         >
                           <Input maxLength={200} placeholder="如：误开通 / 退款处理" />
@@ -1433,12 +1433,12 @@ export function UsersPage() {
     <Space direction="vertical" size={16} style={{ width: "100%" }}>
       <Typography.Title level={4} style={{ margin: 0 }}>用户管理</Typography.Title>
       <Card
-        title={query ? `用户列表 · 搜索「${query}」` : "用户列表"}
+        title={query ? `用户列表 · 搜索「${query}」` : "Liste des utilisateurs"}
         extra={
           <Space>
             <Input.Search
               allowClear
-              placeholder="昵称 / ID / 邮箱"
+              placeholder="Nom / ID / e-mail"
               style={{ width: 240 }}
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
@@ -1454,10 +1454,10 @@ export function UsersPage() {
           loading={loading}
           size="middle"
           scroll={{ x: 1060 }}
-          locale={{ emptyText: query ? `没有匹配「${query}」的用户` : "暂无用户" }}
+          locale={{ emptyText: query ? `没有匹配「${query}」的用户` : "Aucun utilisateur" }}
           pagination={{ pageSize: 10, showSizeChanger: true, showTotal: (total) => `共 ${total} 位用户` }}
           columns={[
-            { title: "用户", dataIndex: "display_name", width: 240, render: (_, row) => <UserCell row={row} /> },
+            { title: "Utilisateur", dataIndex: "display_name", width: 240, render: (_, row) => <UserCell row={row} /> },
             {
               title: "ID",
               dataIndex: "public_id",
@@ -1469,7 +1469,7 @@ export function UsersPage() {
               ),
             },
             {
-              title: "金币",
+              title: "Pièces",
               dataIndex: "coins",
               width: 100,
               align: "right",
@@ -1477,7 +1477,7 @@ export function UsersPage() {
               render: (value: number) => <Typography.Text strong>{value}</Typography.Text>,
             },
             {
-              title: "会员",
+              title: "Abonnement",
               dataIndex: "member",
               width: 230,
               render: (value: boolean, row) => (
@@ -1486,7 +1486,7 @@ export function UsersPage() {
                     color={value ? (row.canceling ? "orange" : "green") : "default"}
                     style={{ marginInlineEnd: 0 }}
                   >
-                    {value ? (row.canceling ? "到期不续" : "有效") : "无"}
+                    {value ? (row.canceling ? "Ne pas renouveler" : "Actif") : "Aucun"}
                   </Tag>
                   {value ? (
                     <>
@@ -1495,7 +1495,7 @@ export function UsersPage() {
                       </Typography.Text>
                       {row.billing_mode ? (
                         <Tag style={{ marginInlineEnd: 0, fontSize: 11 }}>
-                          {row.billing_mode === "subscription" ? "订阅" : "时长包"}
+                          {row.billing_mode === "subscription" ? "Abonnement" : "Pass à durée limitée"}
                         </Tag>
                       ) : null}
                     </>
@@ -1507,9 +1507,9 @@ export function UsersPage() {
                 </Space>
               ),
             },
-            { title: "注册时间", dataIndex: "created_at", width: 160, render: (v: string) => formatTime(v) },
+            { title: "Date d’inscription", dataIndex: "created_at", width: 160, render: (v: string) => formatTime(v) },
             {
-              title: "操作",
+              title: "Actions",
               key: "action",
               width: 200,
               fixed: "right",
@@ -1526,7 +1526,7 @@ export function UsersPage() {
                     </Button>
                   </Tooltip>
                   <Button type="link" size="small" onClick={() => setMemberTarget(row)}>
-                    {row.member ? "会员" : isAdmin ? "开通" : "会员"}
+                    {row.member ? "Abonnement" : isAdmin ? "Activer" : "Abonnement"}
                   </Button>
                 </Space>
               ),
@@ -1542,15 +1542,15 @@ export function UsersPage() {
 }
 
 const COMMENT_STATUS: Record<string, { color: string; label: string }> = {
-  approved: { color: "green", label: "已发布" },
-  pending: { color: "orange", label: "待审核" },
-  deleted: { color: "red", label: "已删除" },
+  approved: { color: "green", label: "Publié" },
+  pending: { color: "orange", label: "À examiner" },
+  deleted: { color: "red", label: "Supprimé" },
 };
 
 const MODERATION_VERDICT: Record<string, { color: string; label: string }> = {
-  allow: { color: "green", label: "通过" },
-  review: { color: "orange", label: "转人工" },
-  block: { color: "red", label: "拦截" },
+  allow: { color: "green", label: "Approuver" },
+  review: { color: "orange", label: "Examen manuel" },
+  block: { color: "red", label: "Bloquer" },
 };
 
 type CommentRow = {
@@ -1572,10 +1572,10 @@ type CommentRow = {
 };
 
 const COMMENT_TABS = [
-  { label: "全部", value: "" },
-  { label: "待审核", value: "pending" },
-  { label: "已发布", value: "approved" },
-  { label: "已删除", value: "deleted" },
+  { label: "Tout", value: "" },
+  { label: "À examiner", value: "pending" },
+  { label: "Publié", value: "approved" },
+  { label: "Supprimé", value: "deleted" },
 ];
 
 type CommentCounts = { pending: number; approved: number; deleted: number; total: number };
@@ -1643,7 +1643,7 @@ export function CommentsPage() {
         <Space>
           <Input.Search
             allowClear
-            placeholder="搜索评论内容"
+            placeholder="Rechercher un commentaire"
             style={{ width: 220 }}
             onSearch={(value) => {
               setPage(1);
@@ -1662,7 +1662,7 @@ export function CommentsPage() {
       <Row gutter={[16, 16]}>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="评论总数"
+            title="Nombre total de commentaires"
             value={counts.total}
             hint={<span style={{ fontSize: 12, color: "#667085" }}>当前筛选条件下的全部评论</span>}
             icon={<CommentOutlined />}
@@ -1672,7 +1672,7 @@ export function CommentsPage() {
         </Col>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="待审核"
+            title="À examiner"
             value={counts.pending}
             hint={<span style={{ fontSize: 12, color: "#667085" }}>占全部 {share(counts.pending)}</span>}
             icon={<ClockCircleOutlined />}
@@ -1682,7 +1682,7 @@ export function CommentsPage() {
         </Col>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="已发布"
+            title="Publié"
             value={counts.approved}
             hint={<span style={{ fontSize: 12, color: "#667085" }}>占全部 {share(counts.approved)}</span>}
             icon={<CheckCircleOutlined />}
@@ -1692,7 +1692,7 @@ export function CommentsPage() {
         </Col>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="已删除"
+            title="Supprimé"
             value={counts.deleted}
             hint={<span style={{ fontSize: 12, color: "#667085" }}>占全部 {share(counts.deleted)}</span>}
             icon={<StopOutlined />}
@@ -1731,9 +1731,9 @@ export function CommentsPage() {
           },
         }}
         columns={[
-          { title: "内容", dataIndex: "body", width: 280, render: (value: string) => <span style={{ whiteSpace: "pre-wrap" }}>{value}</span> },
+          { title: "Contenu", dataIndex: "body", width: 280, render: (value: string) => <span style={{ whiteSpace: "pre-wrap" }}>{value}</span> },
           {
-            title: "剧集",
+            title: "Série",
             width: 190,
             render: (_, row) => (
               <Space direction="vertical" size={0}>
@@ -1747,7 +1747,7 @@ export function CommentsPage() {
             ),
           },
           {
-            title: "用户",
+            title: "Utilisateur",
             width: 190,
             render: (_, row) => (
               <Space direction="vertical" size={0}>
@@ -1759,7 +1759,7 @@ export function CommentsPage() {
             ),
           },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 90,
             render: (value: string) => (
@@ -1769,7 +1769,7 @@ export function CommentsPage() {
             ),
           },
           {
-            title: "自动判定",
+            title: "Décision automatique",
             width: 110,
             render: (_, row) => {
               if (!row.moderation_verdict) {
@@ -1783,7 +1783,7 @@ export function CommentsPage() {
                 <Tooltip
                   title={
                     <span>
-                      {row.moderation_reason || "模型未给出原因"}
+                      {row.moderation_reason || "Le modèle n’a pas fourni de motif"}
                       {row.moderation_score != null ? ` · 置信度 ${row.moderation_score}` : ""}
                     </span>
                   }
@@ -1796,13 +1796,13 @@ export function CommentsPage() {
             },
           },
           {
-            title: "时间",
+            title: "Date et heure",
             dataIndex: "created_at",
             width: 150,
             render: (value: string | null) => (value ? new Date(value).toLocaleString() : "-"),
           },
           {
-            title: "操作",
+            title: "Actions",
             width: 150,
             render: (_, row) => (
               <Space>
@@ -1891,16 +1891,16 @@ type FinanceOrderDetail = FinanceOrder & {
 };
 
 const ORDER_STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
-  paid: { label: "已支付", color: "#027a48", bg: "#edfcf2" },
-  created: { label: "待支付", color: "#b54708", bg: "#fffaeb" },
-  refunded: { label: "已退款", color: "#175cd3", bg: "#eff8ff" },
-  failed: { label: "支付失败", color: "#b42318", bg: "#fef3f2" },
+  paid: { label: "Payé", color: "#027a48", bg: "#edfcf2" },
+  created: { label: "En attente de paiement", color: "#b54708", bg: "#fffaeb" },
+  refunded: { label: "Remboursé", color: "#175cd3", bg: "#eff8ff" },
+  failed: { label: "Échec du paiement", color: "#b42318", bg: "#fef3f2" },
 };
 
 const FINANCE_PERIOD_LABEL: Record<string, string> = {
-  weekly: "7 天",
-  monthly: "30 天",
-  yearly: "365 天",
+  weekly: "7 jours",
+  monthly: "30 jours",
+  yearly: "365 jours",
 };
 
 const CURRENCY_SYMBOL: Record<string, string> = { USD: "$", CNY: "¥", EUR: "€", GBP: "£" };
@@ -1971,7 +1971,7 @@ function OrderUserCell({ order }: { order: FinanceOrder }) {
             whiteSpace: "nowrap",
           }}
         >
-          {account?.email || "未绑定邮箱"}
+          {account?.email || "Aucune adresse e-mail associée"}
         </div>
         <div style={{ fontSize: 11, color: "#98a2b3", fontFamily: "monospace" }}>
           ID {account?.public_id || order.user_id}
@@ -2040,7 +2040,7 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
                 {formatAmount(order.amount_cents, order.currency)}
               </div>
               <div style={{ fontSize: 12, color: "#667085", marginTop: 6 }}>
-                {order.billing_mode === "one_time" ? "一次性时长包" : "自动续费订阅"}
+                {order.billing_mode === "one_time" ? "Pass à paiement unique" : "Abonnement à renouvellement automatique"}
                 {hasDiscount ? ` · 套餐标准价 ${formatAmount(standardPrice, order.currency)}` : ""}
               </div>
             </div>
@@ -2053,7 +2053,7 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
           </div>
         </Card>
 
-        <Card size="small" title="用户信息" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
+        <Card size="small" title="Informations utilisateur" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
           <Space size={12} align="start" style={{ width: "100%", marginBottom: 12 }}>
             <Avatar size={44} src={account?.avatar_url || undefined} style={{ background: "#E53B3E" }}>
               {(account?.display_name || account?.email || String(order.user_id)).slice(0, 1).toUpperCase()}
@@ -2062,7 +2062,7 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
               <div style={{ fontWeight: 600, fontSize: 14, color: "#101828" }}>
                 {account?.display_name || `用户 #${order.user_id}`}
               </div>
-              <div style={{ fontSize: 12, color: "#667085" }}>{account?.email || "未绑定邮箱"}</div>
+              <div style={{ fontSize: 12, color: "#667085" }}>{account?.email || "Aucune adresse e-mail associée"}</div>
               <div style={{ fontSize: 12, color: "#98a2b3", fontFamily: "monospace" }}>
                 ID {account?.public_id || order.user_id}
               </div>
@@ -2118,25 +2118,25 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
                 <div style={{ fontSize: 11, color: "#98a2b3" }}>
                   {membership?.active && membership.plan_code
                     ? `套餐 ${membership.plan_code}${membership.canceling ? " · 到期不续费" : ""}`
-                    : "未开通会员"}
+                    : "Aucun abonnement actif"}
                 </div>
               </div>
             </Col>
           </Row>
           <Descriptions column={1} size="small" colon={false} styles={{ label: { width: 96, color: "#667085" } }}>
-            <Descriptions.Item label="用户主键">{order.user_id}</Descriptions.Item>
-            <Descriptions.Item label="地区 / 语言">
+            <Descriptions.Item label="Identifiant utilisateur">{order.user_id}</Descriptions.Item>
+            <Descriptions.Item label="Pays / langue">
               {account ? `${account.region || "-"} · ${account.locale || "-"}` : "-"}
             </Descriptions.Item>
-            <Descriptions.Item label="注册时间">
+            <Descriptions.Item label="Date d’inscription">
               {account ? formatTime(account.created_at) : "-"}
             </Descriptions.Item>
           </Descriptions>
         </Card>
 
-        <Card size="small" title="套餐信息" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
+        <Card size="small" title="Informations sur l’offre" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
           <Descriptions column={1} size="small" colon={false} styles={{ label: { width: 96, color: "#667085" } }}>
-            <Descriptions.Item label="套餐名称">
+            <Descriptions.Item label="Nom de l’offre">
               {plan ? (
                 <Space size={8}>
                   <span>{plan.name_zh || plan.name_en}</span>
@@ -2148,17 +2148,17 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
                 "-"
               )}
             </Descriptions.Item>
-            <Descriptions.Item label="套餐时长">
+            <Descriptions.Item label="Durée de l’offre">
               {plan ? FINANCE_PERIOD_LABEL[plan.code] ?? "-" : "-"}
             </Descriptions.Item>
-            <Descriptions.Item label="版本 / 计费">
+            <Descriptions.Item label="Version / facturation">
               {plan
                 ? `${plan.version ? `v${plan.version}` : "-"} · ${
-                    order.billing_mode === "one_time" ? "一次性" : "自动续费"
+                    order.billing_mode === "one_time" ? "Paiement unique" : "Renouvellement automatique"
                   }`
                 : "-"}
             </Descriptions.Item>
-            <Descriptions.Item label="套餐标准价">
+            <Descriptions.Item label="Prix standard de l’offre">
               {plan ? formatAmount(plan.price_cents, plan.currency ?? order.currency) : "-"}
             </Descriptions.Item>
           </Descriptions>
@@ -2177,17 +2177,17 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
           ) : null}
         </Card>
 
-        <Card size="small" title="订单与支付" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
+        <Card size="small" title="Commandes et paiements" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
           <Descriptions column={1} size="small" colon={false} styles={{ label: { width: 96, color: "#667085" } }}>
-            <Descriptions.Item label="订单号">
+            <Descriptions.Item label="N° de commande">
               <Typography.Text copyable style={{ fontFamily: "monospace", fontSize: 12 }}>
                 {order.order_no}
               </Typography.Text>
             </Descriptions.Item>
-            <Descriptions.Item label="支付状态">
+            <Descriptions.Item label="Statut du paiement">
               <OrderStatusTag status={order.status} />
             </Descriptions.Item>
-            <Descriptions.Item label="渠道流水号">
+            <Descriptions.Item label="Référence de transaction">
               {order.external_txn_id ? (
                 <Typography.Text copyable style={{ fontFamily: "monospace", fontSize: 12 }}>
                   {order.external_txn_id}
@@ -2196,8 +2196,8 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
                 <Typography.Text type="secondary">无（未完成支付）</Typography.Text>
               )}
             </Descriptions.Item>
-            <Descriptions.Item label="下单时间">{formatTime(order.created_at)}</Descriptions.Item>
-            <Descriptions.Item label="支付时间">
+            <Descriptions.Item label="Date de commande">{formatTime(order.created_at)}</Descriptions.Item>
+            <Descriptions.Item label="Date de paiement">
               {order.paid_at ? (
                 <span style={{ color: "#027a48" }}>{formatTime(order.paid_at)}</span>
               ) : (
@@ -2251,7 +2251,7 @@ export function FinancePage() {
       <Row gutter={[16, 16]}>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="净收入"
+            title="Revenu net"
             value={formatAmount(summary?.net_cents ?? 0)}
             hint={
               <span style={{ fontSize: 12, color: "#667085" }}>
@@ -2266,7 +2266,7 @@ export function FinancePage() {
         </Col>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="已支付订单"
+            title="Commandes payées"
             value={`${summary?.paid_orders ?? 0}`}
             hint={
               <span style={{ fontSize: 12, color: "#667085" }}>
@@ -2280,7 +2280,7 @@ export function FinancePage() {
         </Col>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="今日成交"
+            title="Transactions du jour"
             value={formatAmount(summary?.today_paid_cents ?? 0)}
             hint={
               <span style={{ fontSize: 12, color: "#667085" }}>
@@ -2294,7 +2294,7 @@ export function FinancePage() {
         </Col>
         <Col xs={24} sm={12} xl={6}>
           <KpiCard
-            title="待支付 / 已退款"
+            title="En attente / remboursées"
             value={`${summary?.created_orders ?? 0} / ${summary?.refunded_orders ?? 0}`}
             hint={
               <span style={{ fontSize: 12, color: "#667085" }}>
@@ -2310,7 +2310,7 @@ export function FinancePage() {
       </Row>
 
       <Card
-        title="订单明细"
+        title="Détail des commandes"
         styles={{ body: { paddingTop: 16 } }}
         extra={
           <Space wrap size={8}>
@@ -2338,15 +2338,15 @@ export function FinancePage() {
                 setPage(1);
               }}
               options={[
-                { label: "全部计费", value: "" },
-                { label: "自动续费", value: "subscription" },
-                { label: "一次性", value: "one_time" },
+                { label: "Tous les modes de facturation", value: "" },
+                { label: "Renouvellement automatique", value: "subscription" },
+                { label: "Paiement unique", value: "one_time" },
               ]}
             />
             <Input.Search
               allowClear
               size="small"
-              placeholder="订单号 / 邮箱 / 用户 ID"
+              placeholder="N° de commande / e-mail / ID utilisateur"
               style={{ width: 260 }}
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
@@ -2367,7 +2367,7 @@ export function FinancePage() {
           loading={loading}
           size="middle"
           scroll={{ x: 1120 }}
-          locale={{ emptyText: query ? `没有匹配「${query}」的订单` : "暂无订单" }}
+          locale={{ emptyText: query ? `没有匹配「${query}」的订单` : "Aucune commande" }}
           pagination={{
             current: data.page ?? page,
             pageSize: data.page_size ?? pageSize,
@@ -2382,7 +2382,7 @@ export function FinancePage() {
           }}
           columns={[
             {
-              title: "订单号",
+              title: "N° de commande",
               dataIndex: "order_no",
               width: 210,
               render: (value: string, order) => (
@@ -2402,13 +2402,13 @@ export function FinancePage() {
               ),
             },
             {
-              title: "用户",
+              title: "Utilisateur",
               dataIndex: "user",
               width: 240,
               render: (_, order) => <OrderUserCell order={order} />,
             },
             {
-              title: "套餐",
+              title: "Offre",
               dataIndex: "plan",
               width: 200,
               render: (_, order) => {
@@ -2421,7 +2421,7 @@ export function FinancePage() {
                     </div>
                     <div style={{ fontSize: 11, color: "#667085" }}>
                       {FINANCE_PERIOD_LABEL[plan.code] ?? plan.code} ·{" "}
-                      {order.billing_mode === "one_time" ? "时长包" : "订阅"}
+                      {order.billing_mode === "one_time" ? "Pass à durée limitée" : "Abonnement"}
                       {plan.version ? ` · v${plan.version}` : ""}
                     </div>
                   </div>
@@ -2429,7 +2429,7 @@ export function FinancePage() {
               },
             },
             {
-              title: "金额",
+              title: "Montant",
               dataIndex: "amount_cents",
               width: 130,
               align: "right",
@@ -2458,26 +2458,26 @@ export function FinancePage() {
               ),
             },
             {
-              title: "状态",
+              title: "Statut",
               dataIndex: "status",
               width: 108,
               render: (value: string) => <OrderStatusTag status={value} />,
             },
             {
-              title: "下单 / 支付",
+              title: "Commande / paiement",
               dataIndex: "created_at",
               width: 176,
               render: (value: string, order) => (
                 <div style={{ lineHeight: 1.45, fontVariantNumeric: "tabular-nums" }}>
                   <div style={{ fontSize: 12, color: "#344054" }}>{formatTime(value)}</div>
                   <div style={{ fontSize: 11, color: order.paid_at ? "#027a48" : "#98a2b3" }}>
-                    {order.paid_at ? `支付 ${formatTime(order.paid_at)}` : "未支付"}
+                    {order.paid_at ? `支付 ${formatTime(order.paid_at)}` : "Non payé"}
                   </div>
                 </div>
               ),
             },
             {
-              title: "操作",
+              title: "Actions",
               key: "action",
               width: 88,
               fixed: "right",
@@ -2509,15 +2509,15 @@ type PlanItem = {
 type BillingMode = "subscription" | "one_time";
 
 const PLAN_PERIOD: Record<string, string> = {
-  weekly: "7 天",
-  monthly: "30 天",
-  yearly: "365 天",
+  weekly: "7 jours",
+  monthly: "30 jours",
+  yearly: "365 jours",
 };
 
 const PLAN_UNIT: Record<string, string> = {
-  weekly: "周",
-  monthly: "月",
-  yearly: "年",
+  weekly: "Semaine",
+  monthly: "Mois",
+  yearly: "Année",
 };
 
 function centsToDollars(cents: number) {
@@ -2645,7 +2645,7 @@ export function PlansPage() {
           <Segmented
             value={mode}
             options={[
-              { label: "自动续费", value: "subscription" },
+              { label: "Renouvellement automatique", value: "subscription" },
               { label: "一次性购买", value: "one_time" },
             ]}
             onChange={(value) => {
@@ -2661,16 +2661,16 @@ export function PlansPage() {
 
       <Modal
         open={pendingMode !== null}
-        title="切换计费模式"
-        okText="确认切换"
-        cancelText="取消"
+        title="Modifier le mode de facturation"
+        okText="Confirmer le changement"
+        cancelText="Annuler"
         confirmLoading={switching}
         onCancel={() => (switching ? undefined : setPendingMode(null))}
         onOk={switchMode}
       >
         <p style={{ marginTop: 0 }}>
           切换后，三个套餐的新购买都会变成
-          <strong>{pendingMode === "one_time" ? "一次性付款" : "自动续费订阅"}</strong>。
+          <strong>{pendingMode === "one_time" ? "Paiement unique" : "Abonnement à renouvellement automatique"}</strong>。
         </p>
         <p style={{ marginBottom: 0, color: "#8c8c8c" }}>
           已有自动续费订阅仍按原周期扣费，不会因为这次切换而停止；一次性购买的时长会在剩余有效期上叠加。
@@ -2682,7 +2682,7 @@ export function PlansPage() {
         showIcon
         icon={<InfoCircleOutlined />}
         message="套餐版本机制说明"
-        description="修改价格或权益会即时生成递增的版本号（例如 v2），已购历史订单按购买时的版本计价对账，不会追溯改动。"
+        description="Toute modification du prix ou des avantages crée une nouvelle version. Les commandes passées conservent le tarif de la version achetée."
         style={{ borderRadius: 8 }}
       />
 
@@ -2752,7 +2752,7 @@ export function PlansPage() {
                       color={mode === "one_time" ? "orange" : "blue"}
                       style={{ margin: 0, borderRadius: 10, padding: "0 8px" }}
                     >
-                      {mode === "one_time" ? "一次性" : "自动续费"}
+                      {mode === "one_time" ? "Paiement unique" : "Renouvellement automatique"}
                     </Tag>
                   </div>
                   <Typography.Text type="secondary" style={{ fontSize: 13 }}>
@@ -2833,7 +2833,7 @@ export function PlansPage() {
         onCancel={closeEdit}
         onOk={() => form.submit()}
         okText="保存新版本"
-        cancelText="取消"
+        cancelText="Annuler"
         confirmLoading={saving}
         maskClosable={!saving}
         keyboard={!saving}
@@ -2850,7 +2850,7 @@ export function PlansPage() {
               style={{ marginBottom: 16, borderRadius: 6 }}
             />
             <Form.Item
-              label="套餐售价（美元）"
+              label="Prix de l’offre (USD)"
               name="price"
               extra={mode === "one_time" ? "一次性购买最低 $0.50（Stripe 限制）" : undefined}
               rules={[
@@ -2872,13 +2872,13 @@ export function PlansPage() {
               />
             </Form.Item>
             <Form.Item
-              label="包含权益（一行一条）"
+              label="Avantages inclus (un par ligne)"
               name="benefits"
               tooltip="每行输入一条权益，将在客户端及官网会员卡片列表中逐项展示"
             >
               <Input.TextArea rows={4} placeholder={"Unlock all\nNo ads\n1080p"} />
             </Form.Item>
-            <Form.Item label="推荐标签（Best）" name="best">
+            <Form.Item label="Badge de recommandation" name="best">
               <Radio.Group>
                 <Radio value={true}>标为 Best（重点高亮推荐）</Radio>
                 <Radio value={false}>不标记（常规套餐）</Radio>
@@ -2898,10 +2898,10 @@ export function OpsCenterPage() {
     <Space direction="vertical" style={{ width: "100%" }}>
       <Typography.Title level={4}>运营中心</Typography.Title>
       <Space>
-        <Input placeholder="推送标题" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <Input placeholder="Titre de notification" value={title} onChange={(e) => setTitle(e.target.value)} />
         <Button type="primary" onClick={async () => { await api(`/admin/v1/pushes?title=${encodeURIComponent(title)}`, { method: "POST" }); setTitle(""); reload(); }}>记录推送</Button>
       </Space>
-      <Table rowKey="id" dataSource={data.items} pagination={false} scroll={{ x: 480 }} columns={[{ title: "内容", dataIndex: "title" }, { title: "送达", dataIndex: "delivered_count" }, { title: "时间", dataIndex: "sent_at" }]} />
+      <Table rowKey="id" dataSource={data.items} pagination={false} scroll={{ x: 480 }} columns={[{ title: "Contenu", dataIndex: "title" }, { title: "Distribué", dataIndex: "delivered_count" }, { title: "Date et heure", dataIndex: "sent_at" }]} />
     </Space>
   );
 }
@@ -2935,15 +2935,15 @@ export function EpisodesPanel({ dramaId }: { dramaId: string }) {
   return (
     <Space direction="vertical" style={{ width: "100%" }}>
       <Space>
-        <Select allowClear placeholder="状态" style={{ width: 160 }} value={status} onChange={setStatus} options={["not_uploaded", "transcoding", "transcode_failed", "in_review", "published"].map((v) => ({ value: v, label: v }))} />
+        <Select allowClear placeholder="Statut" style={{ width: 160 }} value={status} onChange={setStatus} options={["not_uploaded", "transcoding", "transcode_failed", "in_review", "published"].map((v) => ({ value: v, label: v }))} />
         <Button onClick={reload}>筛选</Button>
         <Button onClick={async () => { await api(`/admin/v1/dramas/${dramaId}/episodes/bulk`, { method: "POST", body: JSON.stringify({ count: 64 }) }); reload(); }}>登记 64 集</Button>
       </Space>
       <Table rowKey="id" dataSource={data.items} pagination={{ pageSize: 20 }} scroll={{ x: 560 }} columns={[
         { title: "集", dataIndex: "episode_number" },
         { title: "标题", dataIndex: "title" },
-        { title: "状态", dataIndex: "status" },
-        { title: "操作", render: (_, row) => (
+        { title: "Statut", dataIndex: "status" },
+        { title: "Actions", render: (_, row) => (
           row.bunny_video_id ? (
             <Button size="small" type="link" style={{ padding: 0 }} onClick={() => openPreview(row.id, row.episode_number)}>预览</Button>
           ) : (
@@ -2985,12 +2985,12 @@ export function GroupsPanel({ dramaId }: { dramaId: string }) {
   return (
     <Space direction="vertical">
       <Space>
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="分组标题" />
+        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Titre du groupe" />
         <Button onClick={async () => { await api("/admin/v1/groups", { method: "POST", body: JSON.stringify({ name, position: data.items.length }) }); setName(""); reload(); }}>新建分组</Button>
       </Space>
       {data.items.map((group) => (
         <Card key={group.id} size="small" title={`${group.name} · 排序 ${group.position}`}>
-          <Button onClick={async () => { await api(`/admin/v1/groups/${group.id}/dramas`, { method: "POST", body: JSON.stringify({ drama_id: Number(dramaId), confirm: true }) }); message.success("已加入"); }}>加入本组</Button>
+          <Button onClick={async () => { await api(`/admin/v1/groups/${group.id}/dramas`, { method: "POST", body: JSON.stringify({ drama_id: Number(dramaId), confirm: true }) }); message.success("Ajouté"); }}>加入本组</Button>
         </Card>
       ))}
     </Space>
@@ -3000,10 +3000,10 @@ export function GroupsPanel({ dramaId }: { dramaId: string }) {
 type PublishAction = { to: string; label: string; primary?: boolean; danger?: boolean };
 
 const DRAMA_STATUS_TEXT: Record<string, string> = {
-  draft: "草稿",
-  in_review: "审核中",
-  published: "已上架",
-  unpublished: "已下架",
+  draft: "Brouillon",
+  in_review: "En cours de vérification",
+  published: "En ligne",
+  unpublished: "Hors ligne",
 };
 
 const DRAMA_STATUS_COLOR: Record<string, string> = {
@@ -3053,18 +3053,18 @@ function DeleteConfirmContent({
   const groups = impact.groups ?? [];
   const episodes = impact.episode_count ?? fallbackEpisodeCount ?? 0;
   const rows: [string, string][] = [
-    ["分集", `${episodes} 集（视频记录、字幕、封面一并删除）`],
-    ["首页分组引用", groups.length ? `${groups.length} 个：${groups.join("、")}` : "无"],
-    ["Banner 引用", impact.banner_count ? `${impact.banner_count} 条` : "无"],
-    ["推送记录", impact.push_count ? `${impact.push_count} 条` : "无"],
-    ["用户数据", "观看进度、解锁记录与评论"],
+    ["Épisodes", `${episodes} 集（视频记录、字幕、封面一并删除）`],
+    ["Groupes de l’accueil", groups.length ? `${groups.length} 个：${groups.join("、")}` : "Aucun"],
+    ["Banner 引用", impact.banner_count ? `${impact.banner_count} 条` : "Aucun"],
+    ["Historique des notifications", impact.push_count ? `${impact.push_count} 条` : "Aucun"],
+    ["Données utilisateur", "观看进度、解锁记录与评论"],
   ];
   return (
     <Space direction="vertical" size={12} style={{ width: "100%" }}>
       <Alert
         type="error"
         showIcon
-        message="删除后不可恢复"
+        message="Cette suppression est définitive"
         description={`《${dramaTitle}》及其关联数据会被永久删除，后台无法找回。`}
       />
       <ul style={{ margin: 0, paddingInlineStart: 20 }}>
@@ -3122,7 +3122,7 @@ export function PublishPanel({
     confirm({
       title: `${label}前还有未完成的步骤`,
       okText: `仍然${label}`,
-      cancelText: "取消",
+      cancelText: "Annuler",
       content: (
         <Space direction="vertical" size={12} style={{ width: "100%" }}>
           <Alert type="warning" showIcon message="下面这些还没有完成" />
@@ -3158,10 +3158,10 @@ export function PublishPanel({
       return;
     }
     confirm({
-      title: "删除剧集",
+      title: "Supprimer la série",
       danger: true,
-      okText: "删除",
-      cancelText: "取消",
+      okText: "Supprimer",
+      cancelText: "Annuler",
       width: 480,
       content: (
         <DeleteConfirmContent
@@ -3195,17 +3195,17 @@ export function PublishPanel({
   // 这里只列出当前状态下合法的动作，避免点了按钮才吃到 409。
   const actions: PublishAction[] =
     status === "draft"
-      ? [{ to: "in_review", label: "提交审核", primary: true }]
+      ? [{ to: "in_review", label: "Soumettre à vérification", primary: true }]
       : status === "in_review"
         ? [
-            { to: "published", label: "通过并上架", primary: true },
-            { to: "draft", label: "退回草稿" },
+            { to: "published", label: "Approuver et publier", primary: true },
+            { to: "draft", label: "Renvoyer en brouillon" },
           ]
         : status === "published"
-          ? [{ to: "unpublished", label: "下架", primary: true, danger: true }]
+          ? [{ to: "unpublished", label: "Retirer", primary: true, danger: true }]
           : [
-              { to: "published", label: "重新上架", primary: true },
-              { to: "in_review", label: "提交复审" },
+              { to: "published", label: "Republier", primary: true },
+              { to: "in_review", label: "Soumettre à nouveau" },
             ];
 
   return (
