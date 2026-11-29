@@ -75,13 +75,13 @@ type TestResult = {
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
-  sexual: "色情露骨",
-  violence: "暴力血腥",
-  hate: "仇恨歧视",
-  harassment: "骚扰攻击",
-  spam: "广告引流",
-  privacy: "隐私信息",
-  illegal: "违法内容",
+  sexual: "Contenu sexuel explicite",
+  violence: "Violence et scènes sanglantes",
+  hate: "Haine et discrimination",
+  harassment: "Harcèlement et attaques",
+  spam: "Publicité et redirection",
+  privacy: "Informations privées",
+  illegal: "Contenu illégal",
 };
 
 const MODEL_OPTIONS = [
@@ -92,15 +92,15 @@ const MODEL_OPTIONS = [
 ];
 
 const VERDICT_META: Record<string, { color: string; label: string }> = {
-  allow: { color: "green", label: "通过" },
-  review: { color: "orange", label: "转人工" },
-  block: { color: "red", label: "拦截" },
+  allow: { color: "green", label: "Approuver" },
+  review: { color: "orange", label: "Examen manuel" },
+  block: { color: "red", label: "Bloquer" },
 };
 
 const STATUS_LABEL: Record<string, string> = {
-  approved: "直接发布",
-  pending: "进入待审核",
-  deleted: "直接删除",
+  approved: "Publier automatiquement",
+  pending: "Envoyer en attente de modération",
+  deleted: "Supprimer automatiquement",
 };
 
 const SAMPLE = "Best episode yet! Where can I watch the next one?";
@@ -161,7 +161,7 @@ export default function Moderation() {
       });
       apply(next);
       message.success(
-        next.enabled ? "已保存，新评论将自动判定" : "已保存，自动审核当前关闭",
+        next.enabled ? "Enregistré. Les nouveaux commentaires seront évalués automatiquement." : "Enregistré. La modération automatique est désactivée.",
       );
     } catch (e) {
       message.error(`保存失败：${errorText(e)}`);
@@ -172,7 +172,7 @@ export default function Moderation() {
 
   const runTest = async () => {
     if (!testText.trim()) {
-      message.warning("先输入一段评论文本");
+      message.warning("Saisissez d’abord un commentaire à tester.");
       return;
     }
     setTesting(true);
@@ -221,7 +221,7 @@ export default function Moderation() {
       closeKey();
       message.success(
         payload.clear_api_key
-          ? "已清除后台密钥，改用服务器环境变量"
+          ? "Clé enregistrée dans l’administration supprimée. La variable d’environnement du serveur sera utilisée."
           : `密钥已保存，当前生效：${next.key.masked}`,
       );
     } catch (e) {
@@ -234,7 +234,7 @@ export default function Moderation() {
   const saveKey = () => {
     const value = keyDraft.trim();
     if (value.length < 8) {
-      message.warning("密钥至少 8 位，且不能包含空格");
+      message.warning("La clé doit contenir au moins 8 caractères et aucun espace.");
       return;
     }
     void submitKey({ api_key: value });
@@ -242,12 +242,12 @@ export default function Moderation() {
 
   const clearKey = () => {
     confirm({
-      title: "清除后台保存的密钥",
+      title: "Supprimer la clé enregistrée dans l’administration",
       content: data?.key_env_configured
-        ? "清除后将改用服务器环境变量 OPENAI_API_KEY。"
-        : "清除后自动审核将无法调用模型，评论会按降级策略进入待审核。",
+        ? "Après suppression, la variable OPENAI_API_KEY du serveur sera utilisée."
+        : "Sans clé, la modération automatique ne pourra plus appeler le modèle et les commentaires seront placés en attente selon la règle de secours.",
       danger: true,
-      okText: "清除",
+      okText: "Supprimer",
       onOk: () => submitKey({ clear_api_key: true }),
     });
   };
@@ -256,7 +256,7 @@ export default function Moderation() {
   const checkKey = async () => {
     const value = keyDraft.trim();
     if (value.length < 8) {
-      message.warning("先粘贴要验证的密钥");
+      message.warning("Collez d’abord la clé à vérifier.");
       return;
     }
     setKeyChecking(true);
@@ -312,7 +312,7 @@ export default function Moderation() {
           showIcon
           icon={<KeyOutlined />}
           message={`审核密钥已配置（${key.masked} · ${
-            key.source === "database" ? "后台配置，加密存储" : "服务器环境变量"
+            key.source === "database" ? "Configuration de l’administration, stockée de manière chiffrée" : "Variable d’environnement du serveur"
           }）`}
           description="更换或清除密钥可直接在右侧操作，保存后立即生效、无需重启；完整密钥不会回显。"
           action={
@@ -327,7 +327,7 @@ export default function Moderation() {
           type="warning"
           showIcon
           icon={<KeyOutlined />}
-          message="未配置自动审核密钥"
+          message="Aucune clé de modération automatique configurée"
           description="自动审核无法调用模型，评论会按降级策略处理。点右侧填写密钥（加密存库），或写入服务器 /opt/minitv/.env 的 OPENAI_API_KEY。"
           action={
             <Button size="small" type="primary" icon={<KeyOutlined />} onClick={() => setKeyOpen(true)}>
@@ -350,7 +350,7 @@ export default function Moderation() {
             }
             extra={
               <Form.Item name="enabled" valuePropName="checked" noStyle>
-                <Switch checkedChildren="启用" unCheckedChildren="停用" />
+                <Switch checkedChildren="Activer" unCheckedChildren="Désactiver" />
               </Form.Item>
             }
             style={{ borderRadius: 10 }}
@@ -358,9 +358,9 @@ export default function Moderation() {
             <Row gutter={[16, 0]}>
               <Col xs={24} md={10}>
                 <Form.Item
-                  label="模型"
+                  label="Modèle"
                   name="model"
-                  rules={[{ required: true, message: "请填写模型名称" }]}
+                  rules={[{ required: true, message: "Saisissez le nom du modèle" }]}
                   extra="必须是该接口支持 chat/completions 且返回 JSON 的模型"
                 >
                   <AutoComplete
@@ -374,11 +374,11 @@ export default function Moderation() {
               </Col>
               <Col xs={24} md={14}>
                 <Form.Item
-                  label="接口地址（Base URL）"
+                  label="Adresse de l’API (URL de base)"
                   name="base_url"
                   rules={[
-                    { required: true, message: "请填写接口地址" },
-                    { pattern: /^https?:\/\//, message: "必须以 http:// 或 https:// 开头" },
+                    { required: true, message: "Saisissez l’adresse de l’API" },
+                    { pattern: /^https?:\/\//, message: "L’adresse doit commencer par http:// ou https://" },
                   ]}
                   extra="兼容 OpenAI 协议的中转地址也可以；末尾不要带 /chat/completions"
                 >
@@ -386,7 +386,7 @@ export default function Moderation() {
                 </Form.Item>
               </Col>
               <Col xs={24} md={8}>
-                <Form.Item label="超时（秒）" name="timeout_seconds">
+                <Form.Item label="Délai d’attente (secondes)" name="timeout_seconds">
                   <InputNumber min={1} max={30} style={{ width: "100%" }} />
                 </Form.Item>
               </Col>
@@ -398,8 +398,8 @@ export default function Moderation() {
                 >
                   <Segmented
                     options={[
-                      { label: "进入待审核", value: "pending" },
-                      { label: "直接发布", value: "approved" },
+                      { label: "Envoyer en attente de modération", value: "pending" },
+                      { label: "Publier automatiquement", value: "approved" },
                     ]}
                   />
                 </Form.Item>
@@ -426,7 +426,7 @@ export default function Moderation() {
             style={{ borderRadius: 10 }}
           >
             <Form.Item
-              label="审核维度"
+              label="Critères de modération"
               name="categories"
               extra="维度会写进系统提示词，模型只在这些范围内判断"
             >
@@ -439,9 +439,9 @@ export default function Moderation() {
             </Form.Item>
 
             <Form.Item
-              label="系统提示词"
+              label="Instruction système"
               name="system_prompt"
-              rules={[{ required: true, message: "系统提示词不能为空" }]}
+              rules={[{ required: true, message: "L’instruction système est obligatoire" }]}
               extra="必须要求模型返回 JSON：verdict / score / reason；{categories} 会被替换为上方维度"
             >
               <Input.TextArea rows={11} style={{ fontFamily: "var(--font-mono, monospace)" }} />
@@ -450,7 +450,7 @@ export default function Moderation() {
             <Row gutter={[16, 0]}>
               <Col xs={24} md={12}>
                 <Form.Item
-                  label="自动通过阈值"
+                  label="Seuil d’approbation automatique"
                   name="approve_threshold"
                   extra="allow 且置信度 ≥ 该值时直接发布"
                 >
@@ -459,7 +459,7 @@ export default function Moderation() {
               </Col>
               <Col xs={24} md={12}>
                 <Form.Item
-                  label="自动拦截阈值"
+                  label="Seuil de blocage automatique"
                   name="block_threshold"
                   extra="block 且置信度 ≥ 该值时直接删除，否则转人工"
                 >
@@ -472,7 +472,7 @@ export default function Moderation() {
               type="info"
               showIcon
               style={{ borderRadius: 8 }}
-              message="判定区间"
+              message="Règles de décision"
               description="allow + 高分 → 已发布；block + 高分 → 已删除；其余（review、低分、模型失败）→ 待审核。人工审核结果始终优先。"
             />
           </Card>
@@ -492,9 +492,9 @@ export default function Moderation() {
 
       <Modal
         open={testOpen}
-        title="测试自动判定"
-        okText="开始测试"
-        cancelText="关闭"
+        title="Tester la modération automatique"
+        okText="Lancer le test"
+        cancelText="Fermer"
         confirmLoading={testing}
         onOk={() => void runTest()}
         onCancel={() => setTestOpen(false)}
@@ -508,7 +508,7 @@ export default function Moderation() {
             rows={4}
             value={testText}
             onChange={(event) => setTestText(event.target.value)}
-            placeholder="输入一条评论文本"
+            placeholder="Saisissez un commentaire à tester"
           />
           {testResult && (
             <Card size="small" style={{ borderRadius: 8 }}>
@@ -539,7 +539,7 @@ export default function Moderation() {
 
       <Modal
         open={keyOpen}
-        title="自动审核密钥"
+        title="Clé de modération automatique"
         width={560}
         onCancel={closeKey}
         footer={
@@ -578,8 +578,8 @@ export default function Moderation() {
             </Button>
             <Typography.Text type="secondary" style={{ fontSize: 12 }}>
               {data?.key_env_configured
-                ? "服务器环境变量 OPENAI_API_KEY：已配置（清除后台密钥后自动兜底）"
-                : "服务器环境变量 OPENAI_API_KEY：未配置"}
+                ? "Variable OPENAI_API_KEY du serveur : configurée (utilisée si la clé de l’administration est supprimée)"
+                : "Variable OPENAI_API_KEY du serveur : non configurée"}
             </Typography.Text>
           </Space>
           {keyCheck && (
