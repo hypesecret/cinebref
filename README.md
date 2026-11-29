@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>MiniTV</h1>
+<h1>CineBref</h1>
 
 <p><strong>开源的短剧分发平台</strong> —— 内容方入驻上传、平台审核分发、分集解锁与结算，一套后端撑起官网 / H5 / App / 后台。</p>
 
@@ -10,11 +10,11 @@
 
 ---
 
-> **短剧出海，全链路交付**
+> **CineBref — Le cinéma africain, en format court.**
 >
 > 收款通道 · 短剧制作 · 系统定制 · 广告投放 —— 需要哪一段就聊哪一段，[扫码加微信](#商务合作)。
 >
-> 线上在跑：[官网](https://minitv.us) · [H5](https://h5.minitv.us) · [API](https://api.minitv.us) · 📥 [短剧下载站](https://hongguoapi.com/)
+> Déploiement CineBref en préparation : les domaines du site, de l’application et de l’API seront renseignés après configuration.
 
 ---
 
@@ -22,10 +22,10 @@
 
 | 端 | 地址 | 说明 |
 | --- | --- | --- |
-| 🖥 官网（营销站） | <https://minitv.us> | 产品介绍、免费试看、套餐展示 |
-| 📱 H5 Web App | <https://h5.minitv.us> | 完整播放、金币、签到、评论，移动端优先 |
-| 🔐 管理后台 | <https://admin.minitv.us> | 内容 / 运营 / 财务后台，需登录 |
-| ⚙️ API | <https://api.minitv.us> | 接口服务，文档见 `/docs` |
+| 🖥 Site public | À configurer | Présentation et aperçu gratuit |
+| 📱 Application Web | À configurer | Lecture et expérience mobile |
+| 🔐 Administration | À configurer | Gestion du catalogue et des opérations |
+| ⚙️ API | À configurer | Service API, documentation dans `/docs` |
 
 > 演示站由维护者提供，仅用于体验产品；请勿用于压测或爬取。
 
@@ -38,7 +38,7 @@
 <table>
 <tr>
 <td width="100%">
-<img src="docs/screenshots/web-home.png" alt="MiniTV 官网首屏">
+<img src="docs/screenshots/web-home.png" alt="CineBref 官网首屏">
 <br><sub><b>官网</b> —— 首屏讲清价值主张，右侧真机模型预演产品界面，主 CTA 直达免费试看。</sub>
 </td>
 </tr>
@@ -140,8 +140,8 @@
 ### 1. 拉代码并准备环境变量
 
 ```bash
-git clone https://github.com/xuliang2024/minitv.git
-cd minitv
+git clone https://github.com/hypesecret/cinebref.git
+cd cinebref
 cp .env.example .env
 ```
 
@@ -291,12 +291,12 @@ python3 scripts/release.py run  --target server -- ./scripts/deploy_server.sh
 
 <p align="center"><img src="docs/assets/wechat.png" width="260" alt="扫码加微信，咨询短剧出海全链路解决方案"></p>
 
-<p align="center"><strong>扫码加微信，备注「MiniTV」，聊聊你的出海项目</strong></p>
+<p align="center"><strong>扫码加微信，备注「CineBref」，聊聊你的出海项目</strong></p>
 
 遇到 Bug 或功能建议，也可以直接开 [Issue](https://github.com/xuliang2024/minitv/issues)。
 
 ## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源，© 2026 MiniTV。
+本项目基于 [MIT License](LICENSE) 开源，© 2026 CineBref。
 
 可自由用于商业项目，保留版权声明即可。如需改为 Apache-2.0（附带专利授权条款），替换 `LICENSE` 文件并同步本节即可。
