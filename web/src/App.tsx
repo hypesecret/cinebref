@@ -13,18 +13,18 @@ type FeatureIcon = "swipe" | "coins" | "diamond";
 const features: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: "swipe",
-    title: "Vertical swipe",
-    body: "Every episode is shot for the phone. Swipe up and the next one starts — no rotation, no waiting.",
+    title: "Lecture verticale",
+    body: "Chaque épisode est pensé pour le téléphone. Faites glisser vers le haut pour passer au suivant, sans rotation ni attente.",
   },
   {
     icon: "coins",
-    title: "Coins",
-    body: "Watch free episodes every day, then spend coins to unlock the ones you cannot stop thinking about.",
+    title: "Pièces",
+    body: "Regardez des épisodes gratuitement, puis utilisez vos pièces pour débloquer la suite de vos séries préférées.",
   },
   {
     icon: "diamond",
-    title: "Membership",
-    body: "Skip the coins. Members unlock the whole library, ad-free, in up to 1080p.",
+    title: "Abonnement",
+    body: "Accédez à tout le catalogue sans pièces et sans publicité, jusqu’en 1080p.",
   },
 ];
 
@@ -60,31 +60,31 @@ function FeatureGlyph({ name }: { name: FeatureIcon }) {
 
 const faqs = [
   {
-    q: "Is MiniTV free?",
-    a: "Yes. Many episodes are free to watch. Locked episodes unlock with coins or a membership.",
+    q: "CineBref est-il gratuit ?",
+    a: "Oui. De nombreux épisodes sont accessibles gratuitement. Les épisodes verrouillés se débloquent avec des pièces ou un abonnement.",
   },
   {
-    q: "Can I watch on the website?",
-    a: "Yes — the Free Preview page streams the first free episodes of our shows right in your browser, no account needed. Paid episodes and full series unlock in the app.",
+    q: "Puis-je regarder les séries sur le site ?",
+    a: "Oui. La page Aperçu gratuit diffuse les premiers épisodes directement dans votre navigateur, sans compte. Les épisodes payants et les séries complètes sont accessibles dans l’application.",
   },
   {
-    q: "Where do I download the app?",
-    a: "The Android app is ready — tap Download APK in the Download section, then allow installs from your browser when Android asks. The iOS app is still coming soon; until then you can watch free episodes and the full web app right here in your browser.",
+    q: "Où télécharger l’application ?",
+    a: "L’application Android est disponible : appuyez sur Télécharger l’APK dans la section dédiée, puis autorisez l’installation lorsque votre téléphone le demande. La version iOS arrivera prochainement. En attendant, regardez les épisodes gratuits et utilisez CineBref directement dans votre navigateur.",
   },
   {
-    q: "How do coins work?",
-    a: "Earn coins from daily check-ins and rewards, then spend them to unlock locked episodes. Members skip coins entirely.",
+    q: "Comment fonctionnent les pièces ?",
+    a: "Gagnez des pièces grâce aux récompenses quotidiennes, puis utilisez-les pour débloquer des épisodes. Les abonnés Premium n’ont pas besoin de pièces.",
   },
   {
-    q: "Can I cancel anytime?",
-    a: "Yes. Cancel from Me → Subscription in the app. Your benefits stay active until the end of the billing period.",
+    q: "Puis-je résilier à tout moment ?",
+    a: "Oui. Vous pouvez résilier depuis Mon compte → Abonnement. Vos avantages restent actifs jusqu’à la fin de la période payée.",
   },
 ];
 
 const planUnit: Record<string, string> = {
-  weekly: "week",
-  monthly: "month",
-  yearly: "year",
+  semainely: "semaine",
+  moisly: "mois",
+  anly: "an",
 };
 
 function HomePage() {
@@ -113,7 +113,7 @@ function HomePage() {
     setError("");
     fetchMarketing()
       .then(setData)
-      .catch(() => setError("Could not load MiniTV. Check the local API and retry."));
+      .catch(() => setError("Impossible de charger CineBref. Vérifiez la connexion et réessayez."));
   };
 
   useEffect(() => {
@@ -130,8 +130,8 @@ function HomePage() {
   }, [data, teaser]);
 
   const stats = data?.stats ?? [];
-  const rating = stats.find((stat) => stat.label.toLowerCase().includes("rating"));
-  const downloads = stats.find((stat) => stat.label.toLowerCase().includes("download"));
+  const note = stats.find((stat) => stat.label.toLowerCase().includes("rating"));
+  const téléchargements = stats.find((stat) => stat.label.toLowerCase().includes("download"));
   const trending = data?.trending ?? [];
   const plans: Plan[] = data?.plans ?? [];
   const testimonials = data?.testimonials ?? [];
@@ -142,29 +142,29 @@ function HomePage() {
       <section id="home" className="hero">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">Vertical drama · New episodes daily</span>
+            <span className="eyebrow">Séries courtes · De nouveaux épisodes chaque jour</span>
             <h1>
-              Vertical dramas, <em>one swipe away.</em>
+              Des séries courtes, <em>à portée de doigt.</em>
             </h1>
             <p className="lede">
               Free episodes play right here on the web. Unlock the rest — and the whole
-              library — in the MiniTV app.
+              library — in the CineBref app.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#preview">
-                Watch free episodes
+                Voir les épisodes gratuits
               </a>
               <a className="btn btn-ghost" href="#download">
-                Download App
+                Télécharger l’application
               </a>
               <a className="btn btn-ghost" href="#premium">
-                See plans
+                Voir les offres
               </a>
             </div>
             <p className="hero-web-link">
-              Prefer the browser?{" "}
+              Vous préférez le navigateur ?{" "}
               <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-                Open the web app ↗
+                Ouvrir CineBref ↗
               </a>
             </p>
             {stats.length > 0 && (
@@ -172,19 +172,19 @@ function HomePage() {
                 {rating && (
                   <li>
                     <strong>★★★★★</strong>
-                    {rating.value} average rating
+                    {rating.value} de moyenne
                   </li>
                 )}
-                {downloads && <li>{downloads.value} downloads worldwide</li>}
+                {downloads && <li>{downloads.value} téléchargements dans le monde</li>}
               </ul>
             )}
           </div>
           <div className="hero-art">
             <div className="phone">
-              <img src="/ph_feed.png" alt="A MiniTV drama playing in the mobile app" />
+              <img src="/ph_feed.png" alt="Une série CineBref en lecture sur mobile" />
             </div>
-            {rating && <div className="chip chip-top">★ {rating.value} rating</div>}
-            {downloads && <div className="chip chip-bottom">{downloads.value} downloads</div>}
+            {rating && <div className="chip chip-top">★ {rating.value} note</div>}
+            {downloads && <div className="chip chip-bottom">{downloads.value} téléchargements</div>}
           </div>
         </div>
       </section>
@@ -210,7 +210,7 @@ function HomePage() {
             <div className="error-banner">
               <span>{error}</span>
               <button type="button" className="btn btn-ghost btn-sm" onClick={load}>
-                Retry
+                Réessayer
               </button>
             </div>
           )}
@@ -221,10 +221,10 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Why MiniTV</span>
-              <h2>Built for the way you watch</h2>
+              <span className="eyebrow">Pourquoi CineBref</span>
+              <h2>Le format court, pensé pour vous</h2>
               <p className="section-sub">
-                Short, vertical, and always one swipe from the next episode.
+                Des histoires courtes en format vertical, avec un épisode toujours à portée de doigt.
               </p>
             </div>
           </div>
@@ -246,12 +246,12 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Shows</span>
-              <h2>Trending now</h2>
-              <p className="section-sub">The dramas our viewers keep coming back to.</p>
+              <span className="eyebrow">Séries</span>
+              <h2>À l’affiche</h2>
+              <p className="section-sub">Les séries que notre public aime retrouver.</p>
             </div>
             <a className="text-link" href="#download">
-              Watch in the app →
+              Regarder sur CineBref →
             </a>
           </div>
           <div className="poster-grid">
@@ -266,17 +266,17 @@ function HomePage() {
                   <a className="poster" key={drama.id} href="#download">
                     <span className="poster-frame">
                       <PosterImage src={drama.cover_url} alt={`${drama.title} cover`} />
-                      <span className="poster-overlay">Open in app</span>
+                      <span className="poster-overlay">Ouvrir sur CineBref</span>
                     </span>
                     <span className="poster-title">{drama.title}</span>
                     {drama.play_count > 0 && (
-                      <span className="poster-meta">{formatPlays(drama.play_count)} plays</span>
+                      <span className="poster-meta">{formatPlays(drama.play_count)} vues</span>
                     )}
                   </a>
                 ))}
           </div>
           {!loading && !error && trending.length === 0 && (
-            <p className="empty-state">No published dramas yet. Check back after the next release.</p>
+            <p className="empty-state">Aucune série publiée pour le moment. Revenez bientôt découvrir les nouveautés.</p>
           )}
         </div>
       </section>
@@ -286,15 +286,15 @@ function HomePage() {
           <div className="shell">
             <div className="section-head">
               <div>
-                <span className="eyebrow">Free Preview</span>
-                <h2>Watch free episodes online</h2>
+                <span className="eyebrow">Aperçu gratuit</span>
+                <h2>Voir les épisodes gratuits online</h2>
                 <p className="section-sub">
-                  The first episodes of our shows stream free in your browser — no app
-                  needed. Paid episodes unlock in the MiniTV app.
+                  The first episodes of our shows stream gratuits in your browser — no app
+                  needed. Paid episodes unlock in the CineBref app.
                 </p>
               </div>
               <a className="text-link" href="#preview">
-                Open the free preview →
+                Accéder à l’aperçu gratuit →
               </a>
             </div>
             <div className="poster-grid">
@@ -303,12 +303,12 @@ function HomePage() {
                   <span className="poster-frame">
                     <PosterImage src={drama.cover_url} alt={`${drama.title} cover`} />
                     <span className="preview-badge preview-badge-compact">
-                      {drama.free_playable_count} free
+                      {drama.free_playable_count} gratuits
                     </span>
-                    <span className="poster-overlay">Watch free</span>
+                    <span className="poster-overlay">Watch gratuits</span>
                   </span>
                   <span className="poster-title">{drama.title}</span>
-                  <span className="poster-meta">Free episodes on the web</span>
+                  <span className="poster-meta">Épisodes gratuits sur le site</span>
                 </a>
               ))}
             </div>
@@ -321,8 +321,8 @@ function HomePage() {
           <div className="shell">
             <div className="section-head">
               <div>
-                <span className="eyebrow">Loved by viewers</span>
-                <h2>What people say</h2>
+                <span className="eyebrow">Ils aiment CineBref</span>
+                <h2>Ce que disent nos spectateurs</h2>
               </div>
             </div>
             <div className="quote-grid">
@@ -345,9 +345,9 @@ function HomePage() {
           <div className="section-head">
             <div>
               <span className="eyebrow">Premium</span>
-              <h2>Pick how you unlock</h2>
+              <h2>Choisissez votre accès</h2>
               <p className="section-sub">
-                Same three plans everywhere. Subscribe on the web with a card (secure
+                Same three plans everywhere. S’abonner sur le site with a card (secure
                 checkout by Stripe) or in the app through the App Store or Google Play.
               </p>
             </div>
@@ -366,11 +366,11 @@ function HomePage() {
                     className={plan.benefits?.best ? "plan best" : "plan"}
                     key={plan.code}
                   >
-                    {plan.benefits?.best && <span className="plan-badge">Most popular</span>}
+                    {plan.benefits?.best && <span className="plan-badge">Le plus populaire</span>}
                     <h3 className="plan-name">{plan.name_en}</h3>
                     <p className="plan-price">
                       <strong>${(plan.price_cents / 100).toFixed(2)}</strong>
-                      <span>/ {planUnit[plan.code] ?? "period"}</span>
+                      <span>/ {planUnit[plan.code] ?? "période"}</span>
                     </p>
                     <ul className="plan-benefits">
                       {(plan.benefits?.items ?? []).map((item) => (
@@ -385,7 +385,7 @@ function HomePage() {
                       }
                       href="https://h5.minitv.us"
                     >
-                      Subscribe on the web
+                      S’abonner sur le site
                     </a>
                   </article>
                 ))}
@@ -398,7 +398,7 @@ function HomePage() {
           <div className="section-head">
             <div>
               <span className="eyebrow">FAQ</span>
-              <h2>Good to know</h2>
+              <h2>Questions fréquentes</h2>
             </div>
           </div>
           <div className="faq-list">
@@ -416,19 +416,19 @@ function HomePage() {
         <div className="shell">
           <div className="download-card">
             <div className="download-copy">
-              <span className="eyebrow">Download</span>
-              <h2>Get MiniTV on your phone</h2>
+              <span className="eyebrow">Téléchargement</span>
+              <h2>Retrouvez CineBref sur votre téléphone</h2>
               <p>
                 Install the app to unlock every episode, download shows, and manage your
                 subscription. The Android build is ready — install the APK below. iOS is
-                still on the way; until then, free previews and the full web app work
+                still on the way; until then, gratuits previews and the full web app work
                 right here in your browser.
               </p>
               <div className="store-buttons">
                 <a
                   className="store-btn store-btn-apk"
                   href={ANDROID_APK.url}
-                  download={`MiniTV-${ANDROID_APK.version}.apk`}
+                  download={`CineBref-${ANDROID_APK.version}.apk`}
                 >
                   <svg className="icon-stroke" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3.6v10.4" />
@@ -439,7 +439,7 @@ function HomePage() {
                     <small>
                       Android {ANDROID_MIN}+ · {ANDROID_APK.size}
                     </small>
-                    <strong>Download APK</strong>
+                    <strong>Téléchargement APK</strong>
                   </span>
                 </a>
                 <a
@@ -454,8 +454,8 @@ function HomePage() {
                     <path d="M12 3.6c2.4 2.5 2.4 14.4 0 16.8M12 3.6c-2.4 2.5-2.4 14.4 0 16.8" />
                   </svg>
                   <span>
-                    <small>No download needed</small>
-                    <strong>Watch Online</strong>
+                    <small>Sans installation</small>
+                    <strong>Regarder en ligne</strong>
                   </span>
                 </a>
               </div>
@@ -469,7 +469,7 @@ function HomePage() {
                   className="store-btn"
                   onClick={() =>
                     showStoreNotice(
-                      "The iOS app is coming soon — watch online in your browser for now.",
+                      "L’application iOS arrive prochainement. En attendant, regardez CineBref dans votre navigateur.",
                     )
                   }
                 >
@@ -477,7 +477,7 @@ function HomePage() {
                     <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                   </svg>
                   <span>
-                    <small>Coming soon</small>
+                    <small>Bientôt disponible</small>
                     <strong>App Store</strong>
                   </span>
                 </button>
@@ -486,7 +486,7 @@ function HomePage() {
                   className="store-btn"
                   onClick={() =>
                     showStoreNotice(
-                      "Google Play is coming soon — download the APK above to install the Android app now.",
+                      "Google Play sera disponible prochainement. Utilisez le fichier APK pour installer l’application Android.",
                     )
                   }
                 >
@@ -494,7 +494,7 @@ function HomePage() {
                     <path d="M3.61 1.81 13.79 12 3.61 22.19a1 1 0 0 1-.61-.92V2.73a1 1 0 0 1 .61-.92zM14.5 12.7l2.3 2.3-10.94 6.34 8.64-8.64zm3.2-3.2 2.8 1.63a1 1 0 0 1 0 1.73l-2.8 1.63-2.5-2.49 2.5-2.5zM5.95 3.06l10.94 6.33-2.3 2.3-8.64-8.63z" />
                   </svg>
                   <span>
-                    <small>Coming soon</small>
+                    <small>Bientôt disponible</small>
                     <strong>Google Play</strong>
                   </span>
                 </button>
@@ -507,9 +507,9 @@ function HomePage() {
             </div>
             <div className="qr-block">
               <div className="qr-tile">
-                <img src="/qr-web.png" alt="QR code to watch MiniTV in your browser" />
+                <img src="/qr-web.png" alt="QR code to watch CineBref in your browser" />
               </div>
-              <p className="qr-caption">Scan to watch on the web</p>
+              <p className="qr-caption">Scannez pour regarder en ligne</p>
             </div>
           </div>
         </div>
