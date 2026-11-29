@@ -15,9 +15,9 @@ type SettlementRow = {
 };
 
 const STATUS: Record<string, { text: string; color?: string }> = {
-  draft: { text: "待确认", color: "orange" },
-  confirmed: { text: "已确认", color: "blue" },
-  paid: { text: "已打款", color: "green" },
+  draft: { text: "À confirmer", color: "orange" },
+  confirmed: { text: "Confirmé", color: "blue" },
+  paid: { text: "Payé", color: "green" },
 };
 
 const money = (cents: number, currency = "USD") =>
@@ -39,30 +39,30 @@ export default function PartnerSettlements() {
         dataSource={data.items}
         pagination={false}
         columns={[
-          { title: "月份", dataIndex: "month", width: 110 },
+          { title: "Mois", dataIndex: "month", width: 110 },
           {
-            title: "首单金额",
+            title: "Montant de la première commande",
             dataIndex: "gross_cents",
             width: 120,
             render: (value: number, row) => money(value, row.currency),
           },
           {
-            title: "分成比例",
+            title: "Taux de partage",
             dataIndex: "effective_share_bps",
             width: 100,
             render: (value: number) => `${(value / 100).toFixed(2)}%`,
           },
           {
-            title: "应结金额",
+            title: "Montant à régler",
             dataIndex: "revenue_cents",
             width: 120,
             render: (value: number, row) => (
               <Typography.Text strong>{money(value, row.currency)}</Typography.Text>
             ),
           },
-          { title: "订单数", dataIndex: "order_count", width: 80 },
+          { title: "Nombre de commandes", dataIndex: "order_count", width: 80 },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 100,
             render: (value: string) => {
@@ -71,7 +71,7 @@ export default function PartnerSettlements() {
             },
           },
           {
-            title: "确认 / 打款",
+            title: "Confirmer / Payer",
             key: "dates",
             width: 200,
             render: (_, row) => (
