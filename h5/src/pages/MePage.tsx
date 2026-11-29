@@ -52,7 +52,7 @@ function localDay(): string {
 }
 
 function initialOf(value: string): string {
-  return (value.trim().slice(0, 1) || "M").toUpperCase();
+  return (value.trim().slice(0, 1) || "C").toUpperCase();
 }
 
 export function MePage({
@@ -986,7 +986,7 @@ function SettingsSheet({
         <div className="me-set-list">
           <div className="me-set-item">
             <span className="me-set-label">{t(locale, "me_set_version")}</span>
-            <span className="me-set-value">MiniTV · H5</span>
+            <span className="me-set-value">CineBref · H5</span>
           </div>
         </div>
       </section>
