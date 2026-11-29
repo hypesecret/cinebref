@@ -232,7 +232,7 @@ export function PlayPage({ dramaId, locale, onBack, onOpenRewards }: Props) {
         ))}
       </div>
       <div className="back">
-        <button className="icon-btn back-btn" onClick={onBack} aria-label="Back">
+        <button className="icon-btn back-btn" onClick={onBack} aria-label="Retour">
           <IconBack size={20} />
         </button>
         <span className="back-title">{t(locale, "episode_short", { number: current.episode_number })}</span>
@@ -252,7 +252,7 @@ export function PlayPage({ dramaId, locale, onBack, onOpenRewards }: Props) {
           type="button"
           className={liked ? "rail-btn on" : "rail-btn"}
           onClick={() => toggleReaction("like")}
-          aria-label="Like"
+          aria-label="J’aime"
         >
           <span className="rail-icon"><IconHeart active={liked} size={30} /></span>
           <span className="rail-label">{formatCount(likeCount, locale)}</span>
