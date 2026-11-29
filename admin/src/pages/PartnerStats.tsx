@@ -59,11 +59,11 @@ export default function PartnerStats() {
   );
 
   const metrics = [
-    { label: "播放量", value: overview.plays, note: `${overview.completes} 次完播` },
-    { label: "完播率", value: percent(overview.completion_rate), note: "完播 / 播放" },
-    { label: "观看用户", value: overview.viewers, note: "按用户去重" },
+    { label: "Vues", value: overview.plays, note: `${overview.completes} 次完播` },
+    { label: "Taux de visionnage complet", value: percent(overview.completion_rate), note: "完播 / 播放" },
+    { label: "Spectateurs", value: overview.viewers, note: "按用户去重" },
     {
-      label: "金币解锁",
+      label: "Déblocages avec pièces",
       value: overview.unlocks,
       note: `${overview.unlock_users} 人 · 仅内容指标`,
     },
@@ -150,7 +150,7 @@ export default function PartnerStats() {
         </Col>
       </Row>
 
-      <Card size="small" title="分剧数据">
+      <Card size="small" title="Statistiques par série">
         <Table<DramaRow>
           rowKey="id"
           size="small"
@@ -158,25 +158,25 @@ export default function PartnerStats() {
           pagination={false}
           scroll={{ x: 820 }}
           columns={[
-            { title: "剧集", dataIndex: "title" },
-            { title: "播放", dataIndex: "plays", width: 80 },
+            { title: "Série", dataIndex: "title" },
+            { title: "Lectures", dataIndex: "plays", width: 80 },
             {
-              title: "完播率",
+              title: "Taux de visionnage complet",
               dataIndex: "completion_rate",
               width: 90,
               render: (value: number) => percent(value),
             },
-            { title: "观看用户", dataIndex: "viewers", width: 90 },
-            { title: "解锁", dataIndex: "unlocks", width: 70 },
-            { title: "首单", dataIndex: "first_orders", width: 70 },
+            { title: "Spectateurs", dataIndex: "viewers", width: 90 },
+            { title: "Déblocages", dataIndex: "unlocks", width: 70 },
+            { title: "Première commande", dataIndex: "first_orders", width: 70 },
             {
-              title: "首单金额",
+              title: "Montant de la première commande",
               dataIndex: "gross_cents",
               width: 110,
               render: (value: number) => money(value),
             },
             {
-              title: "预估收益",
+              title: "Revenus estimés",
               dataIndex: "revenue_cents",
               width: 110,
               render: (value: number) => money(value),
