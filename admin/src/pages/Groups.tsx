@@ -100,10 +100,10 @@ function CoverThumb({ url, width = 40, height = 54 }: { url?: string; width?: nu
 }
 
 const DRAMA_STATUS: Record<string, { text: string; color: string }> = {
-  draft: { text: "草稿", color: "default" },
-  in_review: { text: "审核中", color: "orange" },
-  published: { text: "已上架", color: "green" },
-  unpublished: { text: "已下架", color: "red" },
+  draft: { text: "Brouillon", color: "default" },
+  in_review: { text: "En cours de vérification", color: "orange" },
+  published: { text: "En ligne", color: "green" },
+  unpublished: { text: "Hors ligne", color: "red" },
 };
 
 function statusTag(status: string, style?: React.CSSProperties) {
@@ -206,7 +206,7 @@ export default function GroupsPage() {
           body: JSON.stringify({ name, position: ordered.length ? ordered[ordered.length - 1].position + 1 : 0 }),
         });
       }
-      message.success("已保存");
+      message.success("Enregistré");
       setCreating(false);
       setEditing(null);
       await load();
@@ -289,7 +289,7 @@ export default function GroupsPage() {
             background: "#fff",
           }}
         >
-          <ListHead columns={GROUP_COLS} labels={["排序", "分组名称", "剧集容量", "状态", "操作"]} />
+          <ListHead columns={GROUP_COLS} labels={["排序", "Nom du groupe", "Capacité du groupe", "Statut", "Actions"]} />
           <div style={{ padding: "10px 12px", display: "grid", gap: 6, minHeight: 60 }}>
             {ordered.map((row, index) => {
               const visual: DragVisual = {
@@ -401,7 +401,7 @@ export default function GroupsPage() {
                                 color: row.status === "active" ? "#027a48" : "#667085",
                               }}
                             >
-                              {row.status === "active" ? "启用中" : "已停用"}
+                              {row.status === "active" ? "Activé" : "Désactivé"}
                             </span>
                           }
                         />
@@ -436,8 +436,8 @@ export default function GroupsPage() {
                             title="确认停用该分组？"
                             description="停用后客户端首页将隐藏此分组，组内剧集仍保留。"
                             onConfirm={() => toggle(row)}
-                            okText="停用"
-                            cancelText="取消"
+                            okText="Désactiver"
+                            cancelText="Annuler"
                             okButtonProps={{ danger: true }}
                           >
                             <Button type="text" size="small" danger style={{ paddingInline: 6 }}>
@@ -472,15 +472,15 @@ export default function GroupsPage() {
       </Spin>
 
       <Modal
-        title={editing ? `改名 · ${editing.name}` : "新建分组"}
+        title={editing ? `改名 · ${editing.name}` : "Créer un groupe"}
         open={creating}
         onCancel={() => setCreating(false)}
         onOk={() => form.submit()}
-        okText="保存"
+        okText="Enregistrer"
         destroyOnClose
       >
         <Form form={form} layout="vertical" onFinish={saveName} style={{ marginTop: 12 }}>
-          <Form.Item name="name" label="分组名称" rules={[{ required: true, message: "请填写分组名称" }]}>
+          <Form.Item name="name" label="Nom du groupe" rules={[{ required: true, message: "请填写分组名称" }]}>
             <Input maxLength={64} placeholder="例如：本周推荐、逆袭霸总" autoFocus />
           </Form.Item>
         </Form>
@@ -633,7 +633,7 @@ export function GroupDetailPage() {
             background: "#fff",
           }}
         >
-          <ListHead columns={DETAIL_COLS} labels={["排序", "剧目信息", "上架状态", "操作"]} />
+          <ListHead columns={DETAIL_COLS} labels={["排序", "剧目信息", "上架状态", "Actions"]} />
           <div style={{ padding: "10px 12px", display: "grid", gap: 6, minHeight: 60 }}>
             {items.map((row, index) => {
               const visual: DragVisual = {
@@ -719,7 +719,7 @@ export function GroupDetailPage() {
                           description="确定从本分组移出这部剧？（剧集本身不受影响）"
                           onConfirm={() => remove(row.id)}
                           okText="移出"
-                          cancelText="取消"
+                          cancelText="Annuler"
                           okButtonProps={{ danger: true }}
                         >
                           <Button type="text" size="small" danger icon={<DeleteOutlined />} style={{ paddingInline: 6 }}>
@@ -835,7 +835,7 @@ function AddDramasModal({
       onCancel={onClose}
       onOk={confirm}
       okText={picked.length ? `确认添加 (${picked.length})` : "确认添加"}
-      cancelText="取消"
+      cancelText="Annuler"
       okButtonProps={{ disabled: picked.length === 0 }}
       confirmLoading={saving}
       destroyOnClose
@@ -1028,14 +1028,14 @@ export function DramaGroupsPanel({ dramaId }: { dramaId: string }) {
           ) : null}
         </div>
         {joinedCard ? (
-          <Popconfirm title="从该分组移出？" onConfirm={() => leave(row.id)} okText="移出" cancelText="取消">
+          <Popconfirm title="从该分组移出？" onConfirm={() => leave(row.id)} okText="移出" cancelText="Annuler">
             <Button size="small" danger block>
               移出
             </Button>
           </Popconfirm>
         ) : full || inactive ? (
           <Button size="small" block disabled>
-            {full ? "已满" : "已停用"}
+            {full ? "已满" : "Désactivé"}
           </Button>
         ) : (
           <Button size="small" type="primary" ghost block onClick={() => join(row.id)}>
@@ -1077,7 +1077,7 @@ export function DramaGroupsPanel({ dramaId }: { dramaId: string }) {
       )}
 
       <div style={{ marginTop: 18 }}>
-        <Typography.Text strong>{joined.length ? "还可加入" : "选择分组"}</Typography.Text>
+        <Typography.Text strong>{joined.length ? "还可加入" : "Choisir un groupe"}</Typography.Text>
         {!rows.length && !loading ? (
           <Typography.Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>
             还没有分组，先到
