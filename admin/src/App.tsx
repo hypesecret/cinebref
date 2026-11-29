@@ -49,7 +49,7 @@ import {
   CommentsPage,
   DashboardPage,
   FinancePage,
-  // OpsCenterPage, // 运营中心入口已关闭，恢复时连同 ITEMS 与 /ops 路由一起放回
+  // OpsCenterPage, // Centre des opérations入口已关闭，恢复时连同 ITEMS 与 /ops 路由一起放回
   PlansPage,
   UsersPage,
 } from "./pages/StagePages";
@@ -63,32 +63,32 @@ const SIDER_WIDTH = 208;
 const DESKTOP_QUERY = "(min-width: 992px)";
 
 const ITEMS: { key: string; label: string; roles?: string[] }[] = [
-  { key: "/dashboard", label: "数据看板", roles: ["ops", "finance", "admin"] },
-  { key: "/dramas", label: "剧集管理", roles: ["ops", "admin"] },
-  { key: "/reviews", label: "待审核", roles: ["ops", "admin"] },
-  { key: "/groups", label: "首页分组", roles: ["ops", "admin"] },
-  { key: "/users", label: "用户管理", roles: ["finance", "admin"] },
-  // 运营中心（推送记录）暂不开放：当前只是台账占位，没有真实推送通道，先隐藏入口。
+  { key: "/dashboard", label: "Tableau de bord", roles: ["ops", "finance", "admin"] },
+  { key: "/dramas", label: "Gestion des séries", roles: ["ops", "admin"] },
+  { key: "/reviews", label: "À examiner", roles: ["ops", "admin"] },
+  { key: "/groups", label: "Groupes de l’accueil", roles: ["ops", "admin"] },
+  { key: "/users", label: "Gestion des utilisateurs", roles: ["finance", "admin"] },
+  // Centre des opérations（推送记录）暂不开放：当前只是台账占位，没有真实推送通道，先隐藏入口。
   // 恢复时把下面一行和 /ops 路由一起放回来即可。
-  // { key: "/ops", label: "运营中心" },
-  { key: "/home-ops", label: "首页运营", roles: ["ops", "admin"] },
-  { key: "/rewards", label: "金币与任务", roles: ["ops", "admin"] },
-  { key: "/comments", label: "评论审核", roles: ["ops", "admin"] },
-  { key: "/moderation", label: "自动审核", roles: ["ops", "admin"] },
-  { key: "/finance", label: "财务订单", roles: ["finance", "admin"] },
-  { key: "/settlements", label: "结算单", roles: ["finance", "admin"] },
-  { key: "/plans", label: "会员套餐", roles: ["finance", "admin"] },
-  { key: "/tags", label: "标签库", roles: ["ops", "admin"] },
+  // { key: "/ops", label: "Centre des opérations" },
+  { key: "/home-ops", label: "Gestion de l’accueil", roles: ["ops", "admin"] },
+  { key: "/rewards", label: "Pièces et missions", roles: ["ops", "admin"] },
+  { key: "/comments", label: "Modération des commentaires", roles: ["ops", "admin"] },
+  { key: "/moderation", label: "Modération automatique", roles: ["ops", "admin"] },
+  { key: "/finance", label: "Commandes et finances", roles: ["finance", "admin"] },
+  { key: "/settlements", label: "Relevés de paiement", roles: ["finance", "admin"] },
+  { key: "/plans", label: "Offres Premium", roles: ["finance", "admin"] },
+  { key: "/tags", label: "Bibliothèque de tags", roles: ["ops", "admin"] },
   // 员工账号只对管理员开放：运营/财务看到入口也只会拿到 403。
-  { key: "/staff", label: "账号管理", roles: ["admin"] },
-  // 密钥签发是超管动作，与账号管理同级。
-  { key: "/api-keys", label: "API 密钥", roles: ["admin"] },
-  { key: "/suppliers", label: "上剧方管理", roles: ["admin"] },
+  { key: "/staff", label: "Gestion des comptes", roles: ["admin"] },
+  // 密钥签发是超管动作，与Gestion des comptes同级。
+  { key: "/api-keys", label: "Clés API", roles: ["admin"] },
+  { key: "/suppliers", label: "Gestion des partenaires", roles: ["admin"] },
   // 上剧方（partner）只看到自己的剧集；其它入口一律不渲染。
-  { key: "/partner/dramas", label: "我的剧集", roles: ["partner"] },
-  { key: "/partner/stats", label: "数据中心", roles: ["partner"] },
-  { key: "/partner/settlements", label: "结算单", roles: ["partner"] },
-  { key: "/partner/api-keys", label: "API 密钥", roles: ["partner"] },
+  { key: "/partner/dramas", label: "Mes séries", roles: ["partner"] },
+  { key: "/partner/stats", label: "Statistiques", roles: ["partner"] },
+  { key: "/partner/settlements", label: "Relevés de paiement", roles: ["partner"] },
+  { key: "/partner/api-keys", label: "Clés API", roles: ["partner"] },
 ];
 
 export default function App() {
@@ -157,7 +157,7 @@ export default function App() {
   }, [location.pathname]);
 
   /**
-   * 退出登录：先让服务端销毁 Redis 会话，再清本地 token。
+   * Se déconnecter：先让服务端销毁 Redis 会话，再清本地 token。
    * 服务端失败（会话已过期 / Redis 不可用）也必须清掉本地凭据，不能卡住退出。
    * token 清空后 `token` 变 null，整个路由切回登录页。
    */
@@ -172,7 +172,7 @@ export default function App() {
       clearToken();
       setMe(null);
       setLoggingOut(false);
-      message.success("已退出登录");
+      message.success("Vous êtes déconnecté");
       navigate("/login", { replace: true });
     }
   };
@@ -181,18 +181,18 @@ export default function App() {
     items: [
       {
         type: "group",
-        label: `登录账号：${account.username}（${ROLE_LABELS[account.role] ?? account.role}）`,
+        label: `Compte connecté : ${account.username}（${ROLE_LABELS[account.role] ?? account.role}）`,
         children: [
           {
             key: "password",
             icon: <KeyOutlined />,
-            label: "修改密码",
+            label: "Modifier le mot de passe",
           },
           {
             key: "logout",
             danger: true,
             icon: <LogoutOutlined />,
-            label: "退出登录",
+            label: "Se déconnecter",
           },
         ],
       },
@@ -226,7 +226,7 @@ export default function App() {
         }}
       >
         <Spin />
-        <Typography.Text type="secondary">正在校验登录状态…</Typography.Text>
+        <Typography.Text type="secondary">Vérification de la session…</Typography.Text>
       </div>
     );
   }
@@ -246,17 +246,17 @@ export default function App() {
         <Card style={{ maxWidth: 420, width: "100%" }}>
           <Space direction="vertical" size="middle" style={{ width: "100%" }}>
             <Typography.Title level={4} style={{ margin: 0 }}>
-              无法验证登录状态
+              Impossible de vérifier la session
             </Typography.Title>
             <Typography.Text type="secondary">
-              会话服务暂时不可用（或网络中断），后台无法确认你的账号，因此不会展示任何数据。
-              可以直接重试；如果反复失败，请重新登录并联系管理员。
+              Le service de session est temporairement indisponible ou le réseau est interrompu. L’administration ne peut pas vérifier votre compte et n’affichera aucune donnée.
+              Réessayez. Si le problème persiste, reconnectez-vous et contactez l’administrateur.
             </Typography.Text>
             <Space>
               <Button type="primary" onClick={() => window.location.reload()}>
-                重试
+                Réessayer
               </Button>
-              <Button onClick={() => forceReauth("manual")}>重新登录</Button>
+              <Button onClick={() => forceReauth("manual")}>Se reconnecter</Button>
             </Space>
           </Space>
         </Card>
@@ -277,7 +277,7 @@ export default function App() {
     .sort((a, b) => b.key.length - a.key.length)
     .find((item) => location.pathname === item.key || location.pathname.startsWith(`${item.key}/`));
   const selected = selectedItem?.key ?? "/dramas";
-  const pageTitle = selectedItem?.label ?? "剧集管理";
+  const pageTitle = selectedItem?.label ?? "Gestion des séries";
 
   // Role-gated entries stay hidden until `/auth/me` resolves, so a non-admin
   // never sees a menu item that would only 403. Unrestricted items pass through.
@@ -291,7 +291,7 @@ export default function App() {
         <div
           style={{ color: "#E53B3E", fontSize: 18, fontWeight: 700, padding: "20px 16px 8px" }}
         >
-          {me?.role === "partner" ? "MiniTV 合作方" : "MiniTV 后台"}
+          {me?.role === "partner" ? "CineBref · Partenaire" : "CineBref · Administration"}
         </div>
       )}
       <Menu
@@ -349,14 +349,14 @@ export default function App() {
               {isDesktop ? (
                 <Button
                   type="text"
-                  aria-label={siderCollapsed ? "展开导航" : "收起导航"}
+                  aria-label={siderCollapsed ? "Développer la navigation" : "Réduire la navigation"}
                   icon={siderCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
                   onClick={() => setSiderCollapsed((value) => !value)}
                 />
               ) : (
                 <Button
                   type="text"
-                  aria-label="打开导航菜单"
+                  aria-label="Ouvrir le menu de navigation"
                   icon={<MenuOutlined />}
                   onClick={() => setNavOpen(true)}
                 />
@@ -367,11 +367,11 @@ export default function App() {
             </Space>
             <Space size={8}>
               {me && (
-                // 账号区即退出入口：头像 + 名字 + 角色，点开是「退出登录」菜单。
+                // 账号区即退出入口：头像 + 名字 + 角色，点开是「Se déconnecter」菜单。
                 <Dropdown menu={accountMenu(me)} placement="bottomRight" trigger={["click"]}>
                   <Button
                     type="text"
-                    aria-label="账号菜单"
+                    aria-label="Menu du compte"
                     loading={loggingOut}
                     style={{ paddingInline: 8, height: 40 }}
                   >
@@ -406,7 +406,7 @@ export default function App() {
               <Route path="/groups" element={<GroupsPage />} />
               <Route path="/groups/:id" element={<GroupDetailPage />} />
               <Route path="/users" element={<UsersPage />} />
-              {/* 入口已关闭：/ops 落到下面的 * 通配，自动回数据看板。 */}
+              {/* 入口已关闭：/ops 落到下面的 * 通配，自动回Tableau de bord。 */}
               {/* <Route path="/ops" element={<OpsCenterPage />} /> */}
               <Route path="/home-ops" element={<HomeOpsPage />} />
               <Route path="/rewards" element={<Rewards />} />
