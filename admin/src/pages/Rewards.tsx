@@ -121,7 +121,7 @@ const TASK_META: Record<
 > = {
   register: {
     category: "onetime",
-    categoryLabel: "新手成长",
+    categoryLabel: "Parcours de bienvenue",
     icon: <UserAddOutlined />,
     color: "#1677ff",
     bg: "#e6f4ff",
@@ -129,7 +129,7 @@ const TASK_META: Record<
   },
   bind_email: {
     category: "onetime",
-    categoryLabel: "账号安全",
+    categoryLabel: "Sécurité du compte",
     icon: <MailOutlined />,
     color: "#722ed1",
     bg: "#f9f0ff",
@@ -137,7 +137,7 @@ const TASK_META: Record<
   },
   bind_facebook: {
     category: "onetime",
-    categoryLabel: "社交绑定",
+    categoryLabel: "Connexion sociale",
     icon: <ShareAltOutlined />,
     color: "#1877f2",
     bg: "#e8f3ff",
@@ -145,7 +145,7 @@ const TASK_META: Record<
   },
   ad: {
     category: "daily",
-    categoryLabel: "日常激励",
+    categoryLabel: "Récompenses quotidiennes",
     icon: <PlayCircleOutlined />,
     color: "#fa8c16",
     bg: "#fff7e6",
@@ -153,7 +153,7 @@ const TASK_META: Record<
   },
   like_5: {
     category: "daily",
-    categoryLabel: "日常互动",
+    categoryLabel: "Interactions quotidiennes",
     icon: <HeartOutlined />,
     color: "#e24b4a",
     bg: "#fff1f0",
@@ -161,7 +161,7 @@ const TASK_META: Record<
   },
   favorite_5: {
     category: "daily",
-    categoryLabel: "日常互动",
+    categoryLabel: "Interactions quotidiennes",
     icon: <StarOutlined />,
     color: "#d48806",
     bg: "#fffbe6",
@@ -169,7 +169,7 @@ const TASK_META: Record<
   },
   watch_8: {
     category: "daily",
-    categoryLabel: "观看任务",
+    categoryLabel: "Missions de visionnage",
     icon: <PlayCircleOutlined />,
     color: "#13c2c2",
     bg: "#e6fffb",
@@ -365,7 +365,7 @@ export default function Rewards() {
       }
       message.success(
         `批量保存成功！共更新 ${successCount} 项配置，将于 ${
-          overview?.next_effective_on ?? "次日"
+          overview?.next_effective_on ?? "Le lendemain"
         }（洛杉矶时间）生效`
       );
       await load(false);
@@ -672,11 +672,11 @@ export default function Rewards() {
             <Popconfirm
               title={`确认保存【${item.name}】调整？`}
               description={`调整为 +${draftVal} 金币，将于次日（${
-                overview?.next_effective_on ?? "明天"
+                overview?.next_effective_on ?? "Demain"
               } 洛杉矶时间）生效。`}
               onConfirm={() => saveOne(item)}
-              okText="确认提交"
-              cancelText="取消"
+              okText="Confirmer l’envoi"
+              cancelText="Annuler"
               disabled={!changed}
             >
               <Button
@@ -763,7 +763,7 @@ export default function Rewards() {
                     金币与任务奖励配置
                   </Typography.Title>
                   <Tag color="red" bordered={false} style={{ fontWeight: 600 }}>
-                    MiniTV 激励体系
+                    CineBref 激励体系
                   </Tag>
                 </Space>
                 <Typography.Text type="secondary" style={{ fontSize: 13 }}>
@@ -795,11 +795,11 @@ export default function Rewards() {
                     <Popconfirm
                       title={`确认批量保存 ${dirtyItems.length} 项修改？`}
                       description={`包含：${dirtyItems.map((d) => d.name).join("、")}。均将于 ${
-                        overview?.next_effective_on ?? "次日"
+                        overview?.next_effective_on ?? "Le lendemain"
                       }（洛杉矶时间）生效。`}
                       onConfirm={saveAllDirty}
                       okText="确认全部保存"
-                      cancelText="取消"
+                      cancelText="Annuler"
                     >
                       <Button
                         type="primary"
@@ -1175,11 +1175,11 @@ export default function Rewards() {
                   <Popconfirm
                     title="确认保存 7 天签到梯度修改？"
                     description={`新签到阶梯将于次日（${
-                      overview?.next_effective_on ?? "明天"
+                      overview?.next_effective_on ?? "Demain"
                     } 洛杉矶时间）正式生效。`}
                     onConfirm={() => saveOne(checkin)}
                     okText="确认保存"
-                    cancelText="取消"
+                    cancelText="Annuler"
                     disabled={!isDirty(checkin)}
                   >
                     <Button
