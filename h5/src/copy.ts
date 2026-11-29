@@ -503,12 +503,12 @@ export type Locale = "fr" | "zh";
 
 /** Ops stores floor names in one language; the English UI should not show CJK. */
 const FLOOR_EN: Record<string, string> = {
-  新上架: "New Arrivals",
-  本周推荐: "This Week",
-  热播: "Trending Now",
-  榜单: "Ranking",
-  猜你喜欢: "For You",
-  已完结: "Completed",
+  新上架: "Nouveautés",
+  本周推荐: "Cette semaine",
+  热播: "Tendances",
+  榜单: "Classement",
+  猜你喜欢: "Pour vous",
+  已完结: "Séries terminées",
 };
 
 export function floorName(name: string, locale: Locale): string {
