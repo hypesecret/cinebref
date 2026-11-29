@@ -27,8 +27,8 @@ import { formatDuration, formatFileSize } from "./episodeUpload";
 
 const RULE_OPTIONS = [
   { value: "episode-en", label: "Episode {n}" },
-  { value: "episode-cn", label: "第 {n} 集" },
-  { value: "custom", label: "自定义…" },
+  { value: "episode-cn", label: "Épisode {n}" },
+  { value: "custom", label: "Personnaliser…" },
 ];
 
 function isActive(item: BatchItem): boolean {
@@ -189,7 +189,7 @@ export function BatchUploadModal({
 
   const columns: TableColumnsType<BatchItem> = [
     {
-      title: "集",
+      title: "Épisode",
       width: 76,
       render: (_, item) =>
         canEdit(item) ? (
@@ -208,7 +208,7 @@ export function BatchUploadModal({
         ),
     },
     {
-      title: "视频文件",
+      title: "Fichier vidéo",
       ellipsis: true,
       render: (_, item) => (
         <div style={{ minWidth: 0 }}>
@@ -232,7 +232,7 @@ export function BatchUploadModal({
       ),
     },
     {
-      title: "标题",
+      title: "Titre",
       width: 200,
       render: (_, item) =>
         canEdit(item) ? (
@@ -249,12 +249,12 @@ export function BatchUploadModal({
         ),
     },
     {
-      title: "上传状态",
+      title: "État du téléversement",
       width: 216,
       render: (_, item) => <StatusCell item={item} queuedRank={queueRank.get(item.uid) ?? null} />,
     },
     {
-      title: "操作",
+      title: "Actions",
       width: 92,
       render: (_, item) => (
         <Space size={4}>
@@ -267,7 +267,7 @@ export function BatchUploadModal({
             type="text"
             size="small"
             icon={<CloseOutlined />}
-            aria-label="移除"
+            aria-label="Retirer"
             onClick={() => batchQueue.remove(item.uid)}
           />
         </Space>
@@ -285,7 +285,7 @@ export function BatchUploadModal({
     <Modal
       open={open}
       width={880}
-      title="批量上传分集"
+      title="Téléversement groupé des épisodes"
       maskClosable={false}
       onCancel={handleCollapse}
       footer={
@@ -303,7 +303,7 @@ export function BatchUploadModal({
             </Button>
             <Tooltip title={paused ? "继续启动排队中的文件" : "正在上传的 2 个会先传完，其余暂停启动"}>
               <Button size="small" onClick={() => batchQueue.setPaused(!paused)}>
-                {paused ? "恢复队列" : "暂停队列"}
+                {paused ? "Reprendre la file" : "Mettre la file en pause"}
               </Button>
             </Tooltip>
             <Button size="small" type="primary" onClick={handleCollapse}>
