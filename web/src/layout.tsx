@@ -95,7 +95,7 @@ export function SiteFooter() {
               href={ADMIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              title="CineBref admin console"
+              title="Administration CineBref"
             >
               Administration
               <span aria-hidden="true">↗</span>
