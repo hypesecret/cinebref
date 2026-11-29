@@ -60,7 +60,7 @@ export function SiteFooter() {
               <img className="brand-mark" src="/brand/minitv-icon.png" alt="" aria-hidden="true" />
               CineBref
             </a>
-            <p>Vertical short dramas, built for the phone. Watch free episodes on the web, unlock everything in the app.</p>
+            <p>Le cinéma africain, en format court.</p>
           </div>
           <div className="footer-col">
             <h4>Product</h4>
