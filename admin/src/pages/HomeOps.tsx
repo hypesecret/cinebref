@@ -404,8 +404,8 @@ export function HomeOpsPage() {
                       ) : (
                         <Popconfirm
                           title="删除这个频道？"
-                          okText="删除"
-                          cancelText="取消"
+                          okText="Supprimer"
+                          cancelText="Annuler"
                           okButtonProps={{ danger: true }}
                           onConfirm={async (event) => {
                             event?.stopPropagation();
@@ -888,7 +888,7 @@ function BannerCard({
           <Input
             size="small"
             value={banner.headline}
-            placeholder={banner.title ?? "剧名"}
+            placeholder={banner.title ?? "Titre de la série"}
             maxLength={80}
             onChange={(event) => onChange("headline", event.target.value)}
             onBlur={() => onCommit("headline", banner.headline)}
@@ -923,7 +923,7 @@ function BannerCard({
                 style={{ ...ICON_BTN, color: canDown ? "#595550" : "#d9d9d9" }}
               />
             </Tooltip>
-            <Popconfirm title="从轮播移除？" okText="移除" cancelText="取消" okButtonProps={{ danger: true }} onConfirm={onRemove}>
+            <Popconfirm title="从轮播移除？" okText="移除" cancelText="Annuler" okButtonProps={{ danger: true }} onConfirm={onRemove}>
               <Tooltip title="移除">
                 <Button
                   size="small"
@@ -1064,7 +1064,7 @@ function PhonePreview({
         type="secondary"
         style={{ display: "block", textAlign: "center", marginBottom: 8, fontSize: 12 }}
       >
-        实时预览 · {isDiscover ? "发现" : (tab?.title_zh || tab?.title_en || "频道")}
+        实时预览 · {isDiscover ? "Découvrir" : (tab?.title_zh || tab?.title_en || "频道")}
       </Typography.Text>
       <div
         style={{
@@ -1131,7 +1131,7 @@ function PhonePreview({
             >
               M
             </span>
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>MiniTV</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>CineBref</span>
             <div
               style={{
                 flex: 1,
@@ -1281,7 +1281,7 @@ function PhonePreview({
                 >
                   M
                 </span>
-                <span style={{ color: "#fff", fontWeight: 600 }}>MiniTV</span>
+                <span style={{ color: "#fff", fontWeight: 600 }}>CineBref</span>
                 <span style={{ color: GRAY }}>独家</span>
               </div>
             ) : null}
@@ -1366,10 +1366,10 @@ function PhonePreview({
               flex: "0 0 auto",
             }}
           >
-            <NavItem label="首页" icon={<HomeIcon />} active />
-            <NavItem label="推荐" icon={<CompassIcon />} />
-            <NavItem label="奖励" icon={<GiftIcon />} />
-            <NavItem label="我" icon={<UserIcon />} />
+            <NavItem label="Accueil" icon={<HomeIcon />} active />
+            <NavItem label="Pour vous" icon={<CompassIcon />} />
+            <NavItem label="Récompenses" icon={<GiftIcon />} />
+            <NavItem label="Mon compte" icon={<UserIcon />} />
           </div>
         </div>
       </div>
@@ -1590,7 +1590,7 @@ function AddTabModal({
   const [groupId, setGroupId] = useState<number | null>(null);
   return (
     <Modal
-      title="添加频道"
+      title="Ajouter une chaîne"
       open={open}
       onCancel={onCancel}
       destroyOnHidden
@@ -1607,13 +1607,13 @@ function AddTabModal({
       }}
     >
       <Space direction="vertical" size={8} style={{ width: "100%" }}>
-        <Field label="中文名">
+        <Field label="Nom en chinois">
           <Input value={titleZh} placeholder="如 榜单" onChange={(event) => setTitleZh(event.target.value)} />
         </Field>
-        <Field label="英文名">
+        <Field label="Nom en anglais">
           <Input value={titleEn} placeholder="如 Ranking" onChange={(event) => setTitleEn(event.target.value)} />
         </Field>
-        <Field label="编码">
+        <Field label="Code">
           <Input value={code} placeholder="如 ranking" onChange={(event) => setCode(event.target.value)} />
         </Field>
         <Field label="绑定分组">
@@ -1644,7 +1644,7 @@ function AddFloorModal({
   const [groupId, setGroupId] = useState<number | null>(null);
   return (
     <Modal
-      title="添加楼层"
+      title="Ajouter une section"
       open={open}
       onCancel={onCancel}
       destroyOnHidden
@@ -1657,7 +1657,7 @@ function AddFloorModal({
         setGroupId(null);
       }}
     >
-      <Field label="选择分组">
+      <Field label="Choisir un groupe">
         <Select
           style={{ width: "100%" }}
           placeholder="从已停用或未上首页的分组里挑"
