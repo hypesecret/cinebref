@@ -58,7 +58,7 @@ export default function Settlements() {
         status === "confirmed"
           ? `确认 ${row.supplier?.name ?? ""} ${row.month} 的金额 ${money(row.revenue_cents, row.currency)}？确认后重新生成不会覆盖。`
           : `记录 ${row.month} 的 ${money(row.revenue_cents, row.currency)} 已打款？`,
-      okText: status === "confirmed" ? "确认" : "已打款",
+      okText: status === "confirmed" ? "Confirmer" : "已打款",
       onOk: async () => {
         try {
           await api(`/admin/v1/settlements/${row.id}/status`, {
@@ -100,31 +100,31 @@ export default function Settlements() {
         pagination={false}
         scroll={{ x: 940 }}
         columns={[
-          { title: "供应商", key: "supplier", width: 160, render: (_, row) => row.supplier?.name ?? "-" },
-          { title: "月份", dataIndex: "month", width: 100 },
+          { title: "Partenaire de contenu", key: "supplier", width: 160, render: (_, row) => row.supplier?.name ?? "-" },
+          { title: "Mois", dataIndex: "month", width: 100 },
           {
-            title: "首单金额",
+            title: "Montant de la première commande",
             dataIndex: "gross_cents",
             width: 120,
             render: (value: number, row) => money(value, row.currency),
           },
           {
-            title: "分成",
+            title: "Partage des revenus",
             dataIndex: "effective_share_bps",
             width: 90,
             render: (value: number) => `${(value / 100).toFixed(2)}%`,
           },
           {
-            title: "应结金额",
+            title: "Montant à régler",
             dataIndex: "revenue_cents",
             width: 120,
             render: (value: number, row) => (
               <Typography.Text strong>{money(value, row.currency)}</Typography.Text>
             ),
           },
-          { title: "订单数", dataIndex: "order_count", width: 80 },
+          { title: "Nombre de commandes", dataIndex: "order_count", width: 80 },
           {
-            title: "状态",
+            title: "Statut",
             dataIndex: "status",
             width: 100,
             render: (value: string) => {
@@ -143,7 +143,7 @@ export default function Settlements() {
             ),
           },
           {
-            title: "操作",
+            title: "Actions",
             key: "actions",
             width: 150,
             render: (_, row) => (
