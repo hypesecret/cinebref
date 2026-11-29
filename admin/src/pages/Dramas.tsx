@@ -44,10 +44,10 @@ type DramaRow = {
 };
 
 const STATUS_LABELS: Record<string, { text: string; color: string }> = {
-  draft: { text: "Brouillon", color: "default" },
-  in_review: { text: "En cours de vérification", color: "orange" },
-  published: { text: "En ligne", color: "green" },
-  unpublished: { text: "Hors ligne", color: "red" },
+  draft: { text: "草稿", color: "default" },
+  in_review: { text: "审核中", color: "orange" },
+  published: { text: "已上架", color: "green" },
+  unpublished: { text: "已下架", color: "red" },
 };
 
 /** 顶部统计条的顺序、配色与专属高亮背景配置 */
@@ -60,7 +60,7 @@ const STAT_CARDS: {
   icon: React.ReactNode;
 }[] = [
   {
-    label: "Toutes les séries",
+    label: "全部剧集",
     color: "#1677ff",
     activeBg: "#eff8ff",
     activeBorder: "#b2ddff",
@@ -68,7 +68,7 @@ const STAT_CARDS: {
   },
   {
     value: "published",
-    label: "En ligne",
+    label: "已上架",
     color: "#12b76a",
     activeBg: "#edfcf2",
     activeBorder: "#a6f4c5",
@@ -76,7 +76,7 @@ const STAT_CARDS: {
   },
   {
     value: "in_review",
-    label: "En cours de vérification",
+    label: "审核中",
     color: "#f79009",
     activeBg: "#fff9f0",
     activeBorder: "#fedf89",
@@ -84,7 +84,7 @@ const STAT_CARDS: {
   },
   {
     value: "draft",
-    label: "Brouillon",
+    label: "草稿",
     color: "#667085",
     activeBg: "#f8f9fa",
     activeBorder: "#d0d5dd",
@@ -92,7 +92,7 @@ const STAT_CARDS: {
   },
   {
     value: "unpublished",
-    label: "Hors ligne",
+    label: "已下架",
     color: "#f04438",
     activeBg: "#fef3f2",
     activeBorder: "#fecdca",
@@ -209,18 +209,18 @@ export default function Dramas() {
   }, [load]);
 
   /**
-   * 列表内快速上下架。Statut机只允许 published <-> unpublished 这两步互跳，
-   * Brouillon / En cours de vérification必须先走Vérification流程。
+   * 列表内快速上下架。状态机只允许 published <-> unpublished 这两步互跳，
+   * 草稿 / 审核中必须先走审核流程。
    */
   const togglePublish = async (row: DramaRow, next: boolean) => {
     const missing = next
-      ? [!row.cover_url ? "Aucune affiche" : null, row.episode_count === 0 ? "Aucun épisode" : null].filter(Boolean)
+      ? [!row.cover_url ? "还没有封面" : null, row.episode_count === 0 ? "还没有分集" : null].filter(Boolean)
       : [];
     if (missing.length) {
       confirm({
         title: `《${row.title}》还不完整`,
         okText: "仍然上架",
-        cancelText: "Annuler",
+        cancelText: "取消",
         content: (
           <Typography.Text>
             {missing.join("、")}。上架后用户就能在 App 里看到该剧，确定仍然上架吗？
@@ -260,7 +260,7 @@ export default function Dramas() {
     }
   };
 
-  /** Créer une série：只要求Titre de la série，Créer后跳入Détails页继续编辑 */
+  /** 新建剧集：只要求剧名，创建后跳入详情页继续编辑 */
   const onCreate = async (values: { title: string }) => {
     setCreating(true);
     try {
@@ -268,12 +268,12 @@ export default function Dramas() {
         method: "POST",
         body: JSON.stringify({ title: values.title.trim() }),
       });
-      message.success(`已CréerBrouillon #${created.id}，补全信息后即可上架`);
+      message.success(`已创建草稿 #${created.id}，补全信息后即可上架`);
       setCreateOpen(false);
       createForm.resetFields();
       navigate(`/dramas/${created.id}`);
     } catch (e) {
-      message.error(`Créer失败：${errorText(e)}`);
+      message.error(`创建失败：${errorText(e)}`);
     } finally {
       setCreating(false);
     }
@@ -341,12 +341,12 @@ export default function Dramas() {
                   onClick={() => setCreateOpen(true)}
                   style={{ fontWeight: 500 }}
                 >
-                  Créer une série
+                  新建剧集
                 </Button>
               )}
               <Select
                 allowClear
-                placeholder="Tous les statuts"
+                placeholder="全部状态"
                 style={{ width: 130 }}
                 value={status}
                 onChange={(v) => {
@@ -356,7 +356,7 @@ export default function Dramas() {
                 options={Object.entries(STATUS_LABELS).map(([value, { text }]) => ({ value, label: text }))}
               />
               <Input.Search
-                placeholder="Rechercher par titre ou ID…"
+                placeholder="搜索剧名 / 剧集ID..."
                 style={{ width: 260 }}
                 onSearch={(v) => {
                   setPage(1);
@@ -382,7 +382,7 @@ export default function Dramas() {
             </Space>
           </div>
 
-          {/* 剧épisodes列表 Table */}
+          {/* 剧集列表 Table */}
           <Table<DramaRow>
             rowKey="id"
             loading={loading}
@@ -394,7 +394,7 @@ export default function Dramas() {
               total,
               showSizeChanger: true,
               pageSizeOptions: ["10", "20", "50", "100"],
-              showTotal: (t) => `共 ${t} 部剧épisodes`,
+              showTotal: (t) => `共 ${t} 部剧集`,
               style: { padding: "16px 20px", margin: 0 },
               onChange: (p, s) => {
                 setPage(p);
@@ -403,7 +403,7 @@ export default function Dramas() {
             }}
             columns={[
               {
-                title: "Affiche / ID",
+                title: "封面 / ID",
                 key: "cover",
                 width: 124,
                 render: (_, r) => (
@@ -460,7 +460,7 @@ export default function Dramas() {
                 ),
               },
               {
-                title: "Titre / Tags",
+                title: "剧名 / 标签",
                 key: "title",
                 minWidth: 240,
                 render: (_, r) => (
@@ -498,14 +498,14 @@ export default function Dramas() {
                       </Space>
                     ) : (
                       <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                        暂无Tags
+                        暂无标签
                       </Typography.Text>
                     )}
                   </div>
                 ),
               },
               {
-                title: "Statut",
+                title: "状态",
                 dataIndex: "status",
                 width: 160,
                 render: (s: string, r) => {
@@ -514,14 +514,14 @@ export default function Dramas() {
                   const toggleable = s === "published" || s === "unpublished";
                   const tip = !toggleable
                     ? s === "draft"
-                      ? "Brouillon：先进入Détails页提交Vérification，Approuver后才能上架"
-                      : "En cours de vérification：进入Détails页Approuver并上架"
+                      ? "草稿：先进入详情页提交审核，通过后才能上架"
+                      : "审核中：进入详情页通过并上架"
                     : checked
                       ? "点击下架（客户端将隐藏该剧）"
                       : "点击重新上架";
                   return (
                     <Space size={8} align="center">
-                      <Tooltip title={canWrite ? tip : "当前角色只能查看Statut"}>
+                      <Tooltip title={canWrite ? tip : "当前角色只能查看状态"}>
                         <span style={{ display: "inline-flex" }}>
                           <Switch
                             size="small"
@@ -550,17 +550,17 @@ export default function Dramas() {
                 },
               },
               {
-                title: "Épisodes gratuits",
+                title: "免费集数",
                 dataIndex: "free_episode_count",
                 width: 96,
                 render: (v: number) => (
                   <span style={{ fontVariantNumeric: "tabular-nums", color: "#344054", fontWeight: 500 }}>
-                    {v} <span style={{ fontSize: 12, color: "#98a2b3" }}>épisodes</span>
+                    {v} <span style={{ fontSize: 12, color: "#98a2b3" }}>集</span>
                   </span>
                 ),
               },
               {
-                title: "Pièces par épisode",
+                title: "单集金币",
                 dataIndex: "coin_price_per_episode",
                 width: 96,
                 render: (v: number) =>
@@ -575,17 +575,17 @@ export default function Dramas() {
                   ),
               },
               {
-                title: "Nombre d’épisodes",
+                title: "总集数",
                 dataIndex: "episode_count",
                 width: 88,
                 render: (v: number) => (
                   <span style={{ fontVariantNumeric: "tabular-nums", color: "#344054", fontWeight: 500 }}>
-                    {v} <span style={{ fontSize: 12, color: "#98a2b3" }}>épisodes</span>
+                    {v} <span style={{ fontSize: 12, color: "#98a2b3" }}>集</span>
                   </span>
                 ),
               },
               {
-                title: "Vues",
+                title: "播放量",
                 dataIndex: "play_count",
                 width: 92,
                 render: (v: number) => (
@@ -601,7 +601,7 @@ export default function Dramas() {
                 ),
               },
               {
-                title: "Dernière mise à jour",
+                title: "最近更新",
                 dataIndex: "updated_at",
                 width: 140,
                 render: (v: string | null) => {
@@ -617,7 +617,7 @@ export default function Dramas() {
                 },
               },
               {
-                title: "Actions",
+                title: "操作",
                 key: "actions",
                 width: 90,
                 render: (_, r) => (
@@ -636,12 +636,12 @@ export default function Dramas() {
           />
         </Card>
 
-        {/* Créer une série弹窗 */}
+        {/* 新建剧集弹窗 */}
         <Modal
-          title="Créer une série"
+          title="新建剧集"
           open={createOpen}
-          okText="Créer et compléter les informations"
-          cancelText="Annuler"
+          okText="创建并补全信息"
+          cancelText="取消"
           confirmLoading={creating}
           onCancel={() => {
             setCreateOpen(false);
@@ -653,11 +653,11 @@ export default function Dramas() {
         >
           <Form form={createForm} layout="vertical" onFinish={onCreate} preserve={false} style={{ marginTop: 12 }}>
             <Form.Item
-              label="Titre de la série"
+              label="剧名"
               name="title"
               rules={[
-                { required: true, whitespace: true, message: "请填写Titre de la série" },
-                { max: 200, message: "Titre de la série最多 200 个字" },
+                { required: true, whitespace: true, message: "请填写剧名" },
+                { max: 200, message: "剧名最多 200 个字" },
               ]}
             >
               <Input
@@ -671,8 +671,8 @@ export default function Dramas() {
             <Alert
               type="info"
               showIcon
-              message="新剧Créer后将Enregistrer为「Brouillon」"
-              description="Créer后将自动进入Détails页：Téléverser海报封面 → 录入Synopsis与Tags → 批量Téléverser视频分épisodes → 提交Vérification。"
+              message="新剧创建后将保存为「草稿」"
+              description="创建后将自动进入详情页：上传海报封面 → 录入简介与标签 → 批量上传视频分集 → 提交审核。"
               style={{ borderRadius: 8, background: "#fafbfd", border: "1px solid #d0d5dd" }}
             />
           </Form>
