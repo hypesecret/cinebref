@@ -1,4 +1,4 @@
-"""Database engine and declarative base for MiniTV."""
+﻿"""Database engine and declarative base for MiniTV."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def load_env(path: Path | None = None) -> None:
     target = path if path is not None else ROOT / ".env"
     if not target.exists():
         return
-    for raw in target.read_text().splitlines():
+    for raw in target.read_text(encoding="utf-8-sig").splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue

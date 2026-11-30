@@ -1,4 +1,4 @@
-"""Local health app for the MiniTV test environment."""
+﻿"""Local health app for the MiniTV test environment."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def load_env() -> None:
     path = ROOT / ".env"
     if not path.exists():
         return
-    for raw in path.read_text().splitlines():
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
@@ -108,8 +108,8 @@ async def record_api_key_events(request: Request, call_next):
     """Record one row per *write* request made with an API key.
 
     ``audit_logs`` already says which person acted; this fills in which
-    credential did it. GETs are skipped on purpose — they would dominate the
-    table — and a failure here must never break the request itself.
+    credential did it. GETs are skipped on purpose â€” they would dominate the
+    table â€” and a failure here must never break the request itself.
     """
     started = time.perf_counter()
     response = await call_next(request)

@@ -49,3 +49,8 @@ data/litetv-catalog-20261013/
 
 # macOS
 .DS_Store
+
+# Keep production environment files private
+admin/.env.production
+web/.env.production
+h5/.env.production
